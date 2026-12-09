@@ -11,3 +11,5 @@
 - Re-read dev index and service worker; parsed 183 questions, 183 unique IDs, 27 lessons, all 27 topic indices represented.
 - Added development/smoke.test.cjs (c8b40eafe164f03da641dee999286dda97319f0e): Node VM smoke tests for syntax, startup, quiz, exam, persistence, Russian history, favorites, search and errors. Run `node --test development/smoke.test.cjs` from repository root. Tests authored, not executed; VM is not a browser or iPhone.
 - No application code or question changes. Pending: execute tests, browser/offline verification, thematic catalog.
+
+- Fixed fetch cache-write lifetime in sw.js (f6a7284a675d2399f3d423a3847c500b8c8c7066). Local Node v22.16.0 syntax check passed; four VM tests executed on manually transferred worker and test source: original 3/4, patched 4/4. Reproduce from root: `node --check sw.js && node --test development/sw.test.cjs`. Direct git clone/ls-remote blocked by DNS; GitHub connector read/write worked. VM mocks do not establish browser/iPhone offline behavior. No index or content changes; last recorded counts 183 questions / 27 lessons. Pending full smoke suite, browser offline test, catalog and search.
