@@ -6,3 +6,8 @@
 - Existing HTML retained except appended question array. Main untouched.
 - Pending: actual JS syntax and browser execution, iPhone/offline tests, thematic catalog and search, further content. R1.2 not certified. Existing service worker uses network-first and cache astra-r12-4; offline behavior not executed.
 - Previous progress file absent (404); this file establishes the journal. Previous batch retained for provenance.
+
+## 2026-12-09
+- Re-read dev index and service worker; parsed 183 questions, 183 unique IDs, 27 lessons, all 27 topic indices represented.
+- Added development/smoke.test.cjs (c8b40eafe164f03da641dee999286dda97319f0e): Node VM smoke tests for syntax, startup, quiz, exam, persistence, Russian history, favorites, search and errors. Run `node --test development/smoke.test.cjs` from repository root. Tests authored, not executed; VM is not a browser or iPhone.
+- No application code or question changes. Pending: execute tests, browser/offline verification, thematic catalog.
