@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const html=fs.readFileSync('index.html','utf8');
-const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const scripts=[...html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)].map(m=>m[1]?fs.readFileSync(m[1],'utf8'):m[2]);
 function boot(){
  const elements=new Map(), storage=new Map();
  const ctx=vm.createContext({document:{getElementById(id){if(!elements.has(id))elements.set(id,{innerHTML:''});return elements.get(id)}},window:{scrollTo(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},location:{protocol:'http:',hostname:'test'},navigator:{}});
