@@ -15,7 +15,7 @@ const questionPlural=new Intl.PluralRules('ru');
 function questionCount(n){return n+' '+({one:'вопрос',few:'вопроса',many:'вопросов',other:'вопроса'})[questionPlural.select(n)]}
 function needsReview(q){return state.stats[q.id]?.last===false}
 function catalogGroup(i){return catalogGroups.find(g=>i>=g[1]&&i<=g[2])?.[0]||'Другие темы'}
-function catalogNormalize(s){return String(s).toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function catalogNormalize(s){return String(s).toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}☉☽☿♀♂♃♄♅♆♇♈-♓]+/gu,' ').trim()}
 const catalogLessons=lessons.map((lesson,i)=>{
  const group=catalogGroup(i);
  return {...lesson,i,group,

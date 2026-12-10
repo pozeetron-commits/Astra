@@ -20,7 +20,7 @@ function boot() {
   },
   URL,Request,fetch:async r=>{fetched.push(r.url);return response},
   caches:{
-   open:async()=>cache,keys:async()=>['astra-r12-4','astra-r13-5','astra-r13-6','astra-other'],
+   open:async()=>cache,keys:async()=>['astra-r12-4','astra-r13-5','astra-r13-6','astra-r13-7','astra-other'],
    delete:async key=>deleted.push(key)
   }
  });
@@ -43,7 +43,7 @@ test('install precaches the complete release with fresh requests',async()=>{
 });
 test('activate removes only previous ASTRA release caches',async()=>{
  const b=boot();await b.lifecycle('activate');
- assert.deepEqual(b.deleted,['astra-r12-4','astra-r13-5']);
+ assert.deepEqual(b.deleted,['astra-r12-4','astra-r13-5','astra-r13-6']);
  assert.ok(b.isClaimed());
 });
 test('navigation and data use the same release snapshot',async()=>{

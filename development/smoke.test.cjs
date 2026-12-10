@@ -2,6 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const {createHash}=require('node:crypto');
 const vm=require('node:vm');
 const html=fs.readFileSync('index.html','utf8');
 const scripts=[...html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)].map(m=>m[1]?fs.readFileSync(m[1],'utf8'):m[2]);
@@ -17,7 +18,7 @@ test('question integrity',()=>{
  const b=boot();
  const data=JSON.parse(b.run('JSON.stringify({questions,lessons})'));
  const normalize=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
- assert.equal(data.questions.length,323);
+ assert.equal(data.questions.length,600);
  assert.equal(data.lessons.length,28);
  const ids=new Set(),prompts=new Set();
  for(const q of data.questions){
@@ -25,11 +26,13 @@ test('question integrity',()=>{
   const prompt=normalize(q.q);
   assert.ok(prompt&&!prompts.has(prompt),`Invalid or duplicated prompt: ${q.id}`);
   assert.ok(Number.isInteger(q.topic)&&data.lessons[q.topic],`Invalid topic: ${q.id}`);
-  assert.ok(q.a.length>=3&&q.a.every(a=>a.trim())&&new Set(q.a.map(a=>normalize(a)||a.trim())).size===q.a.length,`Invalid choices: ${q.id}`);
+  assert.ok((q.id<323?q.a.length>=3:q.a.length===4)&&q.a.every(a=>a.trim())&&new Set(q.a.map(a=>normalize(a)||a.trim())).size===q.a.length,`Invalid choices: ${q.id}`);
   assert.ok(Number.isInteger(q.c)&&q.c>=0&&q.c<q.a.length&&q.e.trim(),`Invalid answer or explanation: ${q.id}`);
   ids.add(q.id);
   prompts.add(prompt);
  }
+ assert.deepEqual([...ids],Array.from({length:600},(_,id)=>id));
+ assert.deepEqual(data.lessons.map((_,topic)=>data.questions.filter(q=>q.topic===topic&&q.id>=323).length),[8,8,8,8,8,8,8,8,8,8,19,23,0,0,9,9,9,9,9,9,9,9,9,9,9,9,24,23]);
 });
 test('quick quiz, duplicate answer guard, persistence, Russian history',()=>{const b=boot();b.run("start('quick')");assert.equal(b.run('session.length'),5);b.run('answer(session[pos].c);answer(session[pos].c)');assert.equal(b.run('state.stats[session[0].id].total'),1);b.run('next();while(pos<session.length){answer(session[pos].c);next()}');assert.equal(b.run('state.history.at(-1).score'),5);assert.equal(JSON.parse(b.storage.get('astra-v1')).history.length,1);b.run("go('profile')");assert.match(b.elements.get('app').innerHTML,/Молния/)});
 test('exam hides explanation until results',()=>{const b=boot();b.run("start('exam');answer(session[pos].c)");assert.equal(b.run('session.length'),20);assert.ok(!b.elements.get('app').innerHTML.includes(b.run('esc(session[0].e)')))});
@@ -54,4 +57,20 @@ test('archive opens a matched question by stable ID',()=>{
  assert.equal(b.run('session[0].id'),0);
  b.run('answer(session[0].c);next();next()');
  assert.equal(b.run('state.history.length'),1);
+});
+
+test('original 107 questions and 14 lessons match the recovery checkpoint',()=>{
+ const b=boot();
+ const original=b.run('JSON.stringify({questions:questions.slice(0,107),lessons:lessons.slice(0,14)})');
+ const digest=createHash('sha256').update(original).digest('hex');
+ assert.equal(digest,'8ef06e41d136f66705386eec4ea8ea52bc335a78006a545051c17149ad7e0d2b');
+});
+test('archive preserves planet glyphs and matches terms within one result',()=>{
+ const b=boot();
+ b.run("go('library');catalog('♇')");
+ assert.match(b.elements.get('catalog').innerHTML,/Найдено материалов: 1/);
+ assert.match(b.elements.get('catalog').innerHTML,/Плутон/);
+ // These stems appear in distinct questions in the same lesson.
+ b.run("catalog('идеализации гигант', 'library', 'Планеты')");
+ assert.match(b.elements.get('catalog').innerHTML,/Найдено материалов: 0/);
 });

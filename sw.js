@@ -1,4 +1,4 @@
-const CACHE = 'astra-r13-6';
+const CACHE = 'astra-r13-7';
 const scope = self.registration.scope;
 const index = new URL('index.html', scope).href;
 const shell = new Set([
