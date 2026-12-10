@@ -3,15 +3,64 @@ const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
 const source=fs.readFileSync('sw.js','utf8');
-function boot(offline=false){
- const handlers={}, entries=new Map();
- const response={ok:true,clone(){return this}};
- const cache={put:async(k,v)=>{entries.set(k,v)}};
- vm.runInNewContext(source,{self:{addEventListener:(k,v)=>handlers[k]=v},URL,location:{origin:'https://astra.test'},fetch:async()=>{if(offline)throw Error('offline');return response},caches:{open:async()=>cache,match:async k=>entries.get(k)},Response:{error:()=>({error:true})}});
- function request(req){let result;const waits=[];handlers.fetch({request:req,respondWith:p=>result=p,waitUntil:p=>waits.push(p)});return {result,waits}}
- return {entries,response,request};
+const scope='https://astra.test/Astra/';
+
+function boot() {
+ const handlers={}, entries=new Map(), deleted=[], fetched=[];
+ const response={ok:true};
+ const cache={
+  addAll:async requests=>{for(const r of requests)entries.set(r.url,{url:r.url,policy:r.cache})},
+  match:async url=>entries.get(url)
+ };
+ let claimed=false,waiting=false;
+ vm.runInNewContext(source,{
+  self:{
+   registration:{scope},addEventListener:(k,v)=>handlers[k]=v,
+   clients:{claim:()=>{claimed=true}},skipWaiting:()=>{waiting=true}
+  },
+  URL,Request,fetch:async r=>{fetched.push(r.url);return response},
+  caches:{
+   open:async()=>cache,keys:async()=>['astra-r12-4','astra-r13-5','astra-r13-6','astra-other'],
+   delete:async key=>deleted.push(key)
+  }
+ });
+ function lifecycle(event){let pending;handlers[event]({waitUntil:p=>{pending=p}});return pending}
+ function request(path,mode='same-origin',method='GET'){
+  let result;
+  handlers.fetch({request:{url:new URL(path,scope).href,method,mode},respondWith:p=>{result=p}});
+  return result;
+ }
+ return {response,entries,fetched,deleted,request,lifecycle,isClaimed:()=>claimed,isWaiting:()=>waiting};
 }
-test('successful fetch extends lifetime for cache write',async()=>{const b=boot();const req={url:'https://astra.test/index.html',method:'GET'};const e=b.request(req);assert.equal(await e.result,b.response);assert.equal(e.waits.length,1);await Promise.all(e.waits);assert.equal(b.entries.get(req),b.response)});
-test('offline navigation falls back to cached index',async()=>{const b=boot(true);b.entries.set('./index.html',b.response);assert.equal(await b.request({url:'https://astra.test/other',method:'GET',mode:'navigate'}).result,b.response)});
-test('offline uncached asset returns error',async()=>{const b=boot(true);assert.equal((await b.request({url:'https://astra.test/missing',method:'GET'}).result).error,true)});
-test('cross-origin and non-GET requests ignored',()=>{const b=boot();assert.equal(b.request({url:'https://other.test/',method:'GET'}).result,undefined);assert.equal(b.request({url:'https://astra.test/',method:'POST'}).result,undefined)});
+
+test('install precaches the complete release with fresh requests',async()=>{
+ const b=boot();await b.lifecycle('install');
+ assert.ok(b.isWaiting());
+ assert.deepEqual([...b.entries.keys()].map(url=>url.slice(scope.length)),[
+  '', 'index.html','astra-data.js','manifest.json','icon.svg','astra-room.webp','astra-atlas.webp'
+ ]);
+ assert.ok([...b.entries.values()].every(r=>r.policy==='reload'));
+});
+test('activate removes only previous ASTRA release caches',async()=>{
+ const b=boot();await b.lifecycle('activate');
+ assert.deepEqual(b.deleted,['astra-r12-4','astra-r13-5']);
+ assert.ok(b.isClaimed());
+});
+test('navigation and data use the same release snapshot',async()=>{
+ const b=boot();await b.lifecycle('install');
+ assert.equal(await b.request('?source=home','navigate'),b.entries.get(scope+'index.html'));
+ assert.equal(await b.request('astra-data.js'),b.entries.get(scope+'astra-data.js'));
+ assert.deepEqual(b.fetched,[]);
+});
+test('a missing shell entry falls back to the network',async()=>{
+ const b=boot();
+ assert.equal(await b.request('astra-data.js'),b.response);
+ assert.deepEqual(b.fetched,[scope+'astra-data.js']);
+});
+test('unrelated requests and routes stay outside the release cache',()=>{
+ const b=boot();
+ assert.equal(b.request('https://other.test/Astra/'),undefined);
+ assert.equal(b.request('/elsewhere/index.html','navigate'),undefined);
+ assert.equal(b.request('unknown','navigate'),undefined);
+ assert.equal(b.request('index.html','same-origin','POST'),undefined);
+});
