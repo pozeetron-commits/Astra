@@ -635,7 +635,7 @@ test(engine+' | a wrong answer becomes a visible error and returns through Elixi
 
 test(engine+' | academic route, protected exam, historical archive and 2/2 calendar work offline',{timeout:70_000},async t=>{
  const {context,page,url,stop}=await setup(t);
- await page.addInitScript(()=>{
+ await context.addInitScript(()=>{
   const day=Number(new URL(location.href).searchParams.get('day')||11);
   Date.now=()=>+new Date(2026,11,day,12);
  });
