@@ -60,11 +60,21 @@ test('archive opens a matched question by stable ID',()=>{
  assert.equal(b.run('state.history.length'),1);
 });
 
-test('original 107 questions and 14 lessons match the recovery checkpoint',()=>{
+test('curriculum outside the scoped rulership fixes is identical to R1.4',()=>{
  const b=boot();
- const original=b.run('JSON.stringify({questions:questions.slice(0,107),lessons:lessons.slice(0,14)})');
+ const original=b.run('JSON.stringify({questions:questions.filter(q=>![21,26,31,36,41,46,498].includes(q.id)),lessons:lessons.filter((_,i)=>i!==6)})');
  const digest=createHash('sha256').update(original).digest('hex');
- assert.equal(digest,'8ef06e41d136f66705386eec4ea8ea52bc335a78006a545051c17149ad7e0d2b');
+ assert.equal(digest,'fbebff68eed3d976d6241bfcf35f04b6bf10ef07e07d57865ecb28aeaba00f67');
+});
+test('Lightning accepts Capricorn for modern Saturn and explains the traditional alternative',()=>{
+ const b=boot();
+ b.run(`shuffle=pool=>[pool.find(q=>q.id===31),...pool.filter(q=>q.id!==31)];start('quick')`);
+ assert.equal(b.run('session[0].id'),31);
+ assert.match(b.elements.get('app').innerHTML,/основной современной схеме ASTRA/);
+ assert.equal(b.run('session[0].a[session[0].c]'),'Козерог');
+ b.run('answer(session[0].c)');
+ assert.equal(b.run('state.stats[31].last'),true);
+ assert.match(b.elements.get('app').innerHTML,/В традиционной системе Сатурн управляет Козерогом и Водолеем/);
 });
 test('archive preserves planet glyphs and matches terms within one result',()=>{
  const b=boot();

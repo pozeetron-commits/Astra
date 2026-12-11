@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обновление ASTRA</title>
+<style>
+body{margin:0;background:#10141f;color:#e5dcc6;font:16px/1.55 system-ui}
+main{max-width:38rem;margin:auto;padding:1.5rem}
+h1{color:#efb47d}
+a{color:#62c9dc}
+</style>
+</head>
+<body>
+<main>
+<h1>Обновление ASTRA</h1>
+<p id="status" role="status">Загрузка обновления…</p>
+<p><a href="./">Открыть ASTRA</a></p>
+</main>
+<script>
+const status=document.getElementById('status');
+async function update(){
+ let registration;
+ const show=()=>{
+  if(registration.waiting){
+   status.textContent='Обновление загружено. Закройте эту вкладку и все окна ASTRA, затем откройте приложение снова с интернетом.';
+  }else if(!registration.installing&&registration.active){
+   status.textContent='Откройте ASTRA и проверьте готовность автономного режима в профиле.';
+  }
+ };
+ const watch=()=>{
+  const worker=registration.installing;
+  worker?.addEventListener('statechange',()=>{
+   if(worker.state==='redundant'&&!registration.waiting){
+    status.textContent='Обновление не загрузилось. Проверьте подключение и перезагрузите эту страницу.';
+   }else show();
+  });
+ };
+ try{
+  registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+  registration.addEventListener('updatefound',watch);
+  navigator.serviceWorker.addEventListener('controllerchange',show);
+  watch();
+  await registration.update();
+  show();
+ }catch{
+  status.textContent='Обновление не загрузилось. Проверьте подключение и перезагрузите эту страницу.';
+ }
+}
+update();
+</script>
+</body>
+</html>
