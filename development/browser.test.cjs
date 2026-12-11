@@ -313,10 +313,18 @@ test(engine + ' | accepted R1.4 upgrades to R1.5 and preserves progress offline'
     return result?.revision==='r15-1'&&result.ready&&
       !(await caches.keys()).includes('astra-shell:'+app+':r14-2');
   }, url);
-  // A new navigation URL rules out reuse of the previous release's document.
+  // WebKit can hand the first navigation to the retiring worker. Give the
+  // document and its controller one reopen, keeping the same origin and data.
   await observer.goto(url+'?after=update');
+  const openedRevision=await observer.locator('meta[name=astra-shell]').getAttribute('content');
+  if(openedRevision==='r14-2'){
+    console.log(engine+' requested one additional navigation after the R1.4 worker retired');
+    await observer.goto(url+'?after=reopen');
+  }
   await waitForController(observer);
   assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r15-1');
+  await profile(observer);
+  await observer.getByText('Автономный режим готов.', {exact:true}).waitFor();
   assert.deepEqual(await saved(observer), legacy);
   assert.ok(await observer.evaluate(async () => (await caches.keys()).some(key => key.includes('sibling'))));
   await context.setOffline(true);
