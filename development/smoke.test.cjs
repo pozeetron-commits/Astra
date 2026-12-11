@@ -13,7 +13,7 @@ function boot(initial=null){
  for(const s of scripts)new vm.Script(s).runInContext(ctx);
  return {run:s=>vm.runInContext(s,ctx),elements,storage};
 }
-test('syntax of inline scripts and service worker',()=>{assert.equal(scripts.length,3);for(const s of scripts)new vm.Script(s);new vm.Script(fs.readFileSync('sw.js','utf8'))});
+test('syntax of inline scripts and service worker',()=>{assert.equal(scripts.length,4);for(const s of scripts)new vm.Script(s);new vm.Script(fs.readFileSync('sw.js','utf8'))});
 test('startup and ten illustrated rooms',()=>{const b=boot();assert.equal((b.elements.get('app').innerHTML.match(/class="room-art /g)||[]).length,10)});
 test('question integrity',()=>{
  const b=boot();
@@ -160,4 +160,34 @@ test('invalid backup cannot replace stored progress; a valid backup restores it'
  await b.run(`importData({files:[{text:async()=>JSON.stringify({...emptyProgress(),fav:[27]})}]})`);
  assert.deepEqual(JSON.parse(b.storage.get('astra-v1')).fav,[27]);
  assert.equal(b.run('storageError'),'');
+});
+
+test('academy preserves all lesson IDs and offers notes, oral recall and a worked chart',()=>{
+ const b=boot();
+ assert.equal(b.run('new Set(courseOrder).size'),28);
+ assert.equal(b.run('Academy.modules[0][0]'),'Десять планет');
+ assert.equal(b.run('Academy.recommended(state)'),0);
+ b.run('lesson(0)');
+ const html=b.elements.get('app').innerHTML;
+ for(const item of ['Конспект от руки','Вслух по памяти','Практика на натальной карте','Разбор карты','18° Лев · дом 1'])assert.ok(html.includes(item),item);
+ b.run('complete(0)');
+ assert.equal(b.run('Academy.recommended(state)'),1);
+ assert.equal(b.run('state.done.length'),1);
+ assert.equal(b.run('state.history.length'),0);
+ assert.equal(b.run('state.stats[0]'),undefined);
+});
+
+test('planets checkpoint covers each of its five topics and shows feedback only at the end',()=>{
+ const b=boot();
+ b.run("start('checkpoint',1);answer(session[0].c)");
+ assert.equal(b.run('session.length'),8);
+ assert.equal(b.run('new Set(session.map(q=>q.id)).size'),8);
+ assert.equal(b.run('new Set(session.map(q=>q.topic)).size'),5);
+ assert.equal(b.run('session.every(q=>q.topic>=5&&q.topic<10)'),true);
+ assert.ok(!b.elements.get('app').innerHTML.includes(b.run('esc(session[0].e)')));
+ b.run("setFormat('recall');next();while(pos<session.length){answer(session[pos].c);next()}");
+ assert.equal(b.run('state.history.at(-1).checkpoint'),1);
+ assert.equal(b.run('state.history.at(-1).score'),8);
+ assert.match(b.elements.get('app').innerHTML,/экзамен сдан/);
+ assert.match(b.elements.get('app').innerHTML,/К моим ошибкам/);
 });

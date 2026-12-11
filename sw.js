@@ -1,12 +1,13 @@
 const scope = self.registration.scope;
 const cachePrefix = `astra-shell:${scope}:`;
-const revision = 'r16-1-1';
+const revision = 'r17-1';
 const CACHE = cachePrefix + revision;
 const index = new URL('index.html', scope).href;
 const shell = new Map([
   ['./index.html', /^text\/html\b/i],
   ['./astra-data.js', /^(?:text|application)\/(?:java|ecma)script\b/i],
   ['./astra-learning.js', /^(?:text|application)\/(?:java|ecma)script\b/i],
+  ['./astra-academy.js', /^(?:text|application)\/(?:java|ecma)script\b/i],
   ['./manifest.json', /^application\/(?:manifest\+)?json\b/i],
   ['./icon.svg', /^image\/svg\+xml\b/i],
   ['./apple-touch-icon.png', /^image\/png\b/i],
