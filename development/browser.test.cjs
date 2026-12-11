@@ -13,7 +13,8 @@ const browserType = {chromium, webkit}[engine];
 assert.ok(browserType, 'ASTRA_BROWSER must be chromium or webkit');
 
 const scope = '/Astra/';
-const previousCommit = 'bca861c744eaef99a42e00d021a8891ab9f8ee2f';
+const stableR14 = '1518d185e25c51f07f2afa58272dff85867bad0c';
+const redirectRegressionR14 = 'bca861c744eaef99a42e00d021a8891ab9f8ee2f';
 const MIME = {
   'index.html': 'text/html; charset=utf-8',
   'update.html': 'text/html; charset=utf-8',
@@ -30,16 +31,16 @@ const legacy = {
   history: [{date: '10.12.2026', mode: 'quick', score: 4, total: 5}], last: 0
 };
 
-function legacyFile(name) {
-  return process.env.ASTRA_BASELINE_DIR
-    ? readFileSync(join(process.env.ASTRA_BASELINE_DIR, name))
-    : execFileSync('git', ['show', previousCommit + ':' + name]);
+function historicalFile(commit, name) {
+  const localDirectory = commit === stableR14 ? process.env.ASTRA_R14_DIR : process.env.ASTRA_BASELINE_DIR;
+  return localDirectory
+    ? readFileSync(join(localDirectory, name))
+    : execFileSync('git', ['show', commit + ':' + name]);
 }
 
-async function setup(t, previous = false, protection = '') {
-  const prior = previous ? {
-    'sw.js': legacyFile('sw.js'), 'index.html': legacyFile('index.html'), 'astra-data.js': legacyFile('astra-data.js')
-  } : null;
+async function setup(t, previous = null, protection = '') {
+  const prior = previous ? Object.fromEntries(['sw.js','index.html','astra-data.js']
+    .map(name => [name, historicalFile(previous, name)])) : null;
   let files = prior;
   const handle = (request, response) => {
     const {pathname, searchParams} = new URL(request.url, 'http://localhost');
@@ -273,8 +274,9 @@ test(engine + ' | fresh browser navigates and studies with network and server do
   assert.deepEqual(await saved(page), recorded);
 });
 
-test(engine + ' | prior worker waits for open windows and upgrades with progress intact', {timeout: 60_000}, async t => {
-  const {context, page, origin, url, upgrade, stop} = await setup(t, true);
+test(engine + ' | accepted R1.4 upgrades to R1.5 and preserves progress offline', {timeout: 60_000}, async t => {
+  const {context, page, origin, url, upgrade, stop} = await setup(t, stableR14, 'canonical');
+  await page.goto(origin+'/fixture-session');
   await page.goto(url);
   await waitForController(page);
   await page.evaluate(progress => localStorage.setItem('astra-v1', JSON.stringify(progress)), legacy);
@@ -286,7 +288,8 @@ test(engine + ' | prior worker waits for open windows and upgrades with progress
   await page.goto(url+'update.html');
   await page.getByText(/Обновление загружено/).waitFor();
   assert.ok(await page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration()).waiting));
-  assert.equal(await second.locator('meta[name=astra-shell]').count(), 0);
+  assert.equal(await second.locator('meta[name=astra-shell]').getAttribute('content'),'r14-2');
+  assert.match(await second.evaluate(()=>questions[21].a[questions[21].c]), /Скорпион/);
   await page.close();
 
   const observer = await context.newPage();
@@ -307,26 +310,42 @@ test(engine + ' | prior worker waits for open windows and upgrades with progress
       channel.port1.onmessage=event=>finish(event.data);
       registration.active.postMessage({type:'astra-offline-status'},[channel.port2]);
     });
-    return result?.revision==='r14-2'&&result.ready&&
-      !(await caches.keys()).includes('astra-shell:'+app+':r14-1');
+    return result?.revision==='r15-1'&&result.ready&&
+      !(await caches.keys()).includes('astra-shell:'+app+':r14-2');
   }, url);
-  // A new navigation URL rules out reuse of the previous release's document.
+  // WebKit can hand the first navigation to the retiring worker. Give the
+  // document and its controller one reopen, keeping the same origin and data.
   await observer.goto(url+'?after=update');
+  const openedRevision=await observer.locator('meta[name=astra-shell]').getAttribute('content');
+  if(openedRevision==='r14-2'){
+    console.log(engine+' requested one additional navigation after the R1.4 worker retired');
+    await observer.goto(url+'?after=reopen');
+  }
   await waitForController(observer);
-  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r14-2');
+  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r15-1');
+  await profile(observer);
+  await observer.getByText('Автономный режим готов.', {exact:true}).waitFor();
   assert.deepEqual(await saved(observer), legacy);
   assert.ok(await observer.evaluate(async () => (await caches.keys()).some(key => key.includes('sibling'))));
   await context.setOffline(true);
   await stop();
   await observer.goto(url);
-  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r14-2');
+  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r15-1');
   assert.deepEqual(await saved(observer), legacy);
+  assert.equal(await observer.evaluate(()=>questions[21].a[questions[21].c]),'Овен');
+  assert.match(await observer.evaluate(()=>lessons[27].text),/Водолей — Уран/);
+  assert.equal(await observer.locator('.room-grid button').count(),8);
+  await room(observer,5);
+  assert.match(await observer.locator('#catalog').innerText(),/Солнце/);
+  await home(observer);
+  await room(observer,3);
+  assert.match(await observer.locator('#app').innerText(),/1 вопрос для повторения/);
 });
 
 
 test(engine + ' | previous release caches a redirected HTML response on a closed HTTPS site',
  async t=>{
-  const {context, page, url, origin, stop} = await setup(t, true, 'canonical');
+  const {context, page, url, origin, stop} = await setup(t, redirectRegressionR14, 'canonical');
   await page.goto(origin+'/fixture-session');
   await page.goto(url);
   await waitForController(page);
@@ -352,12 +371,12 @@ test(engine + ' | closed HTTPS with canonical redirect launches offline and chec
   await profile(page);
   await page.getByText('Автономный режим готов.', {exact:true}).waitFor();
   const cached = await page.evaluate(async app=>{
-    const cache=await caches.open('astra-shell:'+app+':r14-2');
+    const cache=await caches.open('astra-shell:'+app+':r15-1');
     const response=await cache.match(new URL('index.html',app));
     return {redirected:response.redirected,html:await response.text()};
   },url);
   assert.equal(cached.redirected,false);
-  assert.match(cached.html,/<meta name="astra-shell" content="r14-2">/);
+  assert.match(cached.html,/<meta name="astra-shell" content="r15-1">/);
   await context.setOffline(true);
   await stop();
   for (const route of ['?from=icon', 'index.html?from=icon']){
@@ -366,7 +385,7 @@ test(engine + ' | closed HTTPS with canonical redirect launches offline and chec
     assert.equal(await page.evaluate(()=>questions.length),600);
   }
   await page.evaluate(async app=>{
-    const cache=await caches.open('astra-shell:'+app+':r14-2');
+    const cache=await caches.open('astra-shell:'+app+':r15-1');
     await cache.delete(new URL('astra-atlas.webp',app));
   },url);
   await profile(page);

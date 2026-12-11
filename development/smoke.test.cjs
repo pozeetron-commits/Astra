@@ -60,11 +60,56 @@ test('archive opens a matched question by stable ID',()=>{
  assert.equal(b.run('state.history.length'),1);
 });
 
-test('curriculum outside the scoped rulership fixes is identical to R1.4',()=>{
+test('curriculum outside the R1.5 review is identical to accepted R1.4',()=>{
  const b=boot();
- const original=b.run('JSON.stringify({questions:questions.filter(q=>![21,26,31,36,41,46,498].includes(q.id)),lessons:lessons.filter((_,i)=>i!==6)})');
- const digest=createHash('sha256').update(original).digest('hex');
- assert.equal(digest,'fbebff68eed3d976d6241bfcf35f04b6bf10ef07e07d57865ecb28aeaba00f67');
+ const data=JSON.parse(b.run('JSON.stringify({questions,lessons})'));
+ const reviewedQuestions=new Set([1, 4, 6, 9, 11, 16, 21, 26, 36, 41, 46, 49, 50, 51, 52, 60, 61, 62, 64, 98, 100, 101, 102, 103, 104, 105, 106, 188, 189, 190, 223, 229, 262, 283, 288, 289, 290, 294, 314, 321, 322, 376, 381, 392, 398, 443, 447, 461, 467, 474, 507, 581, 593, 594, 599]);
+ const reviewedLessons=new Set([0, 1, 2, 3, 4, 5, 7, 8, 9, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27]);
+ const unchanged={
+  questions:data.questions.filter(q=>!reviewedQuestions.has(q.id)),
+  lessons:data.lessons.filter((_,i)=>!reviewedLessons.has(i))
+ };
+ const digest=createHash('sha256').update(JSON.stringify(unchanged)).digest('hex');
+ assert.equal(digest,'40b7965d6842330c71ebd9fc9e0b4cb3275acc5a2b942a4fc9e3cd424be8fa8f');
+});
+test('all twelve sign lessons, rulership questions and the ASTRA table agree',()=>{
+ const b=boot();
+ const {questions,lessons}=JSON.parse(b.run('JSON.stringify({questions,lessons})'));
+ const expected=[
+  ['Овен','Марс',100],['Телец','Венера',16],['Близнецы','Меркурий',11],
+  ['Рак','Луна',101],['Лев','Солнце',102],['Дева','Меркурий',103],
+  ['Весы','Венера',104],['Скорпион','Плутон',188],['Стрелец','Юпитер',106],
+  ['Козерог','Сатурн',105],['Водолей','Уран',190],['Рыбы','Нептун',189]
+ ];
+ const extraRulers={16:'Телец и Весы',11:'Близнецы и Дева'};
+ for(const [index,[sign,ruler,id]] of expected.entries()){
+  assert.equal(lessons[14+index].title,sign);
+  const primary=lessons[14+index].text.split('\n').find(line=>line.includes('Основной управитель'));
+  assert.ok(primary?.includes('в современной схеме ASTRA: '+ruler),sign);
+  assert.ok(lessons[27].text.includes(sign+' — '+ruler),sign);
+  assert.equal(questions[id].a[questions[id].c],extraRulers[id]??ruler);
+  assert.match(questions[id].q,/современной схеме ASTRA/);
+ }
+ assert.equal(questions[21].a[questions[21].c],'Овен');
+ assert.equal(questions[26].a[questions[26].c],'Стрелец');
+ assert.match(lessons[27].text,/Скорпион — Марс; Водолей — Сатурн; Рыбы — Юпитер/);
+});
+test('orbs from distances and circular longitudes match 32 numeric answer keys',()=>{
+ const b=boot();
+ const q=JSON.parse(b.run('JSON.stringify(questions)'));
+ const angle=(a,b)=>Math.min(Math.abs(a-b),360-Math.abs(a-b));
+ for(const item of q.slice(79,89)){
+  const [distance,exact]=[...item.q.matchAll(/(\d+)°/g)].map(m=>Number(m[1]));
+  assert.equal(item.a[item.c],Math.abs(distance-exact)+'°',String(item.id));
+ }
+ for(const item of q.slice(163,183)){
+  const [a,b,exact]=[...item.q.matchAll(/(\d+)°/g)].map(m=>Number(m[1]));
+  assert.equal(item.a[item.c],Math.abs(angle(a,b)-exact)+'°',String(item.id));
+ }
+ for(const item of q.slice(316,318)){
+  const [a,b]=[...item.q.matchAll(/(\d+)°/g)].map(m=>Number(m[1]));
+  assert.equal(item.a[item.c],angle(a,b)+'°',String(item.id));
+ }
 });
 test('Lightning accepts Capricorn for modern Saturn and explains the traditional alternative',()=>{
  const b=boot();

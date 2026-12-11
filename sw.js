@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = `astra-shell:${scope}:`;
-const revision = 'r14-2';
+const revision = 'r15-1';
 const CACHE = cachePrefix + revision;
 const index = new URL('index.html', scope).href;
 const shell = new Map([
