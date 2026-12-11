@@ -274,7 +274,7 @@ test(engine + ' | fresh browser navigates and studies with network and server do
 });
 
 test(engine + ' | prior worker waits for open windows and upgrades with progress intact', {timeout: 60_000}, async t => {
-  const {context, page, origin, url, upgrade} = await setup(t, true);
+  const {context, page, origin, url, upgrade, stop} = await setup(t, true);
   await page.goto(url);
   await waitForController(page);
   await page.evaluate(progress => localStorage.setItem('astra-v1', JSON.stringify(progress)), legacy);
@@ -295,14 +295,32 @@ test(engine + ' | prior worker waits for open windows and upgrades with progress
   await second.close();
   await observer.waitForFunction(async app => {
     const registration = await navigator.serviceWorker.getRegistration(app);
-    return registration?.active?.state === 'activated' && !registration.waiting &&
+    if(registration?.active?.state !== 'activated' || registration.waiting)return false;
+    const result = await new Promise(resolve=>{
+      const channel=new MessageChannel();
+      const finish=value=>{
+        clearTimeout(timeout);
+        channel.port1.close();
+        resolve(value);
+      };
+      const timeout=setTimeout(()=>finish(null),500);
+      channel.port1.onmessage=event=>finish(event.data);
+      registration.active.postMessage({type:'astra-offline-status'},[channel.port2]);
+    });
+    return result?.revision==='r14-2'&&result.ready&&
       !(await caches.keys()).includes('astra-shell:'+app+':r14-1');
   }, url);
-  await observer.goto(url);
+  // A new navigation URL rules out reuse of the previous release's document.
+  await observer.goto(url+'?after=update');
   await waitForController(observer);
   assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r14-2');
   assert.deepEqual(await saved(observer), legacy);
   assert.ok(await observer.evaluate(async () => (await caches.keys()).some(key => key.includes('sibling'))));
+  await context.setOffline(true);
+  await stop();
+  await observer.goto(url);
+  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r14-2');
+  assert.deepEqual(await saved(observer), legacy);
 });
 
 
