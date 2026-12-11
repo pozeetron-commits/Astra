@@ -60,17 +60,17 @@ test('archive opens a matched question by stable ID',()=>{
  assert.equal(b.run('state.history.length'),1);
 });
 
-test('curriculum outside the R1.5 review is identical to accepted R1.4',()=>{
+test('curriculum outside the R1.7 review is identical to R1.6.1',()=>{
  const b=boot();
  const data=JSON.parse(b.run('JSON.stringify({questions,lessons})'));
- const reviewedQuestions=new Set([1, 4, 6, 9, 11, 16, 21, 26, 36, 41, 46, 49, 50, 51, 52, 60, 61, 62, 64, 98, 100, 101, 102, 103, 104, 105, 106, 188, 189, 190, 223, 229, 262, 283, 288, 289, 290, 294, 314, 321, 322, 376, 381, 392, 398, 443, 447, 461, 467, 474, 507, 581, 593, 594, 599]);
- const reviewedLessons=new Set([0, 1, 2, 3, 4, 5, 7, 8, 9, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27]);
+ const reviewedQuestions=new Set([63,65,66,90,92,94,96,99,212,213,320,329,396,424,529,554,572]);
+ const reviewedLessons=new Set([10,11,13,26]);
  const unchanged={
   questions:data.questions.filter(q=>!reviewedQuestions.has(q.id)),
   lessons:data.lessons.filter((_,i)=>!reviewedLessons.has(i))
  };
  const digest=createHash('sha256').update(JSON.stringify(unchanged)).digest('hex');
- assert.equal(digest,'40b7965d6842330c71ebd9fc9e0b4cb3275acc5a2b942a4fc9e3cd424be8fa8f');
+ assert.equal(digest,'f8de50ee27c6e16f7701734e1ddbdc80c202166ca5d16dbb3af4d1b38121260e');
 });
 test('all twelve sign lessons, rulership questions and the ASTRA table agree',()=>{
  const b=boot();
