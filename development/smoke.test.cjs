@@ -13,7 +13,7 @@ function boot(initial=null){
  for(const s of scripts)new vm.Script(s).runInContext(ctx);
  return {run:s=>vm.runInContext(s,ctx),elements,storage};
 }
-test('syntax of inline scripts and service worker',()=>{assert.equal(scripts.length,3);for(const s of scripts)new vm.Script(s);new vm.Script(fs.readFileSync('sw.js','utf8'))});
+test('syntax of inline scripts and service worker',()=>{assert.equal(scripts.length,4);for(const s of scripts)new vm.Script(s);new vm.Script(fs.readFileSync('sw.js','utf8'))});
 test('startup and ten illustrated rooms',()=>{const b=boot();assert.equal((b.elements.get('app').innerHTML.match(/class="room-art /g)||[]).length,10)});
 test('question integrity',()=>{
  const b=boot();
@@ -60,17 +60,17 @@ test('archive opens a matched question by stable ID',()=>{
  assert.equal(b.run('state.history.length'),1);
 });
 
-test('curriculum outside the R1.5 review is identical to accepted R1.4',()=>{
+test('curriculum outside the R1.7 review is identical to R1.6.1',()=>{
  const b=boot();
  const data=JSON.parse(b.run('JSON.stringify({questions,lessons})'));
- const reviewedQuestions=new Set([1, 4, 6, 9, 11, 16, 21, 26, 36, 41, 46, 49, 50, 51, 52, 60, 61, 62, 64, 98, 100, 101, 102, 103, 104, 105, 106, 188, 189, 190, 223, 229, 262, 283, 288, 289, 290, 294, 314, 321, 322, 376, 381, 392, 398, 443, 447, 461, 467, 474, 507, 581, 593, 594, 599]);
- const reviewedLessons=new Set([0, 1, 2, 3, 4, 5, 7, 8, 9, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27]);
+ const reviewedQuestions=new Set([21,26,31,36,41,46,63,65,66,90,92,94,96,99,100,101,102,103,104,105,106,184,185,188,189,190,199,201,212,213,284,289,290,295,298,299,320,329,330,346,352,360,365,368,376,381,392,396,398,408,414,420,424,426,430,442,447,461,467,474,492,498,501,507,529,554,572,578,582,583,585,586,587,588,589,590,593,594,596]);
+ const reviewedLessons=new Set([0,1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]);
  const unchanged={
   questions:data.questions.filter(q=>!reviewedQuestions.has(q.id)),
   lessons:data.lessons.filter((_,i)=>!reviewedLessons.has(i))
  };
  const digest=createHash('sha256').update(JSON.stringify(unchanged)).digest('hex');
- assert.equal(digest,'40b7965d6842330c71ebd9fc9e0b4cb3275acc5a2b942a4fc9e3cd424be8fa8f');
+ assert.equal(digest,'83aa3df12f99b904881b221b5879b210fc486205469a5f0edaa9c2201a3b9e40');
 });
 test('all twelve sign lessons, rulership questions and the ASTRA table agree',()=>{
  const b=boot();
@@ -92,7 +92,7 @@ test('all twelve sign lessons, rulership questions and the ASTRA table agree',()
  }
  assert.equal(questions[21].a[questions[21].c],'Овен');
  assert.equal(questions[26].a[questions[26].c],'Стрелец');
- assert.match(lessons[27].text,/Скорпион — Марс; Водолей — Сатурн; Рыбы — Юпитер/);
+ assert.doesNotMatch(lessons[27].text,/Скорпион — Марс|Водолей — Сатурн|Рыбы — Юпитер/);
 });
 test('orbs from distances and circular longitudes match 32 numeric answer keys',()=>{
  const b=boot();
@@ -111,7 +111,7 @@ test('orbs from distances and circular longitudes match 32 numeric answer keys',
   assert.equal(item.a[item.c],angle(a,b)+'°',String(item.id));
  }
 });
-test('Lightning accepts Capricorn for modern Saturn and explains the traditional alternative',()=>{
+test('Lightning accepts Capricorn and the archive preserves traditional Saturn',()=>{
  const b=boot();
  b.run(`shuffle=pool=>[pool.find(q=>q.id===31),...pool.filter(q=>q.id!==31)];start('quick')`);
  assert.equal(b.run('session[0].id'),31);
@@ -119,6 +119,10 @@ test('Lightning accepts Capricorn for modern Saturn and explains the traditional
  assert.equal(b.run('session[0].a[session[0].c]'),'Козерог');
  b.run('answer(session[0].c)');
  assert.equal(b.run('state.stats[31].last'),true);
+ assert.doesNotMatch(b.elements.get('app').innerHTML,/традиционной системе/);
+ b.run("go('schools')");
+ assert.match(b.elements.get('app').innerHTML,/Водолей — Сатурн/);
+ assert.equal(b.run('state.stats[31].total'),1);
  assert.match(b.elements.get('app').innerHTML,/В традиционной системе Сатурн управляет Козерогом и Водолеем/);
 });
 test('archive preserves planet glyphs and matches terms within one result',()=>{
@@ -156,4 +160,65 @@ test('invalid backup cannot replace stored progress; a valid backup restores it'
  await b.run(`importData({files:[{text:async()=>JSON.stringify({...emptyProgress(),fav:[27]})}]})`);
  assert.deepEqual(JSON.parse(b.storage.get('astra-v1')).fav,[27]);
  assert.equal(b.run('storageError'),'');
+});
+
+test('academy preserves all lesson IDs and offers notes, oral recall and a worked chart',()=>{
+ const b=boot();
+ assert.equal(b.run('new Set(courseOrder).size'),28);
+ assert.equal(b.run('Academy.modules[0][0]'),'Десять планет');
+ assert.equal(b.run('Academy.recommended(state)'),0);
+ b.run('lesson(0)');
+ const html=b.elements.get('app').innerHTML;
+ for(const item of ['Конспект от руки','Вслух по памяти','Практика на натальной карте','Разбор карты','18° Лев · дом 1'])assert.ok(html.includes(item),item);
+ b.run('complete(0)');
+ assert.equal(b.run('Academy.recommended(state)'),1);
+ assert.equal(b.run('state.done.length'),1);
+ assert.equal(b.run('state.history.length'),0);
+ assert.equal(b.run('state.stats[0]'),undefined);
+});
+
+test('planets checkpoint covers each of its five topics and shows feedback only at the end',()=>{
+ const b=boot();
+ b.run("start('checkpoint',1);answer(session[0].c)");
+ assert.equal(b.run('session.length'),8);
+ assert.equal(b.run('new Set(session.map(q=>q.id)).size'),8);
+ assert.equal(b.run('new Set(session.map(q=>q.topic)).size'),5);
+ assert.equal(b.run('session.every(q=>q.topic>=5&&q.topic<10)'),true);
+ assert.ok(!b.elements.get('app').innerHTML.includes(b.run('esc(session[0].e)')));
+ b.run("setFormat('recall');next();while(pos<session.length){answer(session[pos].c);next()}");
+ assert.equal(b.run('state.history.at(-1).checkpoint'),1);
+ assert.equal(b.run('state.history.at(-1).score'),8);
+ assert.match(b.elements.get('app').innerHTML,/экзамен сдан/);
+ assert.match(b.elements.get('app').innerHTML,/К моим ошибкам/);
+});
+
+test('2/2 calendar follows the owner’s anchor civil date and honours daily overrides',()=>{
+ const b=boot();
+ const days=b.run(`JSON.stringify(['2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14']
+  .map(day=>StudyCalendar.shift(StudyCalendar.defaults,day).load))`);
+ assert.deepEqual(JSON.parse(days),[10,5,5,10,10,5]);
+ assert.equal(b.run("StudyCalendar.valid({...StudyCalendar.defaults,anchor:'2026-02-29'})"),false);
+ b.run(`state.calendar={...StudyCalendar.defaults,override:{date:'2026-12-11',length:20}}`);
+ assert.equal(b.run('StudyCalendar.load(state.calendar,+new Date(2026,11,11,23,59))'),20);
+ assert.equal(b.run('StudyCalendar.load(state.calendar,+new Date(2026,11,12,0,1))'),10);
+ b.run(`saveCalendar({elements:{namedItem:k=>({value:({anchor:'2026-12-12',workDays:1,restDays:3,workLoad:10,restLoad:20})[k]})}})`);
+ const data=JSON.parse(b.storage.get('astra-v1'));
+ assert.equal(data.calendar.anchor,'2026-12-12');
+ assert.equal(data.calendar.override,undefined);
+ assert.equal(data.calendar.restLoad,20);
+ assert.equal(boot(JSON.stringify(data)).run('state.calendar.restDays'),3);
+ assert.throws(()=>b.run(`parseProgress(JSON.stringify({...state,calendar:{...state.calendar,workDays:0}}))`),/Invalid study calendar/);
+});
+
+test('calendar skips DST gaps by civil day',()=>{
+ const b=boot();
+ const before=process.env.TZ;
+ try{
+  process.env.TZ='America/New_York';
+  const days=b.run("JSON.stringify(StudyCalendar.week(StudyCalendar.defaults,+new Date(2026,2,7,23,30)).map(d=>d.date))");
+  assert.deepEqual(JSON.parse(days).slice(0,4),['2026-03-07','2026-03-08','2026-03-09','2026-03-10']);
+ }finally{
+  if(before===undefined)delete process.env.TZ;
+  else process.env.TZ=before;
+ }
 });

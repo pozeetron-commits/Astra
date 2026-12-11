@@ -3,7 +3,7 @@ on:
   push:
     branches: [astra-r13-dev]
   pull_request:
-    branches: [main, astra-r13-dev, astra-r14-stable, astra-r15-methodology, astra-r16-learning]
+    branches: [main, astra-r13-dev, astra-r14-stable, astra-r15-methodology, astra-r16-learning, astra-r16-1-acceptance]
 permissions:
   contents: read
 jobs:
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check sw.js && node --check astra-data.js && node --check astra-learning.js
+      - run: node --check sw.js && node --check astra-data.js && node --check astra-learning.js && node --check astra-academy.js
       - run: node --test development/smoke.test.cjs development/sw.test.cjs development/learning.test.cjs
 
   browser:

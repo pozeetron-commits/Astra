@@ -99,3 +99,21 @@ test('original room assets remain byte-for-byte unchanged',()=>{
   ['astra-room.webp','ef65bbd50117df6f196851c88285ac240f4de8d72d2a4adddec6b35a3399f72c']
  ])assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),expected);
 });
+
+test('teacher uses evidence by lesson and recommends due work before weak material',()=>{
+ const s=state();
+ s.stats[5]={total:2,correct:0,wrong:2,last:false};
+ assert.equal(L.focus(s,questions,at).length,0);
+ s.stats[6]={total:3,correct:1,wrong:2,last:false};
+ for(const id of [5,6])s.learning.cards[id]=L.review(undefined,{correct:false,grade:0,confidence:true},at);
+ const weak=L.focus(s,questions,at)[0];
+ assert.equal(weak.topic,1);
+ assert.equal(weak.wrong,4);
+ assert.equal(L.teachingAction(s,questions,at,2).topic,1);
+ const later=at+10*60_000;
+ assert.equal(L.teachingAction(s,questions,later,2).kind,'review');
+ const plan=L.plan(s,questions,later,{goal:10,nextLesson:2});
+ assert.ok(plan.candidates.some(item=>item.q.id===5));
+ assert.equal(new Set(plan.candidates.map(item=>item.q.id)).size,plan.candidates.length);
+ assert.equal(L.teachingAction(state(),questions,at,2).topic,2);
+});

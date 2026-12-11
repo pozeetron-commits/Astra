@@ -5,11 +5,11 @@ const fs=require('node:fs');
 const source=fs.readFileSync('sw.js','utf8');
 const scope='https://astra.test/Astra/';
 const index=scope+'index.html';
-const current='astra-shell:'+scope+':r16-1-1';
-const previous='astra-shell:'+scope+':r16-1';
+const current='astra-shell:'+scope+':r17-2';
+const previous='astra-shell:'+scope+':r16-1-1';
 const sibling='astra-shell:https://astra.test/Lab/:r14-1';
-const app='<meta name="astra-shell" content="r16-1-1"><title>ASTRA</title>';
-const types={'astra-data.js':'text/javascript','astra-learning.js':'text/javascript','manifest.json':'application/manifest+json',
+const app='<meta name="astra-shell" content="r17-2"><title>ASTRA</title>';
+const types={'astra-data.js':'text/javascript','astra-learning.js':'text/javascript','astra-academy.js':'text/javascript','manifest.json':'application/manifest+json',
  'icon.svg':'image/svg+xml','apple-touch-icon.png':'image/png','astra-room.webp':'image/webp','astra-atlas.webp':'image/webp','astra-riddle.webp':'image/webp','astra-elixir.webp':'image/webp','astra-riddle-icon.png':'image/png','astra-elixir-icon.png':'image/png'};
 
 function boot(overrides={}) {

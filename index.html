@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="astra-shell" content="r16-1-1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10141f"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="ASTRA"><title>ASTRA — Убежище звездочёта</title><style>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="astra-shell" content="r17-2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10141f"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="ASTRA"><title>ASTRA — Убежище звездочёта</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101b19;color:#e5dcc6;font:16px system-ui;line-height:1.55}main{max-width:760px;margin:auto;padding:16px 16px 100px}header{display:flex;justify-content:space-between;align-items:center;color:#d5a35b;letter-spacing:3px}h1,h2,h3{line-height:1.25}h1{font-size:25px}h2{font-size:21px}small,.muted{color:#a7c39a}button,input,select{font:inherit;color:inherit;background:#25382e;border:1px solid #617957;border-radius:4px;padding:12px;min-height:44px}button{cursor:pointer;text-align:left}button:hover,button:focus{border-color:#62c9dc}button.primary{background:#91b879;color:#14251b;font-weight:bold}button:disabled{opacity:.55}input{width:100%}.panel{background:#1c2b25;border:1px solid #526b53;box-shadow:3px 3px #0a1410;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid button{min-height:85px}nav{position:fixed;bottom:0;left:0;right:0;background:#18251f;border-top:1px solid #617957;display:flex;justify-content:center;padding:6px 4px max(6px,env(safe-area-inset-bottom));gap:4px}nav button{font-size:12px;text-align:center;flex:1;max-width:145px;border:0;padding:8px 2px}nav b{display:block;font-size:20px;color:#d5a35b}.bar{height:8px;background:#344332;margin:8px 0}.bar i{display:block;height:100%;background:#91b879}.hero{width:100%;image-rendering:pixelated;display:block;border:1px solid #617957}.answer{display:block;width:100%;margin:8px 0}.good{color:#a9d894}.bad{color:#f0a38e}.tag{color:#62c9dc;font-size:13px}a{color:#62c9dc}details{margin:10px 0}summary{cursor:pointer} @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 header{border-bottom:1px solid #526b53;margin-bottom:12px}.hero{aspect-ratio: 2/1;object-fit:cover}.panel{border-radius:8px}.grid button{background:linear-gradient(145deg,#2c4035,#1c2b25);border-left:3px solid #8a9b70}.grid button:nth-child(3n){border-left-color:#62c9dc}button:focus-visible{outline:2px solid #62c9dc;outline-offset:2px}body{background:radial-gradient(ellipse at top,#263a32,#101b19 65%)} body{background:radial-gradient(ellipse at top,#25253d,#10141f 65%);color:#e5dcc6}header{color:#efb47d;border-color:#49465e}button,input,select{background:#24283b;border-color:#56516e}nav{background:#151923;border-color:#49465e}.panel{background:#1c2131;border-color:#49465e;box-shadow:3px 3px #0b101a}.grid button{background:linear-gradient(145deg,#303044,#1c2131);border-left-color:#a16cc9}button.primary{background:#d9a36b;color:#171923}.muted,small{color:#b9b4cd}.bar{background:#303343}.bar i{background:#55bfc8}.hero{border-color:#56516e;border-radius:8px}nav b{color:#efb47d}header h1{letter-spacing:5px;text-shadow:2px 2px #503b52}/* Compact mobile layout */header{margin-bottom:10px;padding-bottom:8px}header h1{font-size:23px;margin:6px 0;letter-spacing:4px}header button{min-width:44px;text-align:center;padding:6px}.resume{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:12px}.resume h2{font-size:17px;margin:0;grid-column:1/-1}.resume p{margin:0}.resume button{padding:8px 12px}.hero{image-rendering:auto}nav button{min-height:48px}nav b{line-height:1.15;margin-bottom:3px}@media(max-width:480px){main{padding:12px 12px 100px}.grid button{min-height:76px;padding:10px;font-size:15px}.resume button{font-size:14px}}.room-art{display:block;width:100%;aspect-ratio:32/21;background-image:url('./astra-atlas.webp');background-size:200% 400%;background-repeat:no-repeat;border-radius:6px;border:1px solid #56516e}.room-grid button{padding:7px;overflow:hidden;text-align:left}.room-grid .room-art{margin-bottom:7px}.room-banner{max-width:480px;margin:0 auto 12px}.room-grid small{display:block}.extra-grid{margin-top:10px}.catalog-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}.catalog-controls>*{min-width:0;width:100%}.catalog-questions li{margin:8px 0}.catalog-questions button{width:100%}.panel,.answer,h2{overflow-wrap:anywhere}
 /* Keep controls clear of the home indicator and the notch in standalone Safari. */
@@ -18,7 +18,13 @@ button[aria-pressed=true]{border-color:#efb47d}
 .plan-lengths button{flex:1;min-width:0;text-align:center;padding:8px 4px}
 .plan-lengths small{display:block;color:inherit}
 
-</style><main><header><h1>✦ ASTRA</h1><button aria-label="Открыть архив" onclick="go('library')">⌕</button></header><div id="app"></div></main><nav aria-label="Учебные комнаты"><button onclick="go('home')"><b>⌂</b>База</button><button onclick="go('course')"><b>▤</b>Учёба</button><button onclick="start('quick')"><b>ϟ</b>Молния</button><button onclick="go('library')"><b>⌕</b>Архив</button><button onclick="go('profile')"><b>▥</b>Профиль</button></nav><script src="astra-data.js"></script><script src="astra-learning.js"></script><script>
+
+.chart-wheel{width:min(100%,276px);aspect-ratio:1;margin:12px auto;position:relative;border-radius:50%;border:2px solid #73557e;background:repeating-conic-gradient(#29233d 0deg 29deg,#73557e 29deg 30deg)}
+.chart-point{position:absolute;transform:translate(-50%,-50%);font-size:clamp(14px,4vw,20px);line-height:1}
+.chart-point.current{color:#ffd994;text-shadow:0 0 4px #a66c43}
+.chart-data{font-size:.92em;line-height:1.55}
+.calendar-form label{display:grid;gap:4px;margin-bottom:12px}.calendar-form input,.calendar-form select{min-width:0;width:100%;font-size:16px}
+</style><main><header><h1>✦ ASTRA</h1><button aria-label="Открыть архив" onclick="go('library')">⌕</button></header><div id="app"></div></main><nav aria-label="Учебные комнаты"><button onclick="go('home')"><b>⌂</b>База</button><button onclick="go('course')"><b>▤</b>Учёба</button><button onclick="start('quick')"><b>ϟ</b>Молния</button><button onclick="go('library')"><b>⌕</b>Архив</button><button onclick="go('profile')"><b>▥</b>Профиль</button></nav><script src="astra-data.js"></script><script src="astra-learning.js"></script><script src="astra-academy.js"></script><script>
 const $=id=>document.getElementById(id);
 const progressKey='astra-v1';
 function emptyProgress(){return {done:[],fav:[],stats:{},history:[],last:0,learning:Learning.fresh()}}
@@ -38,6 +44,7 @@ function parseProgress(source,{allowPartial=false}={}){
    !isRecord(value.stats)||!Object.entries(value.stats).every(([id,stat])=>/^\d+$/.test(id)&&validStats(stat))||
    !Array.isArray(value.history)||!value.history.every(validHistory))throw new Error('Invalid progress');
  if(value.learning!==undefined&&!Learning.valid(value.learning))throw new Error('Invalid learning progress');
+ if(value.calendar!==undefined&&!StudyCalendar.valid(value.calendar))throw new Error('Invalid study calendar');
  return {...value,learning:value.learning??Learning.fresh()};
 }
 let state=emptyProgress(), storageError='', protectStoredProgress=false, lastSaved=null;
@@ -108,47 +115,125 @@ function go(v){
   showCourse();
  }else if(v==='library'||v==='fav'){
   const library=v==='library';
-  show(`${roomArt(library?2:5,'room-banner')}<h2>${library?'Архив знаний':'Избранное'}</h2>${library?catalogControls():''}<div id="catalog"></div>`);
+  show(`${roomArt(library?2:5,'room-banner')}<h2>${library?'Архив знаний':'Избранное'}</h2>${library?catalogControls()+btn('Справка о других школах',"go('schools')"):''}<div id="catalog"></div>`);
   catalog('',v);
+ }else if(v==='schools'){
+  showSchoolArchive();
  }else if(v==='exam'){
-  show(`${roomArt(4,'room-banner')}<h2>Экзаменационный зал</h2><div class="panel"><h3>Функции десяти планет</h3><p>20 вопросов, без подсказок до завершения. Порог 85%.</p>${btn('Начать экзамен',"start('exam')",'primary')}</div><p class="muted">Экзамены следующих модулей появятся после наполнения курса.</p>`);
+  show(`${roomArt(4,'room-banner')}<h2>Экзаменационный зал</h2><div class="panel"><h3>Функции десяти планет</h3><p>20 вопросов, без подсказок до завершения. Порог 85%.</p>${btn('Начать экзамен',"start('exam')",'primary')}</div><h3>Промежуточные экзамены</h3>${checkpointButtons()}`);
  }else if(v==='errors'){
   showErrors();
  }else if(v==='elixir'){
   showElixir();
  }else if(v==='profile'){
   showProfile();
+ }else if(v==='calendar'){
+  showCalendar();
  }
 }
 
-const courseModules=[
- ['Планеты',Array.from({length:10},(_,i)=>i)],
- ['Знаки зодиака',Array.from({length:12},(_,i)=>i+14)],
- ['Стихии и кресты',[10]],['Дома',[12,26]],['Аспекты и орбисы',[11]],
- ['Управители и диспозиторы',[27]],['Прогностика',[13]]
-];
+const courseModules=Academy.modules;
 const courseOrder=courseModules.flatMap(([,ids])=>ids);
+function checkpointButtons(module){
+ return Academy.checkpoints.filter(item=>module===undefined||item.module===module).map(item=>{
+  const results=state.history.filter(entry=>entry.mode==='checkpoint'&&entry.checkpoint===item.id);
+  const latest=results.at(-1);
+  const score=latest?`Последний результат — ${latest.score} из ${latest.total}`: '8 вопросов · порог 85%';
+  return `<div class="panel"><h3>${esc(item.title)}</h3><p>${score}</p>${btn('Промежуточный экзамен',`start('checkpoint',${item.id})`)}</div>`;
+ }).join('');
+}
+function lessonWorkshop(i){
+ const practice=Academy.practice[i];
+ if(!practice)return '<p><strong>Конспект.</strong> От руки запиши правило и свой пример. Закрой материал и объясни пример вслух.</p>';
+ const [note,task,solution]=practice;
+ const comparison=i===0?`<details class="panel"><summary>Сравни две карты</summary><p>Во второй карте ASC 0° Стрельца. Найди Солнце в каждой карте. Что сохранилось при той же долготе и какая часть разбора поменялась?</p>${chartView(Academy.comparison,i)}<details><summary>Разбор сравнения</summary><p>В обеих картах Солнце на 18° Льва. Во второй оно в IX доме. Тема авторского самовыражения может относиться к образованию или мировоззрению вместо предъявления себя в I доме.</p></details></details>`:'';
+ return `<p><strong>Конспект от руки.</strong> ${esc(note)}</p><p><strong>Вслух по памяти.</strong> Закрой теорию. Назови символ, функцию и обитель планеты, затем сверь ответ.</p>
+ <details class="panel"><summary>Практика на натальной карте</summary><p>Учебная карта с заданными положениями. ASC 0° Льва, дома по целым знакам.</p>
+ ${chartView(Academy.chart,i)}<p>${esc(task)}</p><details><summary>Разбор карты</summary><p>${esc(solution)}</p></details></details>${comparison}`;
+}
+function chartView({asc,longitudes},i){
+ const labels=longitudes.map((lambda,id)=>{
+  const angle=(lambda-asc)*Math.PI/180;
+  const radius=[38,32,41,26,38,31,43,32,41,37][id];
+  return `<span class="chart-point ${id===i?'current':''}" style="left:${50+radius*Math.sin(angle)}%;top:${50-radius*Math.cos(angle)}%">${Academy.glyphs[id]}</span>`;
+ }).join('');
+ const coordinates=longitudes.map((lambda,id)=>{
+  const pos=Academy.position(lambda,asc);
+  const entry=`${esc(lessons[id].title)} · ${pos.degree}° ${pos.sign} · дом ${pos.house}`;
+  return id===i?`<li><strong>${entry}</strong></li>`:`<li>${entry}</li>`;
+ }).join('');
+ return `<div class="chart-wheel" aria-hidden="true">${labels}</div><details><summary>Положения объектов</summary><ul class="chart-data">${coordinates}</ul></details>`;
+}
 function moduleProgress(ids){
  const read=ids.filter(id=>state.done.includes(id)).length;
  const practiced=ids.filter(id=>questions.some(q=>q.topic===id&&state.stats[q.id]?.correct>0)).length;
  return `Прочитано: ${read}/${ids.length} · Есть верные ответы: ${practiced}/${ids.length}`;
 }
 function showCourse(){
- const nextId=courseOrder.find(id=>!state.done.includes(id));
- const modules=courseModules.map(([name,ids])=>`<details class="panel" ${ids.includes(nextId)?'open':''}><summary><strong>${name}</strong> · <small>${moduleProgress(ids)}</small></summary><ol>${ids.map(id=>`<li>${esc(lessons[id].title)} · <small>${state.done.includes(id)?'Прочитан':'К чтению'}</small><div>${btn('Читать',`lesson(${id})`)} ${btn('Тест',`start('topic',${id})`)}</div></li>`).join('')}</ol></details>`).join('');
- show(`${roomArt(0,'room-banner')}<h2>Учебные модули</h2><div class="panel"><h3>Мой урок сегодня</h3><p><strong>Эйва</strong> · ${esc(Learning.mentor(state,questions,Date.now()))}</p>${btn('Мой урок сегодня','showPlan()','primary')}</div><div class="panel">${btn('К последнему уроку',`lesson(${state.last})`)} ${nextId===undefined?'':btn('Рекомендуемый: '+esc(lessons[nextId].title),`lesson(${nextId})`)}</div>${modules}`);
+ const nextId=Academy.recommended(state);
+ const modules=courseModules.map(([name,ids],module)=>`<details class="panel" ${ids.includes(nextId)?'open':''}><summary><strong>${name}</strong> · <small>${moduleProgress(ids)}</small></summary><ol>${ids.map(id=>`<li>${esc(lessons[id].title)} · <small>${state.done.includes(id)?'Прочитан':'К чтению'}</small><div>${btn('Читать',`lesson(${id})`)} ${btn('Тест',`start('topic',${id})`)}</div></li>`).join('')}</ol>${checkpointButtons(module)}</details>`).join('');
+ show(`${roomArt(0,'room-banner')}<h2>Учебные модули</h2><p>Начни с «Десяти планет». Учись по порядку или открой нужную тему.</p><div class="panel"><h3>Мой урок сегодня</h3>${teacherPanel(Date.now())}${btn('Мой урок сегодня','showPlan()','primary')}</div><div class="panel">${btn('К последнему уроку',`lesson(${state.last})`)} ${nextId===undefined?'':btn('Рекомендуемый: '+esc(lessons[nextId].title),`lesson(${nextId})`)}</div>${modules}`);
+}
+function teacherPanel(now){
+ const action=Learning.teachingAction(state,questions,now,Academy.recommended(state));
+ const tip=Learning.mentor(state,questions,now);
+ const next=action.kind==='review'?btn('К повторениям',"go('elixir')"):
+  action.kind==='repair'?btn('Разобрать '+esc(lessons[action.topic].title),`lesson(${action.topic})`):
+  action.kind==='lesson'?btn('Следующий урок: '+esc(lessons[action.topic].title),`lesson(${action.topic})`):'';
+ const detail=action.kind==='repair'?`<p>В уроке «${esc(lessons[action.topic].title)}» накопилось ошибок: ${action.wrong}. Сверь правило и затем проверь себя на тесте.</p>`:'';
+ return `<div class="panel"><h3>Эйва</h3><p>${esc(tip)}</p>${detail}${next}</div>`;
+}
+function personalPlan(now){
+ return Learning.plan(state,questions,now,{goal:StudyCalendar.load(calendarPreferences(),now),nextLesson:Academy.recommended(state)});
 }
 const lengthNames={5:'Молния',10:'Тренировка',20:'Погружение'};
 function setLength(value){
  if(!Learning.lengths.includes(value))return;
- syncProgress();state.learning.length=value;save();showPlan();
+ syncProgress();
+ state.learning.length=value;
+ state.calendar={...calendarPreferences(),override:{date:StudyCalendar.dateKey(Date.now()),length:value}};
+ save();showPlan();
+}
+function calendarPreferences(){return state.calendar??StudyCalendar.defaults}
+function resetDailyLoad(){
+ syncProgress();
+ if(state.calendar?.override){delete state.calendar.override;save()}
+ showPlan();
+}
+function showCalendar(){
+ const now=Date.now(), prefs=calendarPreferences();
+ const dayName=working=>working?'Рабочий день':'Выходной';
+ const week=StudyCalendar.week(prefs,now).map(({date,working,load},i)=>{
+  const label=new Date(date+'T12:00:00Z').toLocaleDateString('ru',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  return `<li>${i===0?'<strong>Сегодня</strong> · ':''}${esc(label)} · ${dayName(working)} · ${questionCount(load)}</li>`;
+ }).join('');
+ const lengthOptions=n=>Learning.lengths.map(length=>`<option value="${length}" ${n===length?'selected':''}>${questionCount(length)}</option>`).join('');
+ show(`${roomArt(6,'room-banner')}<h2>Учебный календарь</h2><p>График ${prefs.workDays}/${prefs.restDays} в местном времени устройства. Сроки индивидуальных повторений сохраняются.</p><div class="panel"><h3>Следующие 7 дней</h3><ul>${week}</ul></div>
+ <form class="panel calendar-form" onsubmit="saveCalendar(this);return false"><h3>График и нагрузка</h3>
+ <label>Первый рабочий день цикла<input type="date" name="anchor" value="${prefs.anchor}" required></label>
+ <label>Рабочих дней подряд<input type="number" name="workDays" min="1" max="14" value="${prefs.workDays}" required></label>
+ <label>Выходных дней подряд<input type="number" name="restDays" min="1" max="14" value="${prefs.restDays}" required></label>
+ <label>Нагрузка в рабочий день<select name="workLoad">${lengthOptions(prefs.workLoad)}</select></label>
+ <label>Нагрузка в выходной<select name="restLoad">${lengthOptions(prefs.restLoad)}</select></label>
+ <button class="primary" type="submit">Сохранить график</button><p id="calendar-status" role="status"></p></form>${btn('К уроку сегодня','showPlan()')}`);
+}
+function saveCalendar(form){
+ const read=name=>form.elements.namedItem(name).value;
+ const next={anchor:read('anchor'),workDays:Number(read('workDays')),restDays:Number(read('restDays')),
+  workLoad:Number(read('workLoad')),restLoad:Number(read('restLoad'))};
+ if(!StudyCalendar.valid(next)){$('calendar-status').textContent='Проверь дату, число дней и нагрузку.';return}
+ syncProgress();state.calendar=next;save();showCalendar();
+ $('calendar-status').textContent=storageError||'График сохранён.';
 }
 function showPlan(){
  syncProgress();
- const plan=Learning.plan(state,questions,Date.now());
+ const now=Date.now(), prefs=calendarPreferences();
+ const plan=personalPlan(now);
+ const today=StudyCalendar.shift(prefs,StudyCalendar.dateKey(now));
+ const selected=StudyCalendar.load(prefs,now);
  const counts=new Map();
  for(const {reason} of plan.candidates)counts.set(reason,(counts.get(reason)??0)+1);
- show(`${roomArt(0,'room-banner')}<h2>Мой урок сегодня</h2><p>Персональная сессия учитывает сроки, ошибки и знакомые уроки.</p><div class="controls plan-lengths" role="group" aria-label="Продолжительность урока">${Learning.lengths.map(n=>`<button aria-pressed="${n===state.learning.length}" onclick="setLength(${n})">${questionCount(n)}<small>${lengthNames[n]}</small></button>`).join('')}</div><p><strong>Эйва</strong> · ${esc(Learning.mentor(state,questions,Date.now()))}</p>${plan.resumed?'<p>После перерыва начнём максимум с пяти вопросов.</p>':''}${counts.size?`<ul>${[...counts].map(([reason,n])=>`<li>${esc(reason)} · ${n}</li>`).join('')}</ul>${btn('Начать личный урок',"start('personal')",'primary')}`:'<p>Подходящих вопросов пока нет. Открой следующий урок или попробуй свободную тренировку.</p>'} ${btn('К модулям',"go('course')")}`);
+ show(`${roomArt(0,'room-banner')}<h2>Мой урок сегодня</h2><p>${today.working?'Рабочий день':'Выходной'} · По графику до ${today.load} вопросов.</p>${btn('Учебный календарь',"go('calendar')")}<div class="controls plan-lengths" role="group" aria-label="Продолжительность урока">${Learning.lengths.map(n=>`<button aria-pressed="${n===selected}" onclick="setLength(${n})">${questionCount(n)}<small>${lengthNames[n]}</small></button>`).join('')}</div>${selected===today.load?'':btn('По календарю','resetDailyLoad()')}${teacherPanel(now)}${plan.resumed?'<p>После перерыва начнём максимум с пяти вопросов.</p>':''}${counts.size?`<ul>${[...counts].map(([reason,n])=>`<li>${esc(reason)} · ${n}</li>`).join('')}</ul>${btn('Начать личный урок',"start('personal')",'primary')}`:'<p>Подходящих вопросов пока нет. Открой следующий урок или попробуй свободную тренировку.</p>'} ${btn('К модулям',"go('course')")}`);
 }
 
 function nearest(now){
@@ -163,17 +248,18 @@ function futureList(now){
 function showElixir(){
  const now=Date.now(), due=Learning.due(state,questions,now);
  const overdue=due.filter(q=>{const c=Learning.card(state,q.id);return c&&now-c.due>=Learning.day}).length;
+ const midnight=new Date(now).setHours(24,0,0,0);
  const elapsedToday=questions.filter(q=>Learning.card(state,q.id)?.due>now &&
-  Learning.card(state,q.id).due<(Math.floor(now/Learning.day)+1)*Learning.day).length;
+  Learning.card(state,q.id).due<midnight).length;
  const reinforce=questions.filter(q=>Learning.status(state,q,now)===2).length;
  show(`${roomArt(9,'room-banner')}<h2>Эликсир памяти</h2><div class="panel">Готово к повторению сегодня: <strong>${due.length+elapsedToday}</strong><br>Доступно сейчас: ${due.length} · Просрочено на сутки или больше: ${overdue}<br>Требуют закрепления: ${reinforce}</div>${due.length?btn('Начать повторение',"start('review')",'primary'):'<p>На сейчас повторений нет. Вопросы появятся по расписанию.</p>'}<h3>Ближайшие повторения</h3>${futureList(now)}`);
 }
 function showErrors(){
  const errors=questions.filter(q=>state.stats[q.id]?.wrong>0);
  const unresolved=errors.filter(needsReview);
- const weak=Learning.map(state,questions,Date.now()).filter(r=>r.attempted>=2&&r.wrong>=3&&r.wrong>=r.correct);
+ const weak=Learning.focus(state,questions,Date.now());
  const cards=errors.sort((a,b)=>Number(needsReview(b))-Number(needsReview(a))||state.stats[b.id].wrong-state.stats[a.id].wrong);
- show(`${roomArt(3,'room-banner')}<h2>Мои ошибки</h2><p>${unresolved.length?questionCount(unresolved.length)+' для повторения.':'Нет вопросов для повторения.'}</p>${unresolved.length?btn('Повторить ошибки',"start('weak')",'primary'):''}${weak.length?`<p>Темы с повторными ошибками: ${weak.map(r=>esc(r.name)).join(', ')}.</p>`:''}<div>${cards.map(q=>{
+ show(`${roomArt(3,'room-banner')}<h2>Мои ошибки</h2><p>${unresolved.length?questionCount(unresolved.length)+' для повторения.':'Нет вопросов для повторения.'}</p>${unresolved.length?btn('Повторить ошибки',"start('weak')",'primary'):''}${weak.length?`<p>Темы с повторными ошибками: ${weak.map(r=>btn(esc(lessons[r.topic].title),`lesson(${r.topic})`)).join(' ')}.</p>`:''}<div>${cards.map(q=>{
   const s=state.stats[q.id], c=Learning.card(state,q.id);
   const recent=c?.events.filter(e=>e[1]===false)??[];
   return `<details class="panel"><summary>${esc(q.q)}</summary><p>${s.wrong>1?'Повторная ошибка':'Зафиксирована одна ошибка'} · ${s.wrong} из ${s.total} попыток${s.last===true?' · последний ответ верный':''}</p>${c?.confidentMisses?`<p>Ошибок с высокой уверенностью: ${c.confidentMisses}</p>`:''}<p>Ответ: ${esc(q.a[q.c])}</p><p>${esc(q.e)}</p><p>Сверь объяснение со своим ходом мысли: где разошлись правило, термин или расчёт?</p>${recent.length?`<p>Недавние ошибки: ${recent.slice(-4).map(e=>esc(dateLabel(e[0]))).join(', ')}</p>`:''}${btn('К учебному материалу',`lesson(${q.topic})`)} ${btn('Проверить этот вопрос',`start('repair',${q.id})`)}</details>`;
@@ -183,7 +269,7 @@ function showProfile(){
  const now=Date.now(), a=Learning.analytics(state), rows=Learning.map(state,questions,now);
  const accuracy=([correct,total])=>total?`${correct}/${total} · ${Math.round(correct/total*100)}%`:'Пока нет данных';
  const mastery=questions.filter(q=>Learning.status(state,q,now)===3).length;
- show(`${roomArt(6,'room-banner')}<h2>Паспорт астролога</h2><p class="muted" id="app-version">ASTRA R1.6.1 · сборка r16-1-1</p><div class="panel">Уроки: ${state.done.length}/${lessons.length}<div class="bar"><i style="width:${state.done.length/lessons.length*100}%"></i></div>Устойчивые знания: ${mastery} · Доступно повторений: ${Learning.due(state,questions,now).length}<br>Общая точность: ${accuracy(a.totals)}<br>Первые измеренные ответы: ${accuracy(a.first)}<br>Повторные ошибки: ${a.repeated} · Самооценки: ${a.self}<br>Активных дней по недавним ответам: ${a.active}</div><details class="panel"><summary>Карта знаний</summary><p class="muted">Состояния учитывают отдельные успешные ответы, разнесённые во времени.</p>${rows.map(r=>`<div><strong>${esc(r.name)}</strong><p>${r.total>=3?r.states.map((n,i)=>n?Learning.stages[i]+': '+n:'').filter(Boolean).join(' · '):'Недостаточно учебных данных'}</p>${r.attempted?`<small>Проверенные ответы: ${r.correct} верно · ${r.wrong} ошибочно</small>${r.recent[1]||r.earlier[1]?`<br><small>7 дней: ${accuracy(r.recent)} · предыдущие 7 дней: ${accuracy(r.earlier)}</small>`:''}`:''}</div>`).join('')}</details><details class="panel"><summary>Прогресс по модулям</summary>${courseModules.map(([name,ids])=>`<p>${name} · ${moduleProgress(ids)}</p>`).join('')}</details><details class="panel"><summary>Ближайшие повторения</summary>${futureList(now)}</details><details class="panel"><summary>История сессий</summary>${state.history.slice(-10).reverse().map(x=>`<p>${esc(x.date)} · ${esc(modeNames[x.mode]||'Тренировка')}${x.kind==='self'?' (самооценка)':''} · ${x.score}/${x.total}</p>`).join('')||'<p>Сессий пока нет.</p>'}</details><p id="offline-status" role="status" class="muted"></p><div class="panel"><label>Формат личной практики <select onchange="setFormat(this.value,true)"><option value="test">Тест</option><option value="recall" ${state.learning.format==='recall'?'selected':''}>Ответ по памяти</option></select></label><p>${btn('Экспорт прогресса','exportData()')}</p><label>Восстановить резервную копию <input aria-label="Резервная копия" type="file" accept="application/json" onchange="importData(this)"></label></div>`);
+ show(`${roomArt(6,'room-banner')}<h2>Паспорт астролога</h2><p class="muted" id="app-version">ASTRA R1.7 · сборка r17-2</p>${btn('Учебный календарь',"go('calendar')")}<div class="panel">Уроки: ${state.done.length}/${lessons.length}<div class="bar"><i style="width:${state.done.length/lessons.length*100}%"></i></div>Устойчивые знания: ${mastery} · Доступно повторений: ${Learning.due(state,questions,now).length}<br>Общая точность: ${accuracy(a.totals)}<br>Первые измеренные ответы: ${accuracy(a.first)}<br>Повторные ошибки: ${a.repeated} · Самооценки: ${a.self}<br>Активных дней по недавним ответам: ${a.active}</div><details class="panel"><summary>Карта знаний</summary><p class="muted">Состояния учитывают отдельные успешные ответы, разнесённые во времени.</p>${rows.map(r=>`<div><strong>${esc(r.name)}</strong><p>${r.total>=3?r.states.map((n,i)=>n?Learning.stages[i]+': '+n:'').filter(Boolean).join(' · '):'Недостаточно учебных данных'}</p>${r.attempted?`<small>Проверенные ответы: ${r.correct} верно · ${r.wrong} ошибочно</small>${r.recent[1]||r.earlier[1]?`<br><small>7 дней: ${accuracy(r.recent)} · предыдущие 7 дней: ${accuracy(r.earlier)}</small>`:''}`:''}</div>`).join('')}</details><details class="panel"><summary>Прогресс по модулям</summary>${courseModules.map(([name,ids])=>`<p>${name} · ${moduleProgress(ids)}</p>`).join('')}</details><details class="panel"><summary>Ближайшие повторения</summary>${futureList(now)}</details><details class="panel"><summary>История сессий</summary>${state.history.slice(-10).reverse().map(x=>`<p>${esc(x.date)} · ${esc(modeNames[x.mode]||'Тренировка')}${x.kind==='self'?' (самооценка)':''} · ${x.score}/${x.total}</p>`).join('')||'<p>Сессий пока нет.</p>'}</details><p id="offline-status" role="status" class="muted"></p><div class="panel"><label>Формат личной практики <select onchange="setFormat(this.value,true)"><option value="test">Тест</option><option value="recall" ${state.learning.format==='recall'?'selected':''}>Ответ по памяти</option></select></label><p>${btn('Экспорт прогресса','exportData()')} <a id="backup-download" download="astra-progress.json" hidden>Скачать JSON</a></p><label>Восстановить резервную копию <input aria-label="Резервная копия" type="file" accept=".json,application/json" onchange="importData(this)"></label><p id="backup-status" role="status"></p></div>`);
  showOfflineStatus();
 }
 
@@ -192,7 +278,7 @@ const catalogGroups=[
  ['Дома',12,12],['Дома',26,26],['Аспекты и орбисы',11,11],
  ['Управители и диспозиторы',27,27],['Прогностика',13,13]
 ];
-const modeNames={one:'Случайный вопрос',recall:'Ответ по памяти',quick:'Молния',weak:'Работа над ошибками',repair:'Исправление ошибки',review:'Эликсир памяти',personal:'Мой урок сегодня',practice:'Ответ по памяти',exam:'Экзамен',topic:'Тест по теме',catalog:'Вопрос из архива'};
+const modeNames={one:'Случайный вопрос',recall:'Ответ по памяти',quick:'Молния',weak:'Работа над ошибками',repair:'Исправление ошибки',review:'Эликсир памяти',personal:'Мой урок сегодня',practice:'Ответ по памяти',exam:'Экзамен',checkpoint:'Промежуточный экзамен',topic:'Тест по теме',catalog:'Вопрос из архива'};
 const questionPlural=new Intl.PluralRules('ru');
 function questionCount(n){return n+' '+({one:'вопрос',few:'вопроса',many:'вопросов',other:'вопроса'})[questionPlural.select(n)]}
 function needsReview(q){return state.stats[q.id]?.last===false}
@@ -210,6 +296,12 @@ const catalogLessons=lessons.map((lesson,i)=>{
 function catalogControls(){
  const groups=[...new Set(catalogGroups.map(([name])=>name))];
  return `<div class="catalog-controls"><input type="search" id="search" aria-label="Поиск по материалам и вопросам" placeholder="Поиск по материалам и вопросам" oninput="refreshCatalog()"><select id="catalog-group" aria-label="Тематический раздел" onchange="refreshCatalog()"><option value="">Все темы</option>${groups.map(group=>`<option>${esc(group)}</option>`).join('')}</select></div>`;
+}
+function showSchoolArchive(){
+ const rows=schoolArchive.table.map(([sign,ruler])=>`<li>${esc(sign)} — ${esc(ruler)}</li>`).join('');
+ const notes=schoolArchive.notes.map(note=>`<p>${esc(note)}</p>`).join('');
+ const examples=schoolArchive.examples.map(({id,q,a,e})=>`<details class="panel"><summary>№${id} · ${esc(q)}</summary><p>${esc(a)}</p><p>${esc(e)}</p></details>`).join('');
+ show(`${roomArt(2,'room-banner')}<h2>Справка о других школах</h2><p>Исторический контекст и сравнение систем. В учебных заданиях применяется современная таблица ASTRA.</p><details class="panel" open><summary>Традиционная семипланетная таблица</summary><ul>${rows}</ul>${notes}</details><h3>Примеры из прежней редакции</h3>${examples}${btn('К архиву',"go('library')")}`);
 }
 const glossary=[
  ['Тропический зодиак','Двенадцать секторов по 30° от точки мартовского равноденствия.',14],
@@ -258,10 +350,12 @@ function lesson(i,reference=false){
  if(!l)return go('course');
  if(!reference){syncProgress();state.last=i;save()}
  const nextId=courseOrder[courseOrder.indexOf(i)+1];
- show(`<small>${reference?'АРХИВ':'ГРИМУАР'} · ${i+1}/${lessons.length}</small><h2>${esc(l.title)}</h2><div class="panel">${l.text.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div>${btn(state.fav.includes(i)?'★ Убрать из избранного':'☆ В избранное',`favorite(${i});lesson(${i},${reference})`)} ${reference?`<p>${btn('Открыть как урок',`lesson(${i})`)} ${btn('К архиву',"go('library')")}</p>`:`<div class="panel"><h3>Вспомни и примени</h3><p>Сформулируй главную мысль своими словами, затем назови пример и объясни, как он связан с правилом. Можно ответить вслух или записать мысль от руки.</p>${btn('Практика по памяти',`start('practice',${i})`)} ${btn('Тест по теме',`start('topic',${i})`)}</div><p>${state.done.includes(i)?'<small>Урок отмечен прочитанным. Ответы учитываются отдельно.</small>':btn('Отметить прочитанным',`complete(${i})`,'primary')}</p>${nextId===undefined?'':btn('Следующий урок',`lesson(${nextId})`)} ${btn('К повторению',"go('elixir')")}`}`);
+ show(`<small>${reference?'АРХИВ':'ГРИМУАР'} · ${i+1}/${lessons.length}</small><h2>${esc(l.title)}</h2><div class="panel">${l.text.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div>${btn(state.fav.includes(i)?'★ Убрать из избранного':'☆ В избранное',`favorite(${i});lesson(${i},${reference})`)} ${reference?`<p>${btn('Открыть как урок',`lesson(${i})`)} ${btn('К архиву',"go('library')")}</p>`:`<div class="panel"><h3>Вспомни и примени</h3>${lessonWorkshop(i)}<p>Сформулируй главную мысль своими словами, затем назови пример и объясни, как он связан с правилом. Можно ответить вслух или записать мысль от руки.</p>${btn('Практика по памяти',`start('practice',${i})`)} ${btn('Тест по теме',`start('topic',${i})`)}</div><p>${state.done.includes(i)?'<small>Урок отмечен прочитанным. Ответы учитываются отдельно.</small>':btn('Отметить прочитанным',`complete(${i})`,'primary')}</p>${nextId===undefined?'':btn('Следующий урок',`lesson(${nextId})`)} ${btn('К повторению',"go('elixir')")}`}`);
 }
 function complete(i){syncProgress();if(!state.done.includes(i))state.done.push(i);save();go('course')}
 
+let checkpointId=null;
+const isExam=()=>mode==='exam'||mode==='checkpoint';
 let session=[],pos=0,chosen=[],mode='quick',format='test',revealed=false,confidence=null;
 let rated=[],retries=new Set(),recentRandom=[],priorCard,recordedCard,answerOptions,planReasons=new Map();
 function shuffle(a){
@@ -271,18 +365,21 @@ function shuffle(a){
 }
 function start(m,i){
  syncProgress();
- const personal=m==='personal'?Learning.plan(state,questions,Date.now()):null;
+ const checkpoint=m==='checkpoint'?Academy.checkpoints[i]:null;
+ if(m==='checkpoint'&&!checkpoint)return go('exam');
+ const personal=m==='personal'?personalPlan(Date.now()):null;
  let pool=m==='topic'||m==='practice'?questions.filter(q=>q.topic===i):
   m==='catalog'||m==='repair'?questions.filter(q=>q.id===i):
   m==='weak'?questions.filter(needsReview):
+  checkpoint?Academy.exam(checkpoint.topics,questions,shuffle):
   m==='exam'?questions.filter(q=>q.topic<10):
   m==='review'?Learning.due(state,questions,Date.now()):
   personal?personal.candidates.map(item=>item.q):questions;
  if(m==='one')pool=questions.filter(q=>!recentRandom.includes(q.id));
  if(!pool.length)return go(m==='review'?'elixir':m==='weak'?'errors':m==='catalog'?'library':'course');
- const ordered=personal||m==='review'?pool:shuffle(pool);
- mode=m;
- const limit=m==='one'||m==='catalog'||m==='repair'?1:m==='exam'?20:m==='review'?state.learning.length:personal?personal.limit:m==='practice'?3:5;
+ const ordered=personal||m==='review'||checkpoint?pool:shuffle(pool);
+ mode=m;checkpointId=checkpoint?.id??null;
+ const limit=m==='one'||m==='catalog'||m==='repair'?1:m==='exam'?20:checkpoint?8:m==='review'?state.learning.length:personal?personal.limit:m==='practice'?3:5;
  session=ordered.slice(0,limit);
  if(m==='one')recentRandom=[...recentRandom.slice(-11),session[0].id];
  pos=0;chosen=[];rated=[];revealed=false;confidence=null;retries=new Set();
@@ -293,7 +390,7 @@ function start(m,i){
 function setFormat(value,settings=false){
  if(!['test','recall'].includes(value))return;
  if(settings){syncProgress();state.learning.format=value;save();return go('profile')}
- if(mode==='exam'||revealed||chosen[pos]!==undefined||pos>0)return;
+ if(isExam()||revealed||chosen[pos]!==undefined||pos>0)return;
  format=value;renderQ();
 }
 function setConfidence(value){
@@ -311,13 +408,13 @@ function reviewChoices(){
 }
 function renderQ(){
  const q=session[pos], a=chosen[pos], answered=a!==undefined;
- const art=mode==='exam'?4:mode==='one'?8:mode==='review'?9:mode==='weak'||mode==='repair'?3:1;
- const controls=mode==='exam'||answered||revealed?'':
+ const art=isExam()?4:mode==='one'?8:mode==='review'?9:mode==='weak'||mode==='repair'?3:1;
+ const controls=isExam()||answered||revealed?'':
   `<div class="controls">${pos===0?`<button aria-pressed="${format==='test'}" onclick="setFormat('test')">Тест</button><button aria-pressed="${format==='recall'}" onclick="setFormat('recall')">Ответ по памяти</button>`:''}<button aria-pressed="${confidence===true}" onclick="setConfidence(true)">Уверен</button><button aria-pressed="${confidence===false}" onclick="setConfidence(false)">Сомневаюсь</button></div>`;
- const options=format==='test'?q.a.map((x,i)=>`<button class="answer ${answered&&mode!=='exam'?(i===q.c?'good':i===a?'bad':''):''}" ${answered?'disabled':''} onclick="answer(${i})">${esc(x)}</button>`).join(''):
+ const options=format==='test'?q.a.map((x,i)=>`<button class="answer ${answered&&!isExam()?(i===q.c?'good':i===a?'bad':''):''}" ${answered?'disabled':''} onclick="answer(${i})">${esc(x)}</button>`).join(''):
   !revealed?`<p>Сформулируй ответ самостоятельно: мысленно, вслух или письменно.</p>${btn('Открыть правильный ответ','reveal()','primary')}`:'';
  const feedback=format==='recall'&&revealed?`<p><strong>Ответ: ${esc(q.a[q.c])}</strong></p><p>${esc(q.e)}</p><p>Оцени своё воспроизведение. Эта оценка ведётся отдельно от теста.</p>${reviewChoices()}`:
-  answered&&mode!=='exam'?`<p>${a===q.c?'✓ Верно':'✗ Ошибка'}. ${esc(q.e)}</p>${reviewChoices()}`:'';
+  answered&&!isExam()?`<p>${a===q.c?'✓ Верно':'✗ Ошибка'}. ${esc(q.e)}</p>${reviewChoices()}`:'';
  show(`${pos===0?roomArt(art,'room-banner'):''}<small>${modeNames[mode]} · ${pos+1}/${session.length}${planReasons.has(q.id)?' · '+esc(planReasons.get(q.id)):''}</small><div class="bar"><i style="width:${pos/session.length*100}%"></i></div><h2>${esc(q.q)}</h2>${controls}${options}${feedback}${answered?btn(pos===session.length-1?'Результат':'Далее','next()','primary'):''}`);
 }
 function storeReview(q,grade){
@@ -342,7 +439,7 @@ function answer(i){
  renderQ();
 }
 function rate(grade){
- if(mode==='exam'||!Number.isInteger(grade)||!Learning.grades[grade])return;
+ if(isExam()||!Number.isInteger(grade)||!Learning.grades[grade])return;
  const q=session[pos];
  if(!q||format==='recall'&&!revealed||format==='test'&&chosen[pos]===undefined)return;
  syncProgress();
@@ -363,10 +460,10 @@ function next(){
  syncProgress();
  const self=format==='recall';
  const score=session.filter((q,i)=>self?rated[i]>0:chosen[i]===q.c).length;
- state.history.push({date:new Date().toLocaleDateString('ru'),mode,score,total:session.length,...self?{kind:'self'}:{}});
+ state.history.push({date:new Date().toLocaleDateString('ru'),mode,score,total:session.length,...checkpointId===null?{}:{checkpoint:checkpointId},...self?{kind:'self'}:{}});
  save();
  const title=self?'Самооценка завершена':`Результат: ${Math.round(score/session.length*100)}%`;
- show(`<h2>${title}</h2><p>${score} из ${session.length} ${mode==='exam'?(score/session.length>=.85?'· экзамен сдан':'· требуется повторение'):''}</p>${mode==='one'?btn('Следующий случайный вопрос',"start('one')",'primary'):''}${session.map((q,i)=>`<div class="panel ${self?'':chosen[i]===q.c?'good':'bad'}">${esc(q.q)}<p>Ответ: ${esc(q.a[q.c])}</p><small>${esc(q.e)}</small></div>`).join('')}${mode==='weak'?btn('К моим ошибкам',"go('errors')"):mode==='review'?btn('К расписанию',"go('elixir')"):''} ${btn('На базу',"go('home')",'primary')}`);
+ show(`<h2>${title}</h2><p>${score} из ${session.length} ${isExam()?(score/session.length>=.85?'· экзамен сдан':'· требуется повторение'):''}</p>${mode==='one'?btn('Следующий случайный вопрос',"start('one')",'primary'):''}${session.map((q,i)=>`<div class="panel ${self?'':chosen[i]===q.c?'good':'bad'}">${esc(q.q)}<p>Ответ: ${esc(q.a[q.c])}</p><small>${esc(q.e)}</small></div>`).join('')}${mode==='weak'?btn('К моим ошибкам',"go('errors')"):mode==='review'?btn('К расписанию',"go('elixir')"):isExam()?btn('К экзаменам',"go('exam')")+btn('К моим ошибкам',"go('errors')"):''} ${btn('На базу',"go('home')",'primary')}`);
 }
 function surprise(){
  const i=Math.floor(Math.random()*lessons.length), l=lessons[i];
@@ -374,29 +471,46 @@ function surprise(){
  const idea=lines[Math.floor(Math.random()*lines.length)]||l.text;
  show(`${roomArt(7,'room-banner')}<h2>✦ Открытие</h2><div class="panel"><h3>${esc(l.title)}</h3><p>${esc(idea)}</p></div>${btn('К материалу',`lesson(${i},true)`)} ${btn('Ещё открытие','surprise()')}`);
 }
+let exportProgressUrl;
 function exportData(){
  syncProgress();
- const url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));
- const link=document.createElement('a');
- link.href=url;
- link.download='astra-progress.json';
- document.body.append(link);
+ if(protectStoredProgress){$('backup-status').textContent='Текущая запись не читается. Восстанови прогресс из прежней копии.';return}
+ if(exportProgressUrl)URL.revokeObjectURL(exportProgressUrl);
+ exportProgressUrl=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));
+ const link=$('backup-download');
+ link.href=exportProgressUrl;
+ link.hidden=false;
  link.click();
- link.remove();
- setTimeout(()=>URL.revokeObjectURL(url),30_000);
+ $('backup-status').textContent='Копия подготовлена. Если скачивание не началось, нажми «Скачать JSON».';
+}
+function readBackup(file){
+ if(typeof file.text==='function')return file.text();
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(reader.error);
+  reader.readAsText(file);
+ });
 }
 async function importData(input){
  const file=input.files[0];
  if(!file)return;
  try{
-  const restored=parseProgress(await file.text());
-  if(!confirm('Заменить текущий прогресс резервной копией?'))return;
+  let restored;
+  try{restored=parseProgress((await readBackup(file)).replace(/^\uFEFF/,''))}
+  catch{alert('Неверный файл прогресса');return}
+  const reviewed=Object.keys(restored.stats).length;
+  if(!confirm(`Восстановить эту копию? Материалов прочитано: ${restored.done.length}. Избранных: ${restored.fav.length}. Вопросов с ответами: ${reviewed}.`))return;
+  const snapshot=JSON.stringify(restored);
+  try{localStorage.setItem(progressKey,snapshot)}
+  catch{alert('Хранилище не приняло копию. Сохрани файл и попробуй снова.');return}
   state=restored;
+  lastSaved=snapshot;
   protectStoredProgress=false;
-  save();
+  storageError='';
   go('profile');
- }catch{alert('Неверный файл прогресса')}
- finally{input.value=''}
+  $('backup-status').textContent=`Прогресс восстановлен. Материалов прочитано: ${restored.done.length}, избранных: ${restored.fav.length}, вопросов с ответами: ${reviewed}.`;
+ }finally{input.value=''}
 }
 
 const serviceWorker=navigator.serviceWorker;
