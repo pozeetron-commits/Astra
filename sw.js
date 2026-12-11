@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = `astra-shell:${scope}:`;
-const revision = 'r16-1';
+const revision = 'r16-1-1';
 const CACHE = cachePrefix + revision;
 const index = new URL('index.html', scope).href;
 const shell = new Map([
@@ -13,7 +13,9 @@ const shell = new Map([
   ['./astra-room.webp', /^image\/webp\b/i],
   ['./astra-atlas.webp', /^image\/webp\b/i],
   ['./astra-riddle.webp', /^image\/webp\b/i],
-  ['./astra-elixir.webp', /^image\/webp\b/i]
+  ['./astra-elixir.webp', /^image\/webp\b/i],
+  ['./astra-riddle-icon.png', /^image\/png\b/i],
+  ['./astra-elixir-icon.png', /^image\/png\b/i]
 ].map(([path, type]) => [new URL(path, scope).href, type]));
 
 self.addEventListener('install', event => {

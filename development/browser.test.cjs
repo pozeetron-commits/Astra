@@ -14,6 +14,7 @@ assert.ok(browserType, 'ASTRA_BROWSER must be chromium or webkit');
 
 const scope = '/Astra/';
 const stableR15 = 'a9cb5c073304bfde0791ee36eb36581be106cd9e';
+const testedR16 = '33158c81c0dfd9fa4d3f455e87644acd9b6d7240';
 const redirectRegressionR14 = 'bca861c744eaef99a42e00d021a8891ab9f8ee2f';
 const MIME = {
   'index.html': 'text/html; charset=utf-8',
@@ -27,7 +28,9 @@ const MIME = {
   'astra-room.webp': 'image/webp',
   'astra-atlas.webp': 'image/webp',
   'astra-riddle.webp': 'image/webp',
-  'astra-elixir.webp': 'image/webp'
+  'astra-elixir.webp': 'image/webp',
+  'astra-riddle-icon.png': 'image/png',
+  'astra-elixir-icon.png': 'image/png'
 };
 const legacy = {
   done: [0], fav: [0], stats: {5: {total: 3, correct: 2, wrong: 1, last: false}},
@@ -35,14 +38,16 @@ const legacy = {
 };
 
 function historicalFile(commit, name) {
-  const localDirectory = commit === stableR15 ? process.env.ASTRA_R15_DIR : process.env.ASTRA_BASELINE_DIR;
+  const localDirectory = commit === stableR15 ? process.env.ASTRA_R15_DIR : commit === testedR16 ? process.env.ASTRA_R16_DIR : process.env.ASTRA_BASELINE_DIR;
   return localDirectory
     ? readFileSync(join(localDirectory, name))
     : execFileSync('git', ['show', commit + ':' + name]);
 }
 
 async function setup(t, previous = null, protection = '') {
-  const prior = previous ? Object.fromEntries(['sw.js','index.html','astra-data.js']
+  const historicalPaths=['sw.js','index.html','astra-data.js'];
+  if(previous===testedR16)historicalPaths.push('astra-learning.js');
+  const prior = previous ? Object.fromEntries(historicalPaths
     .map(name => [name, historicalFile(previous, name)])) : null;
   let files = prior;
   const handle = (request, response) => {
@@ -271,7 +276,7 @@ test(engine + ' | fresh browser navigates and studies with network and server do
     const entries = await (await caches.open(key)).keys();
     return entries.map(entry => new URL(entry.url).pathname);
   });
-  assert.equal(available.length, 10);
+  assert.equal(available.length, 12);
   assert.ok(available.includes(scope + 'apple-touch-icon.png'));
   await context.setOffline(true);
   await stop();
@@ -288,12 +293,20 @@ test(engine + ' | fresh browser navigates and studies with network and server do
   assert.deepEqual(await saved(page), recorded);
 });
 
-test(engine + ' | R1.5 upgrades to R1.6 and preserves progress offline', {timeout: 60_000}, async t => {
-  const {context, page, origin, url, upgrade, stop} = await setup(t, stableR15, 'canonical');
+for(const [previous,revision] of [[stableR15,'r15-1'],[testedR16,'r16-1']]){
+test(engine + ' | '+revision+' upgrades to R1.6.1 and preserves progress offline', {timeout: 60_000}, async t => {
+  const {context, page, origin, url, upgrade, stop} = await setup(t, previous, 'canonical');
   await page.goto(origin+'/fixture-session');
   await page.goto(url);
   await waitForController(page);
   await page.evaluate(progress => localStorage.setItem('astra-v1', JSON.stringify(progress)), legacy);
+  if(previous===testedR16){
+    await page.reload();
+    await room(page,8);
+    await answerCurrent(page,false);
+    await advance(page);
+  }
+  const expectedProgress=await saved(page);
   const second = await context.newPage();
   await second.goto(url);
   await waitForController(second);
@@ -302,7 +315,7 @@ test(engine + ' | R1.5 upgrades to R1.6 and preserves progress offline', {timeou
   await page.goto(url+'update.html');
   await page.getByText(/Обновление загружено/).waitFor();
   assert.ok(await page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration()).waiting));
-  assert.equal(await second.locator('meta[name=astra-shell]').getAttribute('content'),'r15-1');
+  assert.equal(await second.locator('meta[name=astra-shell]').getAttribute('content'),revision);
   assert.equal(await second.evaluate(()=>questions[21].a[questions[21].c]),'Овен');
   await page.close();
 
@@ -310,7 +323,7 @@ test(engine + ' | R1.5 upgrades to R1.6 and preserves progress offline', {timeou
   await observer.goto(origin + '/outside.html');
   assert.ok(await observer.evaluate(async app => !!(await navigator.serviceWorker.getRegistration(app)).waiting, url));
   await second.close();
-  await observer.waitForFunction(async app => {
+  await observer.waitForFunction(async ({app,revision}) => {
     const registration = await navigator.serviceWorker.getRegistration(app);
     if(registration?.active?.state !== 'activated' || registration.waiting)return false;
     const result = await new Promise(resolve=>{
@@ -324,28 +337,28 @@ test(engine + ' | R1.5 upgrades to R1.6 and preserves progress offline', {timeou
       channel.port1.onmessage=event=>finish(event.data);
       registration.active.postMessage({type:'astra-offline-status'},[channel.port2]);
     });
-    return result?.revision==='r16-1'&&result.ready&&
-      !(await caches.keys()).includes('astra-shell:'+app+':r14-2');
-  }, url);
+    return result?.revision==='r16-1-1'&&result.ready&&
+      !(await caches.keys()).includes('astra-shell:'+app+':'+revision);
+  }, {app:url,revision});
   // WebKit can hand the first navigation to the retiring worker. Give the
   // document and its controller one reopen, keeping the same origin and data.
   await observer.goto(url+'?after=update');
   const openedRevision=await observer.locator('meta[name=astra-shell]').getAttribute('content');
-  if(openedRevision==='r15-1'){
-    console.log(engine+' requested one additional navigation after the R1.5 worker retired');
+  if(openedRevision===revision){
+    console.log(engine+' requested one additional navigation after the previous worker retired');
     await observer.goto(url+'?after=reopen');
   }
   await waitForController(observer);
-  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r16-1');
+  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r16-1-1');
   await profile(observer);
   await observer.getByText('Автономный режим готов.', {exact:true}).waitFor();
-  assert.deepEqual(await saved(observer), legacy);
+  assert.deepEqual(await saved(observer), expectedProgress);
   assert.ok(await observer.evaluate(async () => (await caches.keys()).some(key => key.includes('sibling'))));
   await context.setOffline(true);
   await stop();
   await observer.goto(url);
-  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r16-1');
-  assert.deepEqual(await saved(observer), legacy);
+  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r16-1-1');
+  assert.deepEqual(await saved(observer), expectedProgress);
   assert.equal(await observer.evaluate(()=>questions[21].a[questions[21].c]),'Овен');
   assert.match(await observer.evaluate(()=>lessons[27].text),/Водолей — Уран/);
   assert.equal(await observer.locator('.room-grid button').count(),10);
@@ -353,9 +366,9 @@ test(engine + ' | R1.5 upgrades to R1.6 and preserves progress offline', {timeou
   assert.match(await observer.locator('#catalog').innerText(),/Солнце/);
   await home(observer);
   await room(observer,3);
-  assert.match(await observer.locator('#app').innerText(),/1 вопрос для повторения/);
+  assert.match(await observer.locator('#app').innerText(),/вопрос(?:а)? для повторения/);
 });
-
+}
 
 test(engine + ' | previous release caches a redirected HTML response on a closed HTTPS site',
  async t=>{
@@ -385,12 +398,12 @@ test(engine + ' | closed HTTPS with canonical redirect launches offline and chec
   await profile(page);
   await page.getByText('Автономный режим готов.', {exact:true}).waitFor();
   const cached = await page.evaluate(async app=>{
-    const cache=await caches.open('astra-shell:'+app+':r16-1');
+    const cache=await caches.open('astra-shell:'+app+':r16-1-1');
     const response=await cache.match(new URL('index.html',app));
     return {redirected:response.redirected,html:await response.text()};
   },url);
   assert.equal(cached.redirected,false);
-  assert.match(cached.html,/<meta name="astra-shell" content="r16-1">/);
+  assert.match(cached.html,/<meta name="astra-shell" content="r16-1-1">/);
   await context.setOffline(true);
   await stop();
   for (const route of ['?from=icon', 'index.html?from=icon']){
@@ -399,7 +412,7 @@ test(engine + ' | closed HTTPS with canonical redirect launches offline and chec
     assert.equal(await page.evaluate(()=>questions.length),600);
   }
   await page.evaluate(async app=>{
-    const cache=await caches.open('astra-shell:'+app+':r16-1');
+    const cache=await caches.open('astra-shell:'+app+':r16-1-1');
     await cache.delete(new URL('astra-atlas.webp',app));
   },url);
   await profile(page);
@@ -446,7 +459,7 @@ test(engine + ' | adaptive tools, recall and both new art scenes survive an offl
   const reopened=await context.newPage();
   await reopened.goto(url+'?offline=learning');
   assert.equal(await reopened.locator('.room-grid .room-art').count(),10);
-  assert.ok(await reopened.locator('.room-grid img').evaluateAll(imgs=>
+  assert.ok(await reopened.locator('.room-grid .room-art img').evaluateAll(imgs=>
    imgs.length===2&&imgs.every(img=>img.complete&&img.naturalWidth===640&&img.naturalHeight===420)));
   for(const image of ['astra-riddle.webp','astra-elixir.webp']){
    assert.ok(await reopened.evaluate(async name=>(await fetch(name)).ok,image));
@@ -456,7 +469,7 @@ test(engine + ' | adaptive tools, recall and both new art scenes survive an offl
   assert.match(await reopened.locator('#app').innerText(),/Доступно сейчас: 2/);
   await reopened.getByRole('button',{name:'Начать повторение'}).tap();
   assert.deepEqual(await reopened.evaluate(()=>session.map(q=>q.id)),[5,0]);
-  await reopened.getByRole('button',{name:'По памяти'}).tap();
+  await reopened.getByRole('button',{name:'Ответ по памяти'}).tap();
   assert.equal(await reopened.locator('.answer').count(),0);
   await reopened.getByRole('button',{name:'Открыть правильный ответ'}).tap();
   await reopened.getByRole('button',{name:'Трудно',exact:true}).tap();
@@ -476,9 +489,9 @@ test(engine + ' | adaptive tools, recall and both new art scenes survive an offl
   assert.match(await reopened.locator('#app').innerText(),/1 вопрос для повторения/);
   await home(reopened);
   await room(reopened,0);
-  await reopened.getByRole('button',{name:'Составить личный урок'}).tap();
+  await reopened.getByRole('button',{name:'Мой урок сегодня'}).tap();
   assert.equal(await label(reopened),'Мой урок сегодня');
-  await reopened.getByRole('button',{name:'Погружение · 20'}).tap();
+  await reopened.getByRole('button',{name:/20 вопросов/}).tap();
   await reopened.getByRole('button',{name:'Начать личный урок'}).tap();
   const personal=await reopened.evaluate(()=>session.map(q=>q.id));
   assert.ok(personal.length>0&&personal.length<=20);
@@ -492,4 +505,117 @@ test(engine + ' | adaptive tools, recall and both new art scenes survive an offl
   await reopened.goto(url+'index.html?offline=again');
   assert.equal((await saved(reopened)).learning.length,20);
   assert.equal((await saved(reopened)).learning.cards[5].events.at(-1)[2],1);
+ });
+
+
+test(engine+' | iPhone-width home exposes both study routes and separate card icons offline',{timeout:60_000},async t=>{
+ const {context,page,url,stop}=await setup(t);
+ await page.goto(url);
+ for(const [index,name] of [[8,'riddle'],[9,'elixir']]){
+  const card=page.locator('.room-grid button').nth(index);
+  const icon=card.locator('.room-icon');
+  await icon.waitFor({state:'visible'});
+  assert.equal(await icon.getAttribute('src'),'./astra-'+name+'-icon.png');
+  assert.ok(await icon.evaluate(img=>img.complete&&img.naturalWidth===56&&img.getBoundingClientRect().width>=28));
+  const scene=card.locator('.room-art img');
+  assert.equal(await scene.getAttribute('src'),'./astra-'+name+'.webp');
+  assert.ok(await scene.evaluate(img=>img.complete&&img.naturalWidth===640));
+  await room(page,index);
+  assert.equal(await page.locator('.room-banner img').getAttribute('src'),'./astra-'+name+'.webp');
+  await home(page);
+ }
+ const entries=page.locator('.home-learning button');
+ for(const entry of await entries.all())assert.ok(await entry.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight));
+ await page.evaluate(()=>{
+  const now=Date.now();
+  for(const q of questions.slice(0,25)){
+   state.stats[q.id]={total:1,correct:1,wrong:0,last:true};
+   state.learning.cards[q.id]=Learning.review(undefined,{correct:true,grade:2,firstEligible:true},now-2*Learning.day);
+  }
+  save();
+ });
+ await waitForController(page);
+ await profile(page);
+ await page.getByText('ASTRA R1.6.1 · сборка r16-1-1',{exact:true}).waitFor();
+ await page.getByText('Автономный режим готов.',{exact:true}).waitFor();
+ await context.setOffline(true);
+ await stop();
+ const reopened=await context.newPage();
+ await page.close();
+ await reopened.goto(url+'?acceptance=offline');
+ assert.ok(await reopened.locator('.room-icon').evaluateAll(imgs=>imgs.length===2&&imgs.every(img=>img.complete&&img.naturalWidth===56)));
+ for(const length of [5,10,20]){
+  await reopened.locator('.home-learning').getByRole('button',{name:'Мой урок сегодня',exact:true}).tap();
+  const choice=reopened.getByRole('group',{name:'Продолжительность урока'})
+   .getByRole('button',{name:new RegExp('^'+length+' вопросов')});
+  await choice.tap();
+  assert.equal(await choice.getAttribute('aria-pressed'),'true');
+  await reopened.getByRole('button',{name:'Начать личный урок',exact:true}).tap();
+  const planned=await reopened.evaluate(()=>({mode,ids:session.map(q=>q.id),reasons:[...planReasons.values()]}));
+  assert.equal(planned.mode,'personal');
+  assert.equal(planned.ids.length,length);
+  assert.equal(new Set(planned.ids).size,length);
+  const dueReasons=planned.reasons.filter(reason=>reason==='Наступил срок повторения');
+  assert.ok(dueReasons.length>=length-Math.max(1,Math.floor(length/5)));
+  assert.equal(planned.ids.filter(id=>id<25).length,dueReasons.length);
+  await home(reopened);
+ }
+ await room(reopened,1);
+ assert.deepEqual(await reopened.evaluate(()=>({mode,count:session.length})),{mode:'quick',count:5});
+ await home(reopened);
+ const before=await saved(reopened);
+ await reopened.locator('.home-learning').getByRole('button',{name:'Ответ по памяти',exact:true}).tap();
+ assert.equal(await reopened.evaluate(()=>mode),'recall');
+ assert.equal(await reopened.locator('.answer').count(),0);
+ assert.equal(await reopened.locator('.ratings').count(),0);
+ await reopened.getByRole('button',{name:'Открыть правильный ответ'}).tap();
+ assert.match(await reopened.locator('#app').innerText(),/Ответ: /);
+ await reopened.getByRole('button',{name:'Помню',exact:true}).tap();
+ const after=await saved(reopened);
+ assert.deepEqual(after.stats,before.stats);
+ assert.ok(Object.values(after.learning.cards).some(card=>card.events.at(-1)[1]===null));
+});
+
+test(engine+' | a wrong answer becomes a visible error and returns through Elixir at exactly ten minutes',
+ {timeout:60_000},async t=>{
+  const {context,page,url,stop}=await setup(t);
+  const time=Date.UTC(2026,11,11,15,0);
+  await page.addInitScript(time=>{
+   const offset=new URL(location.href).searchParams.get('clock')||0;
+   Date.now=()=>time+Number(offset);
+  },time);
+  await page.goto(url);
+  await waitForController(page);
+  await context.setOffline(true);
+  await stop();
+  await room(page,8);
+  const question=await page.evaluate(()=>session[0]);
+  await answerCurrent(page,false);
+  const review=await saved(page);
+  assert.equal(review.stats[question.id].wrong,1);
+  assert.equal(review.learning.cards[question.id].due,time+600000);
+  assert.ok((await page.locator('#app').innerText()).includes(question.e));
+  await home(page);
+  await room(page,3);
+  assert.equal(await label(page),'Мои ошибки');
+  assert.match(await page.locator('#app').innerText(),/1 вопрос для повторения/);
+  const details=page.locator('#app summary').filter({hasText:question.q});
+  await details.tap();
+  assert.ok((await page.locator('#app').innerText()).includes(question.a[question.c]));
+  assert.ok((await page.locator('#app').innerText()).includes(question.e));
+
+  await page.goto(url+'?clock=599999');
+  await room(page,9);
+  assert.match(await page.locator('#app').innerText(),/Доступно сейчас: 0/);
+  assert.match(await page.locator('#app').innerText(),/Ближайшие повторения/);
+  await page.goto(url+'?clock=600000');
+  await room(page,9);
+  assert.match(await page.locator('#app').innerText(),/Доступно сейчас: 1/);
+  await page.getByRole('button',{name:'Начать повторение',exact:true}).tap();
+  assert.deepEqual(await page.evaluate(()=>session.map(q=>q.id)),[question.id]);
+  await answerCurrent(page);
+  const corrected=await saved(page);
+  assert.equal(corrected.stats[question.id].wrong,1);
+  assert.equal(corrected.stats[question.id].last,true);
+  assert.ok(corrected.learning.cards[question.id].due>time+600000);
  });
