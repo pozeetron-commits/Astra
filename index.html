@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="astra-shell" content="r15-1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10141f"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="ASTRA"><title>ASTRA — Убежище звездочёта</title><style>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="astra-shell" content="r16-1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10141f"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="ASTRA"><title>ASTRA — Убежище звездочёта</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101b19;color:#e5dcc6;font:16px system-ui;line-height:1.55}main{max-width:760px;margin:auto;padding:16px 16px 100px}header{display:flex;justify-content:space-between;align-items:center;color:#d5a35b;letter-spacing:3px}h1,h2,h3{line-height:1.25}h1{font-size:25px}h2{font-size:21px}small,.muted{color:#a7c39a}button,input,select{font:inherit;color:inherit;background:#25382e;border:1px solid #617957;border-radius:4px;padding:12px;min-height:44px}button{cursor:pointer;text-align:left}button:hover,button:focus{border-color:#62c9dc}button.primary{background:#91b879;color:#14251b;font-weight:bold}button:disabled{opacity:.55}input{width:100%}.panel{background:#1c2b25;border:1px solid #526b53;box-shadow:3px 3px #0a1410;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid button{min-height:85px}nav{position:fixed;bottom:0;left:0;right:0;background:#18251f;border-top:1px solid #617957;display:flex;justify-content:center;padding:6px 4px max(6px,env(safe-area-inset-bottom));gap:4px}nav button{font-size:12px;text-align:center;flex:1;max-width:145px;border:0;padding:8px 2px}nav b{display:block;font-size:20px;color:#d5a35b}.bar{height:8px;background:#344332;margin:8px 0}.bar i{display:block;height:100%;background:#91b879}.hero{width:100%;image-rendering:pixelated;display:block;border:1px solid #617957}.answer{display:block;width:100%;margin:8px 0}.good{color:#a9d894}.bad{color:#f0a38e}.tag{color:#62c9dc;font-size:13px}a{color:#62c9dc}details{margin:10px 0}summary{cursor:pointer} @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 header{border-bottom:1px solid #526b53;margin-bottom:12px}.hero{aspect-ratio: 2/1;object-fit:cover}.panel{border-radius:8px}.grid button{background:linear-gradient(145deg,#2c4035,#1c2b25);border-left:3px solid #8a9b70}.grid button:nth-child(3n){border-left-color:#62c9dc}button:focus-visible{outline:2px solid #62c9dc;outline-offset:2px}body{background:radial-gradient(ellipse at top,#263a32,#101b19 65%)} body{background:radial-gradient(ellipse at top,#25253d,#10141f 65%);color:#e5dcc6}header{color:#efb47d;border-color:#49465e}button,input,select{background:#24283b;border-color:#56516e}nav{background:#151923;border-color:#49465e}.panel{background:#1c2131;border-color:#49465e;box-shadow:3px 3px #0b101a}.grid button{background:linear-gradient(145deg,#303044,#1c2131);border-left-color:#a16cc9}button.primary{background:#d9a36b;color:#171923}.muted,small{color:#b9b4cd}.bar{background:#303343}.bar i{background:#55bfc8}.hero{border-color:#56516e;border-radius:8px}nav b{color:#efb47d}header h1{letter-spacing:5px;text-shadow:2px 2px #503b52}/* Compact mobile layout */header{margin-bottom:10px;padding-bottom:8px}header h1{font-size:23px;margin:6px 0;letter-spacing:4px}header button{min-width:44px;text-align:center;padding:6px}.resume{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:12px}.resume h2{font-size:17px;margin:0;grid-column:1/-1}.resume p{margin:0}.resume button{padding:8px 12px}.hero{image-rendering:auto}nav button{min-height:48px}nav b{line-height:1.15;margin-bottom:3px}@media(max-width:480px){main{padding:12px 12px 100px}.grid button{min-height:76px;padding:10px;font-size:15px}.resume button{font-size:14px}}.room-art{display:block;width:100%;aspect-ratio:32/21;background-image:url('./astra-atlas.webp');background-size:200% 400%;background-repeat:no-repeat;border-radius:6px;border:1px solid #56516e}.room-grid button{padding:7px;overflow:hidden;text-align:left}.room-grid .room-art{margin-bottom:7px}.room-banner{max-width:480px;margin:0 auto 12px}.room-grid small{display:block}.extra-grid{margin-top:10px}.catalog-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}.catalog-controls>*{min-width:0;width:100%}.catalog-questions li{margin:8px 0}.catalog-questions button{width:100%}.panel,.answer,h2{overflow-wrap:anywhere}
 /* Keep controls clear of the home indicator and the notch in standalone Safari. */
@@ -6,10 +6,15 @@ header{border-bottom:1px solid #526b53;margin-bottom:12px}.hero{aspect-ratio: 2/
 main{padding-top:max(var(--astra-side-gap),env(safe-area-inset-top,0px));padding-bottom:calc(100px + var(--astra-bottom-inset));padding-left:max(var(--astra-side-gap),env(safe-area-inset-left,0px));padding-right:max(var(--astra-side-gap),env(safe-area-inset-right,0px))}
 nav{padding-bottom:calc(6px + var(--astra-bottom-inset));padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
 @media(max-width:480px){:root{--astra-side-gap:12px}}
-</style><main><header><h1>✦ ASTRA</h1><button aria-label="Открыть архив" onclick="go('library')">⌕</button></header><div id="app"></div></main><nav aria-label="Учебные комнаты"><button onclick="go('home')"><b>⌂</b>База</button><button onclick="go('course')"><b>▤</b>Учёба</button><button onclick="start('quick')"><b>ϟ</b>Молния</button><button onclick="go('library')"><b>⌕</b>Архив</button><button onclick="go('profile')"><b>▥</b>Профиль</button></nav><script src="astra-data.js"></script><script>
+.room-art img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ratings button{flex:1}
+button[aria-pressed=true]{border-color:#efb47d}
+.panel li{margin:.5rem 0}
+</style><main><header><h1>✦ ASTRA</h1><button aria-label="Открыть архив" onclick="go('library')">⌕</button></header><div id="app"></div></main><nav aria-label="Учебные комнаты"><button onclick="go('home')"><b>⌂</b>База</button><button onclick="go('course')"><b>▤</b>Учёба</button><button onclick="start('quick')"><b>ϟ</b>Молния</button><button onclick="go('library')"><b>⌕</b>Архив</button><button onclick="go('profile')"><b>▥</b>Профиль</button></nav><script src="astra-data.js"></script><script src="astra-learning.js"></script><script>
 const $=id=>document.getElementById(id);
 const progressKey='astra-v1';
-function emptyProgress(){return {done:[],fav:[],stats:{},history:[],last:0}}
+function emptyProgress(){return {done:[],fav:[],stats:{},history:[],last:0,learning:Learning.fresh()}}
 function isRecord(value){return value!==null&&typeof value==='object'&&!Array.isArray(value)}
 function isCount(value){return Number.isSafeInteger(value)&&value>=0}
 function isLesson(value){return isCount(value)&&value<lessons.length}
@@ -25,36 +30,156 @@ function parseProgress(source,{allowPartial=false}={}){
  if(!validLessons(value.done)||!validLessons(value.fav)||!isLesson(value.last)||
    !isRecord(value.stats)||!Object.entries(value.stats).every(([id,stat])=>/^\d+$/.test(id)&&validStats(stat))||
    !Array.isArray(value.history)||!value.history.every(validHistory))throw new Error('Invalid progress');
- return value;
+ if(value.learning!==undefined&&!Learning.valid(value.learning))throw new Error('Invalid learning progress');
+ return {...value,learning:value.learning??Learning.fresh()};
 }
-let state=emptyProgress(), storageError='', protectStoredProgress=false;
+let state=emptyProgress(), storageError='', protectStoredProgress=false, lastSaved=null;
 function loadProgress(){
  let source;
  try{source=localStorage.getItem(progressKey)}
  catch{storageError='Хранилище недоступно. Экспортируйте прогресс.';return}
  if(source===null)return;
- try{state=parseProgress(source,{allowPartial:true})}
+ try{state=parseProgress(source,{allowPartial:true});lastSaved=source}
  catch{
   protectStoredProgress=true;
   storageError='Не удалось прочитать сохранённый прогресс. Для восстановления выберите резервную копию в профиле.';
  }
 }
+function syncProgress(){
+ if(protectStoredProgress)return;
+ try{
+  const latest=localStorage.getItem(progressKey);
+  if(latest!==null&&latest!==lastSaved){
+   try{state=parseProgress(latest,{allowPartial:true});lastSaved=latest}
+   catch{
+    protectStoredProgress=true;
+    storageError='Не удалось прочитать сохранённый прогресс. Для восстановления выберите резервную копию в профиле.';
+   }
+  }
+ }catch{storageError='Хранилище недоступно. Экспортируйте прогресс.'}
+}
 function save(){
  if(protectStoredProgress)return;
- try{localStorage.setItem(progressKey,JSON.stringify(state));storageError=''}
+ try{
+  const snapshot=JSON.stringify(state);
+  localStorage.setItem(progressKey,snapshot);
+  lastSaved=snapshot;storageError='';
+ }
  catch{storageError='Хранилище недоступно. Экспортируйте прогресс.'}
 }
 loadProgress();
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function show(s){$('app').innerHTML=s+(storageError?'<p role="status" class="bad">'+storageError+'</p>':'');window.scrollTo(0,0)}function btn(t,action,cl=''){return `<button class="${cl}" onclick="${action}">${t}</button>`}function roomArt(i,cl=''){return '<span aria-hidden="true" class="room-art '+cl+'" style="background-position:'+((i%2)*100)+'% '+(Math.floor(i/2)*100/3)+'%"></span>'}function roomButton(i,t,action,sub){return btn(roomArt(i)+t+'<br><small>'+sub+'</small>',action)} function go(v){if(v==='home')show(`<img class="hero" src="./astra-room.webp" alt="Пиксельное убежище с обсерваторией"><small>УБЕЖИЩЕ ЗВЕЗДОЧЁТА</small><div class="panel resume"><h2>Продолжить обучение</h2><p>${lessons[state.last]?.title||lessons[0].title}</p>${btn('Открыть урок',`lesson(${state.last||0})`,'primary')}</div><div class="grid room-grid">${[[0,'▤ Учёба',"go('course')",'Уроки и модули'],[1,'ϟ Молния',"start('quick')",'5 вопросов'],[2,'⌕ Архив',"go('library')",'Все материалы'],[3,'◎ Мои ошибки',"go('errors')",'Слабые темы'],[4,'▤ Экзамены',"go('exam')",'Проверка'],[5,'☆ Избранное',"go('fav')",'Важные материалы'],[6,'▥ Профиль',"go('profile')",'Прогресс'],[7,'✦ Открытия',"surprise()",'Удиви меня']].map(x=>roomButton(...x)).join('')}</div><div class="grid extra-grid">${btn('◇ Случайный вопрос',"start('one')")}${btn('⚗ Эликсир памяти',"start('weak')")}</div>`);else if(v==='course'||v==='fav'||v==='library'){show(`${roomArt(v==='course'?0:v==='fav'?5:2,'room-banner')}<h2>${v==='course'?'Учебные модули':v==='fav'?'Избранное':'Архив знаний'}</h2>${v==='library'?catalogControls():''}<div id="catalog"></div>`);catalog('',v)}else if(v==='exam')show(`${roomArt(4,'room-banner')}<h2>Экзаменационный зал</h2><div class="panel"><h3>Функции десяти планет</h3><p>20 вопросов, без подсказок до завершения. Порог 85%.</p>${btn('Начать экзамен','start(\'exam\')','primary')}</div><p class="muted">Экзамены следующих модулей появятся после наполнения курса.</p>`);else if(v==='errors'){
- const errors=questions.filter(needsReview);
- show(`${roomArt(3,'room-banner')}<h2>Мои ошибки</h2><p>${errors.length?questionCount(errors.length)+' для повторения.':'Нет вопросов для повторения.'}</p>${errors.length?btn('Повторить ошибки',"start('weak')",'primary'):''}${errors.map(q=>`<div class="panel">${esc(q.q)}<details><summary>Объяснение</summary>${esc(q.e)}</details></div>`).join('')}`);
-}else if(v==='profile'){let s=Object.values(state.stats),n=s.reduce((a,x)=>a+x.total,0),c=s.reduce((a,x)=>a+x.correct,0);show(`${roomArt(6,'room-banner')}<h2>Паспорт астролога</h2><div class="panel">Уроки: ${state.done.length}/${lessons.length}<div class="bar"><i style="width:${state.done.length/lessons.length*100}%"></i></div>Ответы: ${n} · Точность: ${n?Math.round(c/n*100)+'%':'—'}</div>${state.history.slice(-10).reverse().map(x=>`<p>${esc(x.date)} · ${esc(modeNames[x.mode]||'Тренировка')} · ${esc(x.score)}/${esc(x.total)}</p>`).join('')}<p id="offline-status" role="status" class="muted"></p><div class="panel">${btn('Экспорт прогресса','exportData()')}<p>Восстановить резервную копию:</p><input type="file" accept="application/json" onchange="importData(this)"></div><small>Данные хранятся в этом браузере. Экспортируйте резервную копию регулярно.</small>`);showOfflineStatus()} }
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function show(s){$('app').innerHTML=s+(storageError?'<p role="status" class="bad">'+storageError+'</p>':'');window.scrollTo(0,0)}function btn(t,action,cl=''){return `<button class="${cl}" onclick="${action}">${t}</button>`}function roomArt(i,cl=''){
+ if(i>=8){
+  const scene=i===8?'riddle':'elixir';
+  return `<span aria-hidden="true" class="room-art ${cl}"><img src="./astra-${scene}.webp" width="640" height="420" alt=""></span>`;
+ }
+ return '<span aria-hidden="true" class="room-art '+cl+'" style="background-position:'+((i%2)*100)+'% '+(Math.floor(i/2)*100/3)+'%"></span>';
+}
+const rooms=[
+ [0,'▤ Учёба',"go('course')",'Твой путь от основ до мастерства'],
+ [1,'ϟ Молния',"start('quick')",'Свободная тренировка из пяти вопросов'],
+ [2,'⌕ Архив',"go('library')",'Энциклопедия астрологических знаний'],
+ [3,'◎ Мои ошибки',"go('errors')",'Найди и исправь свои слабые места'],
+ [4,'▤ Экзамены',"go('exam')",'Проверь уровень знаний без подсказок'],
+ [5,'☆ Избранное',"go('fav')",'Твоя коллекция материалов'],
+ [6,'▥ Профиль',"go('profile')",'Прогресс, статистика и настройки'],
+ [7,'✦ Открытия',"surprise()",'Необычные факты и идеи'],
+ [8,'Случайный вопрос',"start('one')",'Один вопрос из любой темы'],
+ [9,'Эликсир памяти',"go('elixir')",'Закрепляй знания, прежде чем они забудутся']
+];
+const drawRoom=([i,title,action,description])=>btn(roomArt(i)+title+'<br><small>'+description+'</small>',action);
+function go(v){
+ syncProgress();
+ if(v==='home'){
+  show(`<img class="hero" src="./astra-room.webp" alt="Пиксельное убежище с обсерваторией"><small>УБЕЖИЩЕ ЗВЕЗДОЧЁТА</small><div class="panel resume"><h2>Продолжить обучение</h2><p>${esc(lessons[state.last].title)}</p>${btn('Открыть урок',`lesson(${state.last})`,'primary')}</div><div class="grid room-grid">${rooms.map(drawRoom).join('')}</div>`);
+ }else if(v==='course'){
+  showCourse();
+ }else if(v==='library'||v==='fav'){
+  const library=v==='library';
+  show(`${roomArt(library?2:5,'room-banner')}<h2>${library?'Архив знаний':'Избранное'}</h2>${library?catalogControls():''}<div id="catalog"></div>`);
+  catalog('',v);
+ }else if(v==='exam'){
+  show(`${roomArt(4,'room-banner')}<h2>Экзаменационный зал</h2><div class="panel"><h3>Функции десяти планет</h3><p>20 вопросов, без подсказок до завершения. Порог 85%.</p>${btn('Начать экзамен',"start('exam')",'primary')}</div><p class="muted">Экзамены следующих модулей появятся после наполнения курса.</p>`);
+ }else if(v==='errors'){
+  showErrors();
+ }else if(v==='elixir'){
+  showElixir();
+ }else if(v==='profile'){
+  showProfile();
+ }
+}
+
+const courseModules=[
+ ['Планеты',Array.from({length:10},(_,i)=>i)],
+ ['Знаки зодиака',Array.from({length:12},(_,i)=>i+14)],
+ ['Стихии и кресты',[10]],['Дома',[12,26]],['Аспекты и орбисы',[11]],
+ ['Управители и диспозиторы',[27]],['Прогностика',[13]]
+];
+const courseOrder=courseModules.flatMap(([,ids])=>ids);
+function moduleProgress(ids){
+ const read=ids.filter(id=>state.done.includes(id)).length;
+ const practiced=ids.filter(id=>questions.some(q=>q.topic===id&&state.stats[q.id]?.correct>0)).length;
+ return `Прочитано: ${read}/${ids.length} · Есть верные ответы: ${practiced}/${ids.length}`;
+}
+function showCourse(){
+ const nextId=courseOrder.find(id=>!state.done.includes(id));
+ const modules=courseModules.map(([name,ids])=>`<details class="panel" ${ids.includes(nextId)?'open':''}><summary><strong>${name}</strong> · <small>${moduleProgress(ids)}</small></summary><ol>${ids.map(id=>`<li>${esc(lessons[id].title)} · <small>${state.done.includes(id)?'Прочитан':'К чтению'}</small><div>${btn('Читать',`lesson(${id})`)} ${btn('Тест',`start('topic',${id})`)}</div></li>`).join('')}</ol></details>`).join('');
+ show(`${roomArt(0,'room-banner')}<h2>Учебные модули</h2><div class="panel"><h3>Мой урок сегодня</h3><p><strong>Эйва</strong> · ${esc(Learning.mentor(state,questions,Date.now()))}</p>${btn('Составить личный урок','showPlan()','primary')}</div><div class="panel">${btn('К последнему уроку',`lesson(${state.last})`)} ${nextId===undefined?'':btn('Рекомендуемый: '+esc(lessons[nextId].title),`lesson(${nextId})`)}</div>${modules}`);
+}
+const lengthNames={5:'Молния',10:'Тренировка',20:'Погружение'};
+function setLength(value){
+ if(!Learning.lengths.includes(value))return;
+ syncProgress();state.learning.length=value;save();showPlan();
+}
+function showPlan(){
+ const plan=Learning.plan(state,questions,Date.now());
+ const counts=new Map();
+ for(const {reason} of plan.candidates)counts.set(reason,(counts.get(reason)??0)+1);
+ show(`${roomArt(0,'room-banner')}<h2>Мой урок сегодня</h2><p>Персональная сессия учитывает сроки, ошибки и знакомые уроки.</p><div class="controls">${Learning.lengths.map(n=>`<button aria-pressed="${n===state.learning.length}" onclick="setLength(${n})">${lengthNames[n]} · ${n}</button>`).join('')}</div><p><strong>Эйва</strong> · ${esc(Learning.mentor(state,questions,Date.now()))}</p>${plan.resumed?'<p>После перерыва начнём максимум с пяти вопросов.</p>':''}${counts.size?`<ul>${[...counts].map(([reason,n])=>`<li>${esc(reason)} · ${n}</li>`).join('')}</ul>${btn('Начать личный урок',"start('personal')",'primary')}`:'<p>Подходящих вопросов пока нет. Открой следующий урок или попробуй свободную тренировку.</p>'} ${btn('К модулям',"go('course')")}`);
+}
+
+function nearest(now){
+ return questions.filter(q=>(Learning.card(state,q.id)?.due??0)>now)
+  .sort((a,b)=>Learning.card(state,a.id).due-Learning.card(state,b.id).due).slice(0,3);
+}
+const dateLabel=at=>new Date(at).toLocaleString('ru',{dateStyle:'short',timeStyle:'short'});
+function futureList(now){
+ const next=nearest(now);
+ return next.length?`<ul>${next.map(q=>`<li>${esc(lessons[q.topic].title)} · ${esc(dateLabel(Learning.card(state,q.id).due))}</li>`).join('')}</ul>`:'<p>Ближайших повторений пока нет.</p>';
+}
+function showElixir(){
+ const now=Date.now(), due=Learning.due(state,questions,now);
+ const overdue=due.filter(q=>{const c=Learning.card(state,q.id);return c&&now-c.due>=Learning.day}).length;
+ const elapsedToday=questions.filter(q=>Learning.card(state,q.id)?.due>now &&
+  Learning.card(state,q.id).due<(Math.floor(now/Learning.day)+1)*Learning.day).length;
+ const reinforce=questions.filter(q=>Learning.status(state,q,now)===2).length;
+ show(`${roomArt(9,'room-banner')}<h2>Эликсир памяти</h2><div class="panel">Готово к повторению сегодня: <strong>${due.length+elapsedToday}</strong><br>Доступно сейчас: ${due.length} · Просрочено на сутки или больше: ${overdue}<br>Требуют закрепления: ${reinforce}</div>${due.length?btn('Начать повторение',"start('review')",'primary'):'<p>На сейчас повторений нет. Вопросы появятся по расписанию.</p>'}<h3>Ближайшие повторения</h3>${futureList(now)}`);
+}
+function showErrors(){
+ const errors=questions.filter(q=>state.stats[q.id]?.wrong>0);
+ const unresolved=errors.filter(needsReview);
+ const weak=Learning.map(state,questions,Date.now()).filter(r=>r.attempted>=2&&r.wrong>=3&&r.wrong>=r.correct);
+ const cards=errors.sort((a,b)=>Number(needsReview(b))-Number(needsReview(a))||state.stats[b.id].wrong-state.stats[a.id].wrong);
+ show(`${roomArt(3,'room-banner')}<h2>Мои ошибки</h2><p>${unresolved.length?questionCount(unresolved.length)+' для повторения.':'Нет вопросов для повторения.'}</p>${unresolved.length?btn('Повторить ошибки',"start('weak')",'primary'):''}${weak.length?`<p>Темы с повторными ошибками: ${weak.map(r=>esc(r.name)).join(', ')}.</p>`:''}<div>${cards.map(q=>{
+  const s=state.stats[q.id], c=Learning.card(state,q.id);
+  const recent=c?.events.filter(e=>e[1]===false)??[];
+  return `<details class="panel"><summary>${esc(q.q)}</summary><p>${s.wrong>1?'Повторная ошибка':'Зафиксирована одна ошибка'} · ${s.wrong} из ${s.total} попыток${s.last===true?' · последний ответ верный':''}</p>${c?.confidentMisses?`<p>Ошибок с высокой уверенностью: ${c.confidentMisses}</p>`:''}<p>Ответ: ${esc(q.a[q.c])}</p><p>${esc(q.e)}</p><p>Сверь объяснение со своим ходом мысли: где разошлись правило, термин или расчёт?</p>${recent.length?`<p>Недавние ошибки: ${recent.slice(-4).map(e=>esc(dateLabel(e[0]))).join(', ')}</p>`:''}${btn('К учебному материалу',`lesson(${q.topic})`)} ${btn('Проверить этот вопрос',`start('repair',${q.id})`)}</details>`;
+ }).join('')}</div>`);
+}
+function showProfile(){
+ const now=Date.now(), a=Learning.analytics(state), rows=Learning.map(state,questions,now);
+ const accuracy=([correct,total])=>total?`${correct}/${total} · ${Math.round(correct/total*100)}%`:'Пока нет данных';
+ const mastery=questions.filter(q=>Learning.status(state,q,now)===3).length;
+ show(`${roomArt(6,'room-banner')}<h2>Паспорт астролога</h2><div class="panel">Уроки: ${state.done.length}/${lessons.length}<div class="bar"><i style="width:${state.done.length/lessons.length*100}%"></i></div>Устойчивые знания: ${mastery} · Доступно повторений: ${Learning.due(state,questions,now).length}<br>Общая точность: ${accuracy(a.totals)}<br>Первые измеренные ответы: ${accuracy(a.first)}<br>Повторные ошибки: ${a.repeated} · Самооценки: ${a.self}<br>Активных дней по недавним ответам: ${a.active}</div><details class="panel"><summary>Карта знаний</summary><p class="muted">Состояния учитывают отдельные успешные ответы, разнесённые во времени.</p>${rows.map(r=>`<div><strong>${esc(r.name)}</strong><p>${r.total>=3?r.states.map((n,i)=>n?Learning.stages[i]+': '+n:'').filter(Boolean).join(' · '):'Недостаточно учебных данных'}</p>${r.attempted?`<small>Проверенные ответы: ${r.correct} верно · ${r.wrong} ошибочно</small>${r.recent[1]||r.earlier[1]?`<br><small>7 дней: ${accuracy(r.recent)} · предыдущие 7 дней: ${accuracy(r.earlier)}</small>`:''}`:''}</div>`).join('')}</details><details class="panel"><summary>Прогресс по модулям</summary>${courseModules.map(([name,ids])=>`<p>${name} · ${moduleProgress(ids)}</p>`).join('')}</details><details class="panel"><summary>Ближайшие повторения</summary>${futureList(now)}</details><details class="panel"><summary>История сессий</summary>${state.history.slice(-10).reverse().map(x=>`<p>${esc(x.date)} · ${esc(modeNames[x.mode]||'Тренировка')}${x.kind==='self'?' (самооценка)':''} · ${x.score}/${x.total}</p>`).join('')||'<p>Сессий пока нет.</p>'}</details><p id="offline-status" role="status" class="muted"></p><div class="panel"><label>Формат личной практики <select onchange="setFormat(this.value,true)"><option value="test">Тест</option><option value="recall" ${state.learning.format==='recall'?'selected':''}>Ответ по памяти</option></select></label><p>${btn('Экспорт прогресса','exportData()')}</p><label>Восстановить резервную копию <input aria-label="Резервная копия" type="file" accept="application/json" onchange="importData(this)"></label></div>`);
+ showOfflineStatus();
+}
+
 const catalogGroups=[
  ['Планеты',0,9],['Знаки',14,25],['Стихии и кресты',10,10],
  ['Дома',12,12],['Дома',26,26],['Аспекты и орбисы',11,11],
  ['Управители и диспозиторы',27,27],['Прогностика',13,13]
 ];
-const modeNames={one:'Случайный вопрос',quick:'Молния',weak:'Эликсир памяти',exam:'Экзамен',topic:'Тест по теме',catalog:'Вопрос из архива'};
+const modeNames={one:'Случайный вопрос',quick:'Молния',weak:'Работа над ошибками',repair:'Исправление ошибки',review:'Эликсир памяти',personal:'Мой урок сегодня',practice:'Ответ по памяти',exam:'Экзамен',topic:'Тест по теме',catalog:'Вопрос из архива'};
 const questionPlural=new Intl.PluralRules('ru');
 function questionCount(n){return n+' '+({one:'вопрос',few:'вопроса',many:'вопросов',other:'вопроса'})[questionPlural.select(n)]}
 function needsReview(q){return state.stats[q.id]?.last===false}
@@ -65,7 +190,7 @@ const catalogLessons=lessons.map((lesson,i)=>{
  return {...lesson,i,group,
   search:catalogNormalize([lesson.title,lesson.text,group].join(' ')),
   questions:questions.filter(q=>q.topic===i).map(q=>({
-   id:q.id,title:q.q,search:catalogNormalize([q.q,lesson.title,group].join(' '))
+   id:q.id,title:q.q,explanation:q.e,search:catalogNormalize([q.q,lesson.title,group].join(' '))
   }))
  };
 });
@@ -73,6 +198,16 @@ function catalogControls(){
  const groups=[...new Set(catalogGroups.map(([name])=>name))];
  return `<div class="catalog-controls"><input type="search" id="search" aria-label="Поиск по материалам и вопросам" placeholder="Поиск по материалам и вопросам" oninput="refreshCatalog()"><select id="catalog-group" aria-label="Тематический раздел" onchange="refreshCatalog()"><option value="">Все темы</option>${groups.map(group=>`<option>${esc(group)}</option>`).join('')}</select></div>`;
 }
+const glossary=[
+ ['Тропический зодиак','Двенадцать секторов по 30° от точки мартовского равноденствия.',14],
+ ['Стихия','В учебной схеме один из четырёх символических акцентов: огонь, земля, воздух, вода.',10],
+ ['Крест (модальность)','Группа знаков по условному способу действия: запуск, удержание или адаптация.',10],
+ ['Аспект','Угловое отношение между долготами объектов. Символическая трактовка зависит от школы.',11],
+ ['Орбис','Величина отклонения от точного угла или установленный для аспекта допуск.',11],
+ ['Диспозитор','По обители — управитель знака, в котором находится рассматриваемая планета.',27],
+ ['Асцендент (ASC)','Точка пересечения эклиптики с восточной частью местного горизонта.',26],
+ ['Транзит','Сопоставление текущего положения небесного тела с другой картой.',13]
+];
 function catalog(s='',v='library',group=''){
  const query=catalogNormalize(s);
  const tokens=query?query.split(' '):[];
@@ -85,39 +220,149 @@ function catalog(s='',v='library',group=''){
  }
  const count=entries.reduce((sum,{found})=>sum+found.length,0);
  const summary=v==='library'?`<p role="status">Найдено материалов: ${entries.length}${tokens.length?' · Вопросов: '+count:''}</p>`:'';
- $('catalog').innerHTML=summary+(entries.map(({lesson:l,found})=>{
+ const definitions=v==='library'?glossary.filter(([name,definition,i])=>
+  (!group||catalogGroup(i)===group)&&matches(catalogNormalize(name+' '+definition))):[];
+ const glossaryView=definitions.length?`<details class="panel" ${tokens.length?'open':''}><summary>Краткие определения</summary>${definitions.map(([name,definition,i])=>`<p><strong>${esc(name)}</strong> · ${esc(definition)}<br>${btn('К материалу',`lesson(${i},true)`)}</p>`).join('')}</details>`:'';
+ $('catalog').innerHTML=summary+glossaryView+(entries.map(({lesson:l,found})=>{
   const selected=state.fav.includes(l.i);
   const favoriteLabel=selected?'Убрать из избранного':'В избранное';
-  const results=found.length?`<details class="catalog-questions"><summary>Вопросы по запросу (${found.length})</summary><ul>${found.map(q=>`<li>${btn(esc(q.title),`start('catalog',${q.id})`)}</li>`).join('')}</ul></details>`:'';
-  return `<div class="panel"><small>${esc(l.group)} · ${questionCount(l.questions.length)}${state.done.includes(l.i)?' · ✓ Изучено':''}</small><h3>${esc(l.title)}</h3>${btn('Читать',`lesson(${l.i})`)} <button aria-label="${favoriteLabel}" aria-pressed="${selected}" onclick="favorite(${l.i});refreshCatalog('${v}',${l.i})">${selected?'★':'☆'}</button>${results}</div>`;
+  const results=found.length?`<details class="catalog-questions"><summary>Вопросы по запросу (${found.length})</summary><ul>${found.map(q=>`<li>${btn(esc(q.title),`start('catalog',${q.id})`)}<details><summary>Справка к вопросу</summary><p>${esc(q.explanation)}</p></details></li>`).join('')}</ul></details>`:'';
+  return `<div class="panel"><small>${esc(l.group)} · ${questionCount(l.questions.length)}${state.done.includes(l.i)?' · ✓ Изучено':''}</small><h3>${esc(l.title)}</h3>${btn('Читать',`lesson(${l.i},true)`)} <button aria-label="${favoriteLabel}" aria-pressed="${selected}" onclick="favorite(${l.i});refreshCatalog('${v}',${l.i})">${selected?'★':'☆'}</button>${results}</div>`;
  }).join('')||(v==='fav'?'<p>Избранных материалов пока нет.</p>':'<p>Ничего не найдено.</p>'));
 }
 function refreshCatalog(v='library',favoriteIndex){
  const panel=$('catalog');
- const openTitles=favoriteIndex===undefined?[]:[...panel.querySelectorAll('details[open]')].map(el=>el.closest('.panel').querySelector('h3').textContent);
+ const openTitles=favoriteIndex===undefined?[]:[...panel.querySelectorAll('.catalog-questions[open]')].map(el=>el.closest('.panel').querySelector('h3').textContent);
  catalog(v==='library'?$('search').value:'',v,v==='library'?$('catalog-group').value:'');
- for(const el of panel.querySelectorAll('details')){
+ for(const el of panel.querySelectorAll('.catalog-questions')){
   el.open=openTitles.includes(el.closest('.panel').querySelector('h3').textContent);
  }
  if(favoriteIndex!==undefined)panel.querySelector(`button[onclick^="favorite(${favoriteIndex});"]`)?.focus();
 }
-function favorite(i){state.fav=state.fav.includes(i)?state.fav.filter(x=>x!==i):[...state.fav,i];save()}function lesson(i){let l=lessons[i];if(!l)return go('course');state.last=i;save();show(`<small>ГРИМУАР · ${i+1}/${lessons.length}</small><h2>${esc(l.title)}</h2><div class="panel">${l.text.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div>${btn(state.fav.includes(i)?'★ Убрать из избранного':'☆ В избранное',`favorite(${i});lesson(${i})`)} <p>${btn('Отметить прочитанным',`complete(${i})`,'primary')}</p>${btn('Тест по теме',`start('topic',${i})`)} ${i+1<lessons.length?btn('Следующий урок',`lesson(${i+1})`):''}`)}function complete(i){if(!state.done.includes(i))state.done.push(i);save();go('course')}
-let session=[],pos=0,chosen=[],mode='quick';function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}function start(m,i){
- const pool=m==='topic'?questions.filter(q=>q.topic===i):
-  m==='catalog'?questions.filter(q=>q.id===i):
+function favorite(i){syncProgress();state.fav=state.fav.includes(i)?state.fav.filter(x=>x!==i):[...state.fav,i];save()}
+function lesson(i,reference=false){
+ const l=lessons[i];
+ if(!l)return go('course');
+ if(!reference){syncProgress();state.last=i;save()}
+ const nextId=courseOrder[courseOrder.indexOf(i)+1];
+ show(`<small>${reference?'АРХИВ':'ГРИМУАР'} · ${i+1}/${lessons.length}</small><h2>${esc(l.title)}</h2><div class="panel">${l.text.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div>${btn(state.fav.includes(i)?'★ Убрать из избранного':'☆ В избранное',`favorite(${i});lesson(${i},${reference})`)} ${reference?`<p>${btn('Открыть как урок',`lesson(${i})`)} ${btn('К архиву',"go('library')")}</p>`:`<div class="panel"><h3>Вспомни и примени</h3><p>Сформулируй главную мысль своими словами, затем назови пример и объясни, как он связан с правилом. Можно ответить вслух или записать мысль от руки.</p>${btn('Практика по памяти',`start('practice',${i})`)} ${btn('Тест по теме',`start('topic',${i})`)}</div><p>${state.done.includes(i)?'<small>Урок отмечен прочитанным. Ответы учитываются отдельно.</small>':btn('Отметить прочитанным',`complete(${i})`,'primary')}</p>${nextId===undefined?'':btn('Следующий урок',`lesson(${nextId})`)} ${btn('К повторению',"go('elixir')")}`}`);
+}
+function complete(i){syncProgress();if(!state.done.includes(i))state.done.push(i);save();go('course')}
+
+let session=[],pos=0,chosen=[],mode='quick',format='test',revealed=false,confidence=null;
+let rated=[],retries=new Set(),recentRandom=[],priorCard,recordedCard,answerOptions,planReasons=new Map();
+function shuffle(a){
+ const b=[...a];
+ for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
+ return b;
+}
+function start(m,i){
+ syncProgress();
+ const personal=m==='personal'?Learning.plan(state,questions,Date.now()):null;
+ let pool=m==='topic'||m==='practice'?questions.filter(q=>q.topic===i):
+  m==='catalog'||m==='repair'?questions.filter(q=>q.id===i):
   m==='weak'?questions.filter(needsReview):
-  m==='exam'?questions.filter(q=>q.topic<10):questions;
- if(!pool.length){
-  if(m==='weak')return go('errors');
-  if(m==='catalog')return go('library');
-  return go('course');
- }
+  m==='exam'?questions.filter(q=>q.topic<10):
+  m==='review'?Learning.due(state,questions,Date.now()):
+  personal?personal.candidates.map(item=>item.q):questions;
+ if(m==='one')pool=questions.filter(q=>!recentRandom.includes(q.id));
+ if(!pool.length)return go(m==='review'?'elixir':m==='weak'?'errors':m==='catalog'?'library':'course');
+ const ordered=personal||m==='review'?pool:shuffle(pool);
  mode=m;
- session=shuffle(pool).slice(0,m==='one'||m==='catalog'?1:m==='exam'?20:5);
- pos=0;
- chosen=[];
+ const limit=m==='one'||m==='catalog'||m==='repair'?1:m==='exam'?20:m==='review'?state.learning.length:personal?personal.limit:m==='practice'?3:5;
+ session=ordered.slice(0,limit);
+ if(m==='one')recentRandom=[...recentRandom.slice(-11),session[0].id];
+ pos=0;chosen=[];rated=[];revealed=false;confidence=null;retries=new Set();
+ planReasons=new Map(personal?.candidates.map(item=>[item.q.id,item.reason])??[]);
+ format=m==='practice'?'recall':m==='review'||m==='personal'||m==='weak'||m==='repair'?state.learning.format:'test';
  renderQ();
-}function renderQ(){let q=session[pos],a=chosen[pos];show(`${pos===0?roomArt(mode==='exam'?4:1,'room-banner'):''}<small>${modeNames[mode]} · ${pos+1}/${session.length}</small><div class="bar"><i style="width:${pos/session.length*100}%"></i></div><h2>${esc(q.q)}</h2>${q.a.map((x,i)=>`<button class="answer ${a!==undefined&&mode!=='exam'?(i===q.c?'good':i===a?'bad':''):''}" ${a!==undefined?'disabled':''} onclick="answer(${i})">${esc(x)}</button>`).join('')}${a!==undefined?`${mode!=='exam'?`<p>${a===q.c?'✓ Верно':'✗ Ошибка'}. ${esc(q.e)}</p>`:''}${btn(pos===session.length-1?'Результат':'Далее','next()','primary')}`:''}`)}function answer(i){if(!session[pos]||!Number.isInteger(i)||i<0||i>=session[pos].a.length||chosen[pos]!==undefined)return;chosen[pos]=i;let q=session[pos],s=state.stats[q.id]||{total:0,correct:0,wrong:0};s.total++;s.last=i===q.c;s.correct+=Number(s.last);s.wrong+=Number(!s.last);state.stats[q.id]=s;save();renderQ()}function next(){if(pos>=session.length||chosen[pos]===undefined)return;if(++pos<session.length)return renderQ();let score=session.filter((q,i)=>chosen[i]===q.c).length;state.history.push({date:new Date().toLocaleDateString('ru'),mode,score,total:session.length});save();show(`<h2>Результат: ${Math.round(score/session.length*100)}%</h2><p>${score} из ${session.length} ${mode==='exam'?(score/session.length>=.85?'· экзамен сдан':'· требуется повторение'):''}</p>${session.map((q,i)=>`<div class="panel ${chosen[i]===q.c?'good':'bad'}">${esc(q.q)}<p>Ответ: ${esc(q.a[q.c])}</p><small>${esc(q.e)}</small></div>`).join('')}${btn('На базу',"go('home')",'primary')}`)}function surprise(){let l=lessons[Math.floor(Math.random()*lessons.length)];show(`${roomArt(7,'room-banner')}<h2>✦ Открытие</h2><div class="panel"><h3>${esc(l.title)}</h3><p>${esc(l.text.split('\n').at(-1))}</p></div>${btn('Ещё открытие','surprise()')}`)}function exportData(){
+}
+function setFormat(value,settings=false){
+ if(!['test','recall'].includes(value))return;
+ if(settings){syncProgress();state.learning.format=value;save();return go('profile')}
+ if(mode==='exam'||revealed||chosen[pos]!==undefined||pos>0)return;
+ format=value;renderQ();
+}
+function setConfidence(value){
+ if(chosen[pos]!==undefined||revealed)return;
+ confidence=confidence===value?null:value;
+ renderQ();
+}
+function reveal(){
+ if(format!=='recall'||chosen[pos]!==undefined)return;
+ revealed=true;
+ renderQ();
+}
+function reviewChoices(){
+ return `<div class="controls ratings" aria-label="Оценка воспроизведения">${Learning.grades.map((name,i)=>`<button aria-pressed="${rated[pos]===i}" onclick="rate(${i})">${name}</button>`).join('')}</div>`;
+}
+function renderQ(){
+ const q=session[pos], a=chosen[pos], answered=a!==undefined;
+ const art=mode==='exam'?4:mode==='one'?8:mode==='review'?9:mode==='weak'||mode==='repair'?3:1;
+ const controls=mode==='exam'||answered||revealed?'':
+  `<div class="controls">${pos===0?`<button aria-pressed="${format==='test'}" onclick="setFormat('test')">Тест</button><button aria-pressed="${format==='recall'}" onclick="setFormat('recall')">По памяти</button>`:''}<button aria-pressed="${confidence===true}" onclick="setConfidence(true)">Уверен</button><button aria-pressed="${confidence===false}" onclick="setConfidence(false)">Сомневаюсь</button></div>`;
+ const options=format==='test'?q.a.map((x,i)=>`<button class="answer ${answered&&mode!=='exam'?(i===q.c?'good':i===a?'bad':''):''}" ${answered?'disabled':''} onclick="answer(${i})">${esc(x)}</button>`).join(''):
+  !revealed?`<p>Сформулируй ответ самостоятельно: мысленно, вслух или письменно.</p>${btn('Открыть правильный ответ','reveal()','primary')}`:'';
+ const feedback=format==='recall'&&revealed?`<p><strong>Ответ: ${esc(q.a[q.c])}</strong></p><p>${esc(q.e)}</p><p>Оцени своё воспроизведение. Эта оценка ведётся отдельно от теста.</p>${reviewChoices()}`:
+  answered&&mode!=='exam'?`<p>${a===q.c?'✓ Верно':'✗ Ошибка'}. ${esc(q.e)}</p>${reviewChoices()}`:'';
+ show(`${pos===0?roomArt(art,'room-banner'):''}<small>${modeNames[mode]} · ${pos+1}/${session.length}${planReasons.has(q.id)?' · '+esc(planReasons.get(q.id)):''}</small><div class="bar"><i style="width:${pos/session.length*100}%"></i></div><h2>${esc(q.q)}</h2>${controls}${options}${feedback}${answered?btn(pos===session.length-1?'Результат':'Далее','next()','primary'):''}`);
+}
+function storeReview(q,grade){
+ recordedCard=Learning.review(priorCard,{...answerOptions,grade},answerOptions.at);
+ state.learning.cards[q.id]=recordedCard;
+ save();
+}
+function answer(i){
+ const q=session[pos];
+ if(format!=='test'||!q||!Number.isInteger(i)||i<0||i>=q.a.length||chosen[pos]!==undefined)return;
+ syncProgress();
+ chosen[pos]=i;
+ const s=state.stats[q.id]||{total:0,correct:0,wrong:0};
+ const correct=i===q.c;
+ priorCard=Learning.card(state,q.id);
+ answerOptions={correct,confidence,retry:session.indexOf(q)!==pos,firstEligible:s.total===0,at:Date.now()};
+ s.total++;s.last=correct;s.correct+=Number(correct);s.wrong+=Number(!correct);state.stats[q.id]=s;
+ if(mode==='weak'&&!correct&&session.length-pos>=3&&!retries.has(q.id)){
+  retries.add(q.id);session.push(q);
+ }
+ storeReview(q,correct?2:0);
+ renderQ();
+}
+function rate(grade){
+ if(mode==='exam'||!Number.isInteger(grade)||!Learning.grades[grade])return;
+ const q=session[pos];
+ if(!q||format==='recall'&&!revealed||format==='test'&&chosen[pos]===undefined)return;
+ syncProgress();
+ if(chosen[pos]!==undefined&&JSON.stringify(Learning.card(state,q.id))!==JSON.stringify(recordedCard))return;
+ if(chosen[pos]===undefined){
+  chosen[pos]=null;
+  priorCard=Learning.card(state,q.id);
+  answerOptions={correct:null,confidence,retry:false,at:Date.now()};
+ }
+ rated[pos]=grade;
+ storeReview(q,grade);
+ renderQ();
+}
+function next(){
+ if(pos>=session.length||chosen[pos]===undefined)return;
+ revealed=false;confidence=null;
+ if(++pos<session.length)return renderQ();
+ syncProgress();
+ const self=format==='recall';
+ const score=session.filter((q,i)=>self?rated[i]>0:chosen[i]===q.c).length;
+ state.history.push({date:new Date().toLocaleDateString('ru'),mode,score,total:session.length,...self?{kind:'self'}:{}});
+ save();
+ const title=self?'Самооценка завершена':`Результат: ${Math.round(score/session.length*100)}%`;
+ show(`<h2>${title}</h2><p>${score} из ${session.length} ${mode==='exam'?(score/session.length>=.85?'· экзамен сдан':'· требуется повторение'):''}</p>${mode==='one'?btn('Следующий случайный вопрос',"start('one')",'primary'):''}${session.map((q,i)=>`<div class="panel ${self?'':chosen[i]===q.c?'good':'bad'}">${esc(q.q)}<p>Ответ: ${esc(q.a[q.c])}</p><small>${esc(q.e)}</small></div>`).join('')}${mode==='weak'?btn('К моим ошибкам',"go('errors')"):mode==='review'?btn('К расписанию',"go('elixir')"):''} ${btn('На базу',"go('home')",'primary')}`);
+}
+function surprise(){
+ const i=Math.floor(Math.random()*lessons.length), l=lessons[i];
+ const lines=l.text.split('\n').filter(line=>!/^(практика|различай)/i.test(line));
+ const idea=lines[Math.floor(Math.random()*lines.length)]||l.text;
+ show(`${roomArt(7,'room-banner')}<h2>✦ Открытие</h2><div class="panel"><h3>${esc(l.title)}</h3><p>${esc(idea)}</p></div>${btn('К материалу',`lesson(${i},true)`)} ${btn('Ещё открытие','surprise()')}`);
+}
+function exportData(){
+ syncProgress();
  const url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));
  const link=document.createElement('a');
  link.href=url;
