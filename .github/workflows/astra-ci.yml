@@ -3,7 +3,7 @@ on:
   push:
     branches: [astra-r13-dev]
   pull_request:
-    branches: [main, astra-r13-dev, astra-r14-stable, astra-r15-methodology]
+    branches: [main, astra-r13-dev, astra-r14-stable, astra-r15-methodology, astra-r16-learning]
 permissions:
   contents: read
 jobs:
