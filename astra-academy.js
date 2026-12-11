@@ -9,6 +9,7 @@ const Academy = (() => {
  const signs=['Овен','Телец','Близнецы','Рак','Лев','Дева','Весы','Скорпион','Стрелец','Козерог','Водолей','Рыбы'];
  const glyphs=['☉','☽','☿','♀','♂','♃','♄','♅','♆','♇'];
  const chart = {asc:120, longitudes:[138,312,157,175,38,86,181,286,344,227]};
+ const comparison = {asc:240, longitudes:[138,44,124,111,200,273,356,28,318,192]};
  const practice = [
   ['Назови тему авторства из своего опыта. Запиши отдельно символ, положение и возможную интерпретацию.',
    'Найди Солнце. Как в модели ASTRA его функция соотносится со знаком и домом?',
@@ -49,9 +50,9 @@ const Academy = (() => {
  function recommended(state){
   return modules.flatMap(([,ids])=>ids).find(id=>!state.done.includes(id));
  }
- function position(lambda){
+ function position(lambda,asc=chart.asc){
   return {longitude:lambda,sign:signs[Math.floor(lambda/30)],degree:lambda%30,
-   house:1+((Math.floor(lambda/30)-Math.floor(chart.asc/30)+12)%12)};
+   house:1+((Math.floor(lambda/30)-Math.floor(asc/30)+12)%12)};
  }
  function exam(ids,questions,shuffle,limit=8){
   const pool=shuffle(questions.filter(q=>ids.includes(q.topic)));
@@ -67,7 +68,7 @@ const Academy = (() => {
   }
   return shuffle([...selected]);
  }
- return {modules,signs,glyphs,chart,practice,checkpoints,recommended,position,exam};
+ return {modules,glyphs,chart,comparison,practice,checkpoints,recommended,position,exam};
 })();
 
 /* Shifts follow civil dates. Spaced repetition continues to use elapsed time. */
