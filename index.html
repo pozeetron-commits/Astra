@@ -23,6 +23,7 @@ button[aria-pressed=true]{border-color:#efb47d}
 .chart-point{position:absolute;transform:translate(-50%,-50%);font-size:clamp(14px,4vw,20px);color:var(--text);line-height:1}
 .chart-point.current{color:#ffd994;text-shadow:0 0 4px #a66c43}
 .chart-data{font-size:.92em;line-height:1.55}
+.calendar-form label{display:grid;gap:4px;margin-bottom:12px}.calendar-form input,.calendar-form select{min-width:0;width:100%;font-size:16px}
 </style><main><header><h1>✦ ASTRA</h1><button aria-label="Открыть архив" onclick="go('library')">⌕</button></header><div id="app"></div></main><nav aria-label="Учебные комнаты"><button onclick="go('home')"><b>⌂</b>База</button><button onclick="go('course')"><b>▤</b>Учёба</button><button onclick="start('quick')"><b>ϟ</b>Молния</button><button onclick="go('library')"><b>⌕</b>Архив</button><button onclick="go('profile')"><b>▥</b>Профиль</button></nav><script src="astra-data.js"></script><script src="astra-learning.js"></script><script src="astra-academy.js"></script><script>
 const $=id=>document.getElementById(id);
 const progressKey='astra-v1';
@@ -43,6 +44,7 @@ function parseProgress(source,{allowPartial=false}={}){
    !isRecord(value.stats)||!Object.entries(value.stats).every(([id,stat])=>/^\d+$/.test(id)&&validStats(stat))||
    !Array.isArray(value.history)||!value.history.every(validHistory))throw new Error('Invalid progress');
  if(value.learning!==undefined&&!Learning.valid(value.learning))throw new Error('Invalid learning progress');
+ if(value.calendar!==undefined&&!StudyCalendar.valid(value.calendar))throw new Error('Invalid study calendar');
  return {...value,learning:value.learning??Learning.fresh()};
 }
 let state=emptyProgress(), storageError='', protectStoredProgress=false, lastSaved=null;
@@ -125,6 +127,8 @@ function go(v){
   showElixir();
  }else if(v==='profile'){
   showProfile();
+ }else if(v==='calendar'){
+  showCalendar();
  }
 }
 
@@ -177,19 +181,55 @@ function teacherPanel(now){
  return `<div class="panel"><h3>Эйва</h3><p>${esc(tip)}</p>${detail}${next}</div>`;
 }
 function personalPlan(now){
- return Learning.plan(state,questions,now,{nextLesson:Academy.recommended(state)});
+ return Learning.plan(state,questions,now,{goal:StudyCalendar.load(calendarPreferences(),now),nextLesson:Academy.recommended(state)});
 }
 const lengthNames={5:'Молния',10:'Тренировка',20:'Погружение'};
 function setLength(value){
  if(!Learning.lengths.includes(value))return;
- syncProgress();state.learning.length=value;save();showPlan();
+ syncProgress();
+ state.calendar={...calendarPreferences(),override:{date:StudyCalendar.dateKey(Date.now()),length:value}};
+ save();showPlan();
+}
+function calendarPreferences(){return state.calendar??StudyCalendar.defaults}
+function resetDailyLoad(){
+ syncProgress();
+ if(state.calendar?.override){delete state.calendar.override;save()}
+ showPlan();
+}
+function showCalendar(){
+ const now=Date.now(), prefs=calendarPreferences();
+ const dayName=working=>working?'Рабочий день':'Выходной';
+ const week=StudyCalendar.week(prefs,now).map(({date,working,load},i)=>{
+  const label=new Date(date+'T12:00:00Z').toLocaleDateString('ru',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  return `<li>${i===0?'<strong>Сегодня</strong> · ':''}${esc(label)} · ${dayName(working)} · ${questionCount(load)}</li>`;
+ }).join('');
+ const lengthOptions=n=>Learning.lengths.map(length=>`<option value="${length}" ${n===length?'selected':''}>${questionCount(length)}</option>`).join('');
+ show(`${roomArt(6,'room-banner')}<h2>Учебный календарь</h2><p>График ${prefs.workDays}/${prefs.restDays} в местном времени устройства. Сроки индивидуальных повторений сохраняются.</p><div class="panel"><h3>Следующие 7 дней</h3><ul>${week}</ul></div>
+ <form class="panel calendar-form" onsubmit="saveCalendar(this);return false"><h3>График и нагрузка</h3>
+ <label>Первый рабочий день цикла<input type="date" name="anchor" value="${prefs.anchor}" required></label>
+ <label>Рабочих дней подряд<input type="number" name="workDays" min="1" max="14" value="${prefs.workDays}" required></label>
+ <label>Выходных дней подряд<input type="number" name="restDays" min="1" max="14" value="${prefs.restDays}" required></label>
+ <label>Нагрузка в рабочий день<select name="workLoad">${lengthOptions(prefs.workLoad)}</select></label>
+ <label>Нагрузка в выходной<select name="restLoad">${lengthOptions(prefs.restLoad)}</select></label>
+ <button class="primary" type="submit">Сохранить график</button><p id="calendar-status" role="status"></p></form>${btn('К уроку сегодня','showPlan()')}`);
+}
+function saveCalendar(form){
+ const read=name=>form.elements.namedItem(name).value;
+ const next={anchor:read('anchor'),workDays:Number(read('workDays')),restDays:Number(read('restDays')),
+  workLoad:Number(read('workLoad')),restLoad:Number(read('restLoad'))};
+ if(!StudyCalendar.valid(next)){$('calendar-status').textContent='Проверь дату, число дней и нагрузку.';return}
+ syncProgress();state.calendar=next;save();showCalendar();
+ $('calendar-status').textContent=storageError||'График сохранён.';
 }
 function showPlan(){
  syncProgress();
- const plan=personalPlan(Date.now());
+ const now=Date.now(), prefs=calendarPreferences();
+ const plan=personalPlan(now);
+ const today=StudyCalendar.shift(prefs,StudyCalendar.dateKey(now));
+ const selected=StudyCalendar.load(prefs,now);
  const counts=new Map();
  for(const {reason} of plan.candidates)counts.set(reason,(counts.get(reason)??0)+1);
- show(`${roomArt(0,'room-banner')}<h2>Мой урок сегодня</h2><p>Персональная сессия учитывает сроки, ошибки и знакомые уроки.</p><div class="controls plan-lengths" role="group" aria-label="Продолжительность урока">${Learning.lengths.map(n=>`<button aria-pressed="${n===state.learning.length}" onclick="setLength(${n})">${questionCount(n)}<small>${lengthNames[n]}</small></button>`).join('')}</div>${teacherPanel(Date.now())}${plan.resumed?'<p>После перерыва начнём максимум с пяти вопросов.</p>':''}${counts.size?`<ul>${[...counts].map(([reason,n])=>`<li>${esc(reason)} · ${n}</li>`).join('')}</ul>${btn('Начать личный урок',"start('personal')",'primary')}`:'<p>Подходящих вопросов пока нет. Открой следующий урок или попробуй свободную тренировку.</p>'} ${btn('К модулям',"go('course')")}`);
+ show(`${roomArt(0,'room-banner')}<h2>Мой урок сегодня</h2><p>${today.working?'Рабочий день':'Выходной'} · По графику до ${today.load} вопросов.</p>${btn('Учебный календарь',"go('calendar')")}<div class="controls plan-lengths" role="group" aria-label="Продолжительность урока">${Learning.lengths.map(n=>`<button aria-pressed="${n===selected}" onclick="setLength(${n})">${questionCount(n)}<small>${lengthNames[n]}</small></button>`).join('')}</div>${selected===today.load?'':btn('По календарю','resetDailyLoad()')}${teacherPanel(now)}${plan.resumed?'<p>После перерыва начнём максимум с пяти вопросов.</p>':''}${counts.size?`<ul>${[...counts].map(([reason,n])=>`<li>${esc(reason)} · ${n}</li>`).join('')}</ul>${btn('Начать личный урок',"start('personal')",'primary')}`:'<p>Подходящих вопросов пока нет. Открой следующий урок или попробуй свободную тренировку.</p>'} ${btn('К модулям',"go('course')")}`);
 }
 
 function nearest(now){
@@ -204,8 +244,9 @@ function futureList(now){
 function showElixir(){
  const now=Date.now(), due=Learning.due(state,questions,now);
  const overdue=due.filter(q=>{const c=Learning.card(state,q.id);return c&&now-c.due>=Learning.day}).length;
+ const midnight=new Date(now).setHours(24,0,0,0);
  const elapsedToday=questions.filter(q=>Learning.card(state,q.id)?.due>now &&
-  Learning.card(state,q.id).due<(Math.floor(now/Learning.day)+1)*Learning.day).length;
+  Learning.card(state,q.id).due<midnight).length;
  const reinforce=questions.filter(q=>Learning.status(state,q,now)===2).length;
  show(`${roomArt(9,'room-banner')}<h2>Эликсир памяти</h2><div class="panel">Готово к повторению сегодня: <strong>${due.length+elapsedToday}</strong><br>Доступно сейчас: ${due.length} · Просрочено на сутки или больше: ${overdue}<br>Требуют закрепления: ${reinforce}</div>${due.length?btn('Начать повторение',"start('review')",'primary'):'<p>На сейчас повторений нет. Вопросы появятся по расписанию.</p>'}<h3>Ближайшие повторения</h3>${futureList(now)}`);
 }
@@ -224,7 +265,7 @@ function showProfile(){
  const now=Date.now(), a=Learning.analytics(state), rows=Learning.map(state,questions,now);
  const accuracy=([correct,total])=>total?`${correct}/${total} · ${Math.round(correct/total*100)}%`:'Пока нет данных';
  const mastery=questions.filter(q=>Learning.status(state,q,now)===3).length;
- show(`${roomArt(6,'room-banner')}<h2>Паспорт астролога</h2><p class="muted" id="app-version">ASTRA R1.7 · сборка r17-1</p><div class="panel">Уроки: ${state.done.length}/${lessons.length}<div class="bar"><i style="width:${state.done.length/lessons.length*100}%"></i></div>Устойчивые знания: ${mastery} · Доступно повторений: ${Learning.due(state,questions,now).length}<br>Общая точность: ${accuracy(a.totals)}<br>Первые измеренные ответы: ${accuracy(a.first)}<br>Повторные ошибки: ${a.repeated} · Самооценки: ${a.self}<br>Активных дней по недавним ответам: ${a.active}</div><details class="panel"><summary>Карта знаний</summary><p class="muted">Состояния учитывают отдельные успешные ответы, разнесённые во времени.</p>${rows.map(r=>`<div><strong>${esc(r.name)}</strong><p>${r.total>=3?r.states.map((n,i)=>n?Learning.stages[i]+': '+n:'').filter(Boolean).join(' · '):'Недостаточно учебных данных'}</p>${r.attempted?`<small>Проверенные ответы: ${r.correct} верно · ${r.wrong} ошибочно</small>${r.recent[1]||r.earlier[1]?`<br><small>7 дней: ${accuracy(r.recent)} · предыдущие 7 дней: ${accuracy(r.earlier)}</small>`:''}`:''}</div>`).join('')}</details><details class="panel"><summary>Прогресс по модулям</summary>${courseModules.map(([name,ids])=>`<p>${name} · ${moduleProgress(ids)}</p>`).join('')}</details><details class="panel"><summary>Ближайшие повторения</summary>${futureList(now)}</details><details class="panel"><summary>История сессий</summary>${state.history.slice(-10).reverse().map(x=>`<p>${esc(x.date)} · ${esc(modeNames[x.mode]||'Тренировка')}${x.kind==='self'?' (самооценка)':''} · ${x.score}/${x.total}</p>`).join('')||'<p>Сессий пока нет.</p>'}</details><p id="offline-status" role="status" class="muted"></p><div class="panel"><label>Формат личной практики <select onchange="setFormat(this.value,true)"><option value="test">Тест</option><option value="recall" ${state.learning.format==='recall'?'selected':''}>Ответ по памяти</option></select></label><p>${btn('Экспорт прогресса','exportData()')}</p><label>Восстановить резервную копию <input aria-label="Резервная копия" type="file" accept="application/json" onchange="importData(this)"></label></div>`);
+ show(`${roomArt(6,'room-banner')}<h2>Паспорт астролога</h2><p class="muted" id="app-version">ASTRA R1.7 · сборка r17-1</p>${btn('Учебный календарь',"go('calendar')")}<div class="panel">Уроки: ${state.done.length}/${lessons.length}<div class="bar"><i style="width:${state.done.length/lessons.length*100}%"></i></div>Устойчивые знания: ${mastery} · Доступно повторений: ${Learning.due(state,questions,now).length}<br>Общая точность: ${accuracy(a.totals)}<br>Первые измеренные ответы: ${accuracy(a.first)}<br>Повторные ошибки: ${a.repeated} · Самооценки: ${a.self}<br>Активных дней по недавним ответам: ${a.active}</div><details class="panel"><summary>Карта знаний</summary><p class="muted">Состояния учитывают отдельные успешные ответы, разнесённые во времени.</p>${rows.map(r=>`<div><strong>${esc(r.name)}</strong><p>${r.total>=3?r.states.map((n,i)=>n?Learning.stages[i]+': '+n:'').filter(Boolean).join(' · '):'Недостаточно учебных данных'}</p>${r.attempted?`<small>Проверенные ответы: ${r.correct} верно · ${r.wrong} ошибочно</small>${r.recent[1]||r.earlier[1]?`<br><small>7 дней: ${accuracy(r.recent)} · предыдущие 7 дней: ${accuracy(r.earlier)}</small>`:''}`:''}</div>`).join('')}</details><details class="panel"><summary>Прогресс по модулям</summary>${courseModules.map(([name,ids])=>`<p>${name} · ${moduleProgress(ids)}</p>`).join('')}</details><details class="panel"><summary>Ближайшие повторения</summary>${futureList(now)}</details><details class="panel"><summary>История сессий</summary>${state.history.slice(-10).reverse().map(x=>`<p>${esc(x.date)} · ${esc(modeNames[x.mode]||'Тренировка')}${x.kind==='self'?' (самооценка)':''} · ${x.score}/${x.total}</p>`).join('')||'<p>Сессий пока нет.</p>'}</details><p id="offline-status" role="status" class="muted"></p><div class="panel"><label>Формат личной практики <select onchange="setFormat(this.value,true)"><option value="test">Тест</option><option value="recall" ${state.learning.format==='recall'?'selected':''}>Ответ по памяти</option></select></label><p>${btn('Экспорт прогресса','exportData()')}</p><label>Восстановить резервную копию <input aria-label="Резервная копия" type="file" accept="application/json" onchange="importData(this)"></label></div>`);
  showOfflineStatus();
 }
 

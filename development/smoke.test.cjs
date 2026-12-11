@@ -191,3 +191,34 @@ test('planets checkpoint covers each of its five topics and shows feedback only 
  assert.match(b.elements.get('app').innerHTML,/экзамен сдан/);
  assert.match(b.elements.get('app').innerHTML,/К моим ошибкам/);
 });
+
+test('2/2 calendar follows the owner’s anchor civil date and honours daily overrides',()=>{
+ const b=boot();
+ const days=b.run(`JSON.stringify(['2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14']
+  .map(day=>StudyCalendar.shift(StudyCalendar.defaults,day).load))`);
+ assert.deepEqual(JSON.parse(days),[10,5,5,10,10,5]);
+ assert.equal(b.run("StudyCalendar.valid({...StudyCalendar.defaults,anchor:'2026-02-29'})"),false);
+ b.run(`state.calendar={...StudyCalendar.defaults,override:{date:'2026-12-11',length:20}}`);
+ assert.equal(b.run('StudyCalendar.load(state.calendar,+new Date(2026,11,11,23,59))'),20);
+ assert.equal(b.run('StudyCalendar.load(state.calendar,+new Date(2026,11,12,0,1))'),10);
+ b.run(`saveCalendar({elements:{namedItem:k=>({value:({anchor:'2026-12-12',workDays:1,restDays:3,workLoad:10,restLoad:20})[k]})}})`);
+ const data=JSON.parse(b.storage.get('astra-v1'));
+ assert.equal(data.calendar.anchor,'2026-12-12');
+ assert.equal(data.calendar.override,undefined);
+ assert.equal(data.calendar.restLoad,20);
+ assert.equal(boot(JSON.stringify(data)).run('state.calendar.restDays'),3);
+ assert.throws(()=>b.run(`parseProgress(JSON.stringify({...state,calendar:{...state.calendar,workDays:0}}))`),/Invalid study calendar/);
+});
+
+test('calendar skips DST gaps by civil day',()=>{
+ const b=boot();
+ const before=process.env.TZ;
+ try{
+  process.env.TZ='America/New_York';
+  const days=b.run("JSON.stringify(StudyCalendar.week(StudyCalendar.defaults,+new Date(2026,2,7,23,30)).map(d=>d.date))");
+  assert.deepEqual(JSON.parse(days).slice(0,4),['2026-03-07','2026-03-08','2026-03-09','2026-03-10']);
+ }finally{
+  if(before===undefined)delete process.env.TZ;
+  else process.env.TZ=before;
+ }
+});

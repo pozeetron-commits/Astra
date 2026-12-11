@@ -69,3 +69,41 @@ const Academy = (() => {
  }
  return {modules,signs,glyphs,chart,practice,checkpoints,recommended,position,exam};
 })();
+
+/* Shifts follow civil dates. Spaced repetition continues to use elapsed time. */
+const StudyCalendar = (() => {
+ const defaults={anchor:'2026-12-10',workDays:2,restDays:2,workLoad:5,restLoad:10};
+ const day=86_400_000;
+ const loads=[5,10,20];
+ function ordinal(date){
+  if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return NaN;
+  const parsed=new Date(date+'T00:00:00Z');
+  return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===date?parsed.getTime()/day:NaN;
+ }
+ function dateKey(now){
+  const date=new Date(now);
+  return [String(date.getFullYear()).padStart(4,'0'),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+ }
+ function valid(value){
+  if(!value||typeof value!=='object'||Array.isArray(value)||!Number.isFinite(ordinal(value.anchor)))return false;
+  const count=n=>Number.isInteger(n)&&n>=1&&n<=14;
+  if(!count(value.workDays)||!count(value.restDays)||!loads.includes(value.workLoad)||!loads.includes(value.restLoad))return false;
+  return value.override===undefined||Boolean(value.override&&Number.isFinite(ordinal(value.override.date))&&loads.includes(value.override.length));
+ }
+ function shift(preferences,date){
+  const offset=ordinal(date)-ordinal(preferences.anchor);
+  const cycle=preferences.workDays+preferences.restDays;
+  const index=(offset%cycle+cycle)%cycle;
+  const working=index<preferences.workDays;
+  return {date,working,load:working?preferences.workLoad:preferences.restLoad};
+ }
+ function week(preferences,now){
+  const today=ordinal(dateKey(now));
+  return Array.from({length:7},(_,i)=>shift(preferences,new Date((today+i)*day).toISOString().slice(0,10)));
+ }
+ function load(preferences,now){
+  const today=shift(preferences,dateKey(now));
+  return preferences.override?.date===today.date?preferences.override.length:today.load;
+ }
+ return {defaults,dateKey,valid,shift,week,load};
+})();
