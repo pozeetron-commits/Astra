@@ -109,15 +109,30 @@ const Learning = (() => {
   return rows;
  }
 
- function plan(state,questions,now) {
+ function focus(state,questions,now) {
+  const rows=new Map();
+  for(const q of questions){
+   const stat=state.stats[q.id], review=card(state,q.id);
+   if(!stat?.total)continue;
+   if(!rows.has(q.topic))rows.set(q.topic,{topic:q.topic,attempted:0,correct:0,wrong:0,unresolved:0,confident:0,stable:0});
+   const row=rows.get(q.topic), stage=status(state,q,now);
+   row.attempted++;row.correct+=stat.correct;row.wrong+=stat.wrong;
+   row.unresolved+=Number(stat.last===false);
+   row.confident+=review?.confidentMisses??0;
+   row.stable+=Number(stage===3||stage===4&&review?.spaced>=3);
+  }
+  // A single response is useful feedback, but too little to label a whole lesson.
+  return [...rows.values()].filter(r=>r.attempted>=2&&r.wrong>=3&&r.wrong>=r.correct&&r.stable<r.attempted)
+   .sort((a,b)=>b.unresolved-a.unresolved||b.confident-a.confident||b.wrong-a.wrong||a.topic-b.topic);
+ }
+ function plan(state,questions,now,{goal=state.learning.length,nextLesson}={}) {
   const scheduled=due(state,questions,now);
-  const goal=state.learning.length;
   const last=Math.max(0,...Object.values(state.learning.cards).map(c=>c.at));
   const resumed=Boolean(last && now-last>7*day);
   const limit=resumed?Math.min(goal,5):goal;
-  const rows=map(state,questions,now);
-  const weak=questions.filter(q=>rows.some((r,i)=>r.attempted>=2&&r.wrong>=3&&r.wrong>=r.correct&&tags(q).includes(i)));
-  const seen=questions.filter(q=>state.done.includes(q.topic)||state.last===q.topic);
+  const focusTopics=focus(state,questions,now);
+  const weakest=new Set(focusTopics.map(r=>r.topic));
+  const seen=questions.filter(q=>state.done.includes(q.topic)||state.last===q.topic||q.topic===nextLesson);
   const blocked=q=>{const c=card(state,q.id);return c&&c.due>now;};
   const unseen=q=>!state.stats[q.id]?.total&&!card(state,q.id);
   const errors=questions.filter(q=>state.stats[q.id]?.last===false&&!blocked(q));
@@ -128,7 +143,7 @@ const Learning = (() => {
    return level(a)-level(b)||a.id-b.id;
   });
   const refresh=questions.filter(q=>!unseen(q)&&!blocked(q));
-  const qualified=weak.filter(q=>!unseen(q)&&!blocked(q));
+  const qualified=questions.filter(q=>weakest.has(q.topic)&&!unseen(q)&&!blocked(q)&&status(state,q,now)!==3);
   const candidates=[], used=new Set();
   const take=(pool,reason,n)=>{
    const available=pool.filter(q=>!used.has(q.id));
@@ -136,7 +151,7 @@ const Learning = (() => {
     const lastTopic=candidates.at(-1)?.q.topic;
     const different=available.findIndex(q=>q.topic!==lastTopic);
     const [q]=available.splice(Math.max(0,different),1);
-    used.add(q.id);candidates.push({q,reason});
+    used.add(q.id);candidates.push({q,reason:typeof reason==='function'?reason(q):reason});
    }
   };
   // Leave room for a small amount of new material without crowding out review.
@@ -144,10 +159,19 @@ const Learning = (() => {
   take(scheduled,'Наступил срок повторения',Math.max(1,limit-novel));
   take(errors,'Нужно разобрать прошлый ответ',Math.ceil(limit/4));
   take(qualified,'Закрепление темы с повторными ошибками',Math.ceil(limit/4));
-  take(introduced,'Новый вопрос по открытому уроку',novel);
+  take(introduced,q=>state.done.includes(q.topic)||state.last===q.topic?
+   'Новый вопрос по открытому уроку':'Новый вопрос следующего урока',novel);
   take(scheduled,'Наступил срок повторения',limit);
   take(refresh,'Практика по знакомому уроку',limit);
   return {candidates,limit,resumed};
+ }
+ function teachingAction(state,questions,now,nextLesson){
+  const scheduled=due(state,questions,now);
+  if(scheduled.length)return {kind:'review',count:scheduled.length};
+  const weakest=focus(state,questions,now)[0];
+  if(weakest)return {kind:'repair',topic:weakest.topic,wrong:weakest.wrong};
+  if(Number.isInteger(nextLesson))return {kind:'lesson',topic:nextLesson};
+  return {kind:'rest'};
  }
  function analytics(state) {
   const totals=Object.values(state.stats).reduce((a,s)=>[a[0]+s.correct,a[1]+s.total], [0,0]);
@@ -170,5 +194,5 @@ const Learning = (() => {
   if(!Object.values(state.learning.cards).length)return 'Для персонального плана пока мало данных. Открой следующий урок и попробуй ответить по памяти.';
   return 'Сроки повторений ещё не наступили. Можно изучить следующий урок или закончить занятие.';
  }
- return {day,lengths,grades,stages,fresh,valid,card,review,status,due,map,plan,analytics,mentor};
+ return {day,lengths,grades,stages,fresh,valid,card,review,status,due,map,focus,plan,teachingAction,analytics,mentor};
 })();

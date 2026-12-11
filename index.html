@@ -165,7 +165,19 @@ function moduleProgress(ids){
 function showCourse(){
  const nextId=Academy.recommended(state);
  const modules=courseModules.map(([name,ids],module)=>`<details class="panel" ${ids.includes(nextId)?'open':''}><summary><strong>${name}</strong> · <small>${moduleProgress(ids)}</small></summary><ol>${ids.map(id=>`<li>${esc(lessons[id].title)} · <small>${state.done.includes(id)?'Прочитан':'К чтению'}</small><div>${btn('Читать',`lesson(${id})`)} ${btn('Тест',`start('topic',${id})`)}</div></li>`).join('')}</ol>${checkpointButtons(module)}</details>`).join('');
- show(`${roomArt(0,'room-banner')}<h2>Учебные модули</h2><p>Начни с «Десяти планет». Учись по порядку или открой нужную тему.</p><div class="panel"><h3>Мой урок сегодня</h3><p><strong>Эйва</strong> · ${esc(Learning.mentor(state,questions,Date.now()))}</p>${btn('Мой урок сегодня','showPlan()','primary')}</div><div class="panel">${btn('К последнему уроку',`lesson(${state.last})`)} ${nextId===undefined?'':btn('Рекомендуемый: '+esc(lessons[nextId].title),`lesson(${nextId})`)}</div>${modules}`);
+ show(`${roomArt(0,'room-banner')}<h2>Учебные модули</h2><p>Начни с «Десяти планет». Учись по порядку или открой нужную тему.</p><div class="panel"><h3>Мой урок сегодня</h3>${teacherPanel(Date.now())}${btn('Мой урок сегодня','showPlan()','primary')}</div><div class="panel">${btn('К последнему уроку',`lesson(${state.last})`)} ${nextId===undefined?'':btn('Рекомендуемый: '+esc(lessons[nextId].title),`lesson(${nextId})`)}</div>${modules}`);
+}
+function teacherPanel(now){
+ const action=Learning.teachingAction(state,questions,now,Academy.recommended(state));
+ const tip=Learning.mentor(state,questions,now);
+ const next=action.kind==='review'?btn('К повторениям',"go('elixir')"):
+  action.kind==='repair'?btn('Разобрать '+esc(lessons[action.topic].title),`lesson(${action.topic})`):
+  action.kind==='lesson'?btn('Следующий урок: '+esc(lessons[action.topic].title),`lesson(${action.topic})`):'';
+ const detail=action.kind==='repair'?`<p>В уроке «${esc(lessons[action.topic].title)}» накопилось ошибок: ${action.wrong}. Сверь правило и затем проверь себя на тесте.</p>`:'';
+ return `<div class="panel"><h3>Эйва</h3><p>${esc(tip)}</p>${detail}${next}</div>`;
+}
+function personalPlan(now){
+ return Learning.plan(state,questions,now,{nextLesson:Academy.recommended(state)});
 }
 const lengthNames={5:'Молния',10:'Тренировка',20:'Погружение'};
 function setLength(value){
@@ -174,10 +186,10 @@ function setLength(value){
 }
 function showPlan(){
  syncProgress();
- const plan=Learning.plan(state,questions,Date.now());
+ const plan=personalPlan(Date.now());
  const counts=new Map();
  for(const {reason} of plan.candidates)counts.set(reason,(counts.get(reason)??0)+1);
- show(`${roomArt(0,'room-banner')}<h2>Мой урок сегодня</h2><p>Персональная сессия учитывает сроки, ошибки и знакомые уроки.</p><div class="controls plan-lengths" role="group" aria-label="Продолжительность урока">${Learning.lengths.map(n=>`<button aria-pressed="${n===state.learning.length}" onclick="setLength(${n})">${questionCount(n)}<small>${lengthNames[n]}</small></button>`).join('')}</div><p><strong>Эйва</strong> · ${esc(Learning.mentor(state,questions,Date.now()))}</p>${plan.resumed?'<p>После перерыва начнём максимум с пяти вопросов.</p>':''}${counts.size?`<ul>${[...counts].map(([reason,n])=>`<li>${esc(reason)} · ${n}</li>`).join('')}</ul>${btn('Начать личный урок',"start('personal')",'primary')}`:'<p>Подходящих вопросов пока нет. Открой следующий урок или попробуй свободную тренировку.</p>'} ${btn('К модулям',"go('course')")}`);
+ show(`${roomArt(0,'room-banner')}<h2>Мой урок сегодня</h2><p>Персональная сессия учитывает сроки, ошибки и знакомые уроки.</p><div class="controls plan-lengths" role="group" aria-label="Продолжительность урока">${Learning.lengths.map(n=>`<button aria-pressed="${n===state.learning.length}" onclick="setLength(${n})">${questionCount(n)}<small>${lengthNames[n]}</small></button>`).join('')}</div>${teacherPanel(Date.now())}${plan.resumed?'<p>После перерыва начнём максимум с пяти вопросов.</p>':''}${counts.size?`<ul>${[...counts].map(([reason,n])=>`<li>${esc(reason)} · ${n}</li>`).join('')}</ul>${btn('Начать личный урок',"start('personal')",'primary')}`:'<p>Подходящих вопросов пока нет. Открой следующий урок или попробуй свободную тренировку.</p>'} ${btn('К модулям',"go('course')")}`);
 }
 
 function nearest(now){
@@ -200,9 +212,9 @@ function showElixir(){
 function showErrors(){
  const errors=questions.filter(q=>state.stats[q.id]?.wrong>0);
  const unresolved=errors.filter(needsReview);
- const weak=Learning.map(state,questions,Date.now()).filter(r=>r.attempted>=2&&r.wrong>=3&&r.wrong>=r.correct);
+ const weak=Learning.focus(state,questions,Date.now());
  const cards=errors.sort((a,b)=>Number(needsReview(b))-Number(needsReview(a))||state.stats[b.id].wrong-state.stats[a.id].wrong);
- show(`${roomArt(3,'room-banner')}<h2>Мои ошибки</h2><p>${unresolved.length?questionCount(unresolved.length)+' для повторения.':'Нет вопросов для повторения.'}</p>${unresolved.length?btn('Повторить ошибки',"start('weak')",'primary'):''}${weak.length?`<p>Темы с повторными ошибками: ${weak.map(r=>esc(r.name)).join(', ')}.</p>`:''}<div>${cards.map(q=>{
+ show(`${roomArt(3,'room-banner')}<h2>Мои ошибки</h2><p>${unresolved.length?questionCount(unresolved.length)+' для повторения.':'Нет вопросов для повторения.'}</p>${unresolved.length?btn('Повторить ошибки',"start('weak')",'primary'):''}${weak.length?`<p>Темы с повторными ошибками: ${weak.map(r=>btn(esc(lessons[r.topic].title),`lesson(${r.topic})`)).join(' ')}.</p>`:''}<div>${cards.map(q=>{
   const s=state.stats[q.id], c=Learning.card(state,q.id);
   const recent=c?.events.filter(e=>e[1]===false)??[];
   return `<details class="panel"><summary>${esc(q.q)}</summary><p>${s.wrong>1?'Повторная ошибка':'Зафиксирована одна ошибка'} · ${s.wrong} из ${s.total} попыток${s.last===true?' · последний ответ верный':''}</p>${c?.confidentMisses?`<p>Ошибок с высокой уверенностью: ${c.confidentMisses}</p>`:''}<p>Ответ: ${esc(q.a[q.c])}</p><p>${esc(q.e)}</p><p>Сверь объяснение со своим ходом мысли: где разошлись правило, термин или расчёт?</p>${recent.length?`<p>Недавние ошибки: ${recent.slice(-4).map(e=>esc(dateLabel(e[0]))).join(', ')}</p>`:''}${btn('К учебному материалу',`lesson(${q.topic})`)} ${btn('Проверить этот вопрос',`start('repair',${q.id})`)}</details>`;
@@ -310,7 +322,7 @@ function start(m,i){
  syncProgress();
  const checkpoint=m==='checkpoint'?Academy.checkpoints[i]:null;
  if(m==='checkpoint'&&!checkpoint)return go('exam');
- const personal=m==='personal'?Learning.plan(state,questions,Date.now()):null;
+ const personal=m==='personal'?personalPlan(Date.now()):null;
  let pool=m==='topic'||m==='practice'?questions.filter(q=>q.topic===i):
   m==='catalog'||m==='repair'?questions.filter(q=>q.id===i):
   m==='weak'?questions.filter(needsReview):
