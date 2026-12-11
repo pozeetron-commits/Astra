@@ -13,8 +13,8 @@ function boot(initial=null){
  for(const s of scripts)new vm.Script(s).runInContext(ctx);
  return {run:s=>vm.runInContext(s,ctx),elements,storage};
 }
-test('syntax of inline scripts and service worker',()=>{assert.equal(scripts.length,2);for(const s of scripts)new vm.Script(s);new vm.Script(fs.readFileSync('sw.js','utf8'))});
-test('startup and eight rooms',()=>{const b=boot();assert.equal((b.elements.get('app').innerHTML.match(/class="room-art /g)||[]).length,8)});
+test('syntax of inline scripts and service worker',()=>{assert.equal(scripts.length,3);for(const s of scripts)new vm.Script(s);new vm.Script(fs.readFileSync('sw.js','utf8'))});
+test('startup and ten illustrated rooms',()=>{const b=boot();assert.equal((b.elements.get('app').innerHTML.match(/class="room-art /g)||[]).length,10)});
 test('question integrity',()=>{
  const b=boot();
  const data=JSON.parse(b.run('JSON.stringify({questions,lessons})'));
@@ -135,10 +135,10 @@ test('legacy progress survives reading, updating and reloading',()=>{
  const legacy={done:[0],fav:[1],stats:{599:{total:3,correct:1,wrong:2,last:false}},
   history:[{date:'10.12.2026',mode:'quick',score:4,total:5}],last:0};
  const b=boot(JSON.stringify(legacy));
- assert.deepEqual(JSON.parse(b.run('JSON.stringify(state)')),legacy);
+ assert.deepEqual(JSON.parse(b.run('JSON.stringify(state)')),{...legacy,learning:{version:1,length:5,format:'test',cards:{}}});
  b.run('favorite(2)');
  const reloaded=boot(b.storage.get('astra-v1'));
- assert.deepEqual(JSON.parse(reloaded.run('JSON.stringify(state)')),{...legacy,fav:[1,2]});
+ assert.deepEqual(JSON.parse(reloaded.run('JSON.stringify(state)')),{...legacy,fav:[1,2],learning:{version:1,length:5,format:'test',cards:{}}});
 });
 test('unreadable saved progress is not overwritten by normal use',()=>{
  const corrupted='{"history":[null],"stats":{"4":null}}';
