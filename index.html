@@ -1,12 +1,201 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10141f"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><meta name="apple-mobile-web-app-title" content="ASTRA"><title>ASTRA — Убежище звездочёта</title><style>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="astra-shell" content="r14-2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10141f"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="ASTRA"><title>ASTRA — Убежище звездочёта</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101b19;color:#e5dcc6;font:16px system-ui;line-height:1.55}main{max-width:760px;margin:auto;padding:16px 16px 100px}header{display:flex;justify-content:space-between;align-items:center;color:#d5a35b;letter-spacing:3px}h1,h2,h3{line-height:1.25}h1{font-size:25px}h2{font-size:21px}small,.muted{color:#a7c39a}button,input,select{font:inherit;color:inherit;background:#25382e;border:1px solid #617957;border-radius:4px;padding:12px;min-height:44px}button{cursor:pointer;text-align:left}button:hover,button:focus{border-color:#62c9dc}button.primary{background:#91b879;color:#14251b;font-weight:bold}button:disabled{opacity:.55}input{width:100%}.panel{background:#1c2b25;border:1px solid #526b53;box-shadow:3px 3px #0a1410;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid button{min-height:85px}nav{position:fixed;bottom:0;left:0;right:0;background:#18251f;border-top:1px solid #617957;display:flex;justify-content:center;padding:6px 4px max(6px,env(safe-area-inset-bottom));gap:4px}nav button{font-size:12px;text-align:center;flex:1;max-width:145px;border:0;padding:8px 2px}nav b{display:block;font-size:20px;color:#d5a35b}.bar{height:8px;background:#344332;margin:8px 0}.bar i{display:block;height:100%;background:#91b879}.hero{width:100%;image-rendering:pixelated;display:block;border:1px solid #617957}.answer{display:block;width:100%;margin:8px 0}.good{color:#a9d894}.bad{color:#f0a38e}.tag{color:#62c9dc;font-size:13px}a{color:#62c9dc}details{margin:10px 0}summary{cursor:pointer} @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
-header{border-bottom:1px solid #526b53;margin-bottom:12px}.hero{aspect-ratio: 2/1;object-fit:cover}.panel{border-radius:8px}.grid button{background:linear-gradient(145deg,#2c4035,#1c2b25);border-left:3px solid #8a9b70}.grid button:nth-child(3n){border-left-color:#62c9dc}button:focus-visible{outline:2px solid #62c9dc;outline-offset:2px}body{background:radial-gradient(ellipse at top,#263a32,#101b19 65%)} body{background:radial-gradient(ellipse at top,#25253d,#10141f 65%);color:#e5dcc6}header{color:#efb47d;border-color:#49465e}button,input,select{background:#24283b;border-color:#56516e}nav{background:#151923;border-color:#49465e}.panel{background:#1c2131;border-color:#49465e;box-shadow:3px 3px #0b101a}.grid button{background:linear-gradient(145deg,#303044,#1c2131);border-left-color:#a16cc9}button.primary{background:#d9a36b;color:#171923}.muted,small{color:#b9b4cd}.bar{background:#303343}.bar i{background:#55bfc8}.hero{border-color:#56516e;border-radius:8px}nav b{color:#efb47d}header h1{letter-spacing:5px;text-shadow:2px 2px #503b52}/* Compact mobile layout */header{margin-bottom:10px;padding-bottom:8px}header h1{font-size:23px;margin:6px 0;letter-spacing:4px}header button{min-width:44px;text-align:center;padding:6px}.resume{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:12px}.resume h2{font-size:17px;margin:0;grid-column:1/-1}.resume p{margin:0}.resume button{padding:8px 12px}.hero{image-rendering:auto}nav button{min-height:48px}nav b{line-height:1.15;margin-bottom:3px}@media(max-width:480px){main{padding:12px 12px 100px}.grid button{min-height:76px;padding:10px;font-size:15px}.resume button{font-size:14px}}.room-art{display:block;width:100%;aspect-ratio:32/21;background-image:url('./astra-atlas.webp');background-size:200% 400%;background-repeat:no-repeat;border-radius:6px;border:1px solid #56516e}.room-grid button{padding:7px;overflow:hidden;text-align:left}.room-grid .room-art{margin-bottom:7px}.room-banner{max-width:480px;margin:0 auto 12px}.room-grid small{display:block}.extra-grid{margin-top:10px}</style><main><header><h1>✦ ASTRA</h1><button onclick="go('library')">⌕</button></header><div id="app"></div></main><nav><button onclick="go('home')"><b>⌂</b>База</button><button onclick="go('course')"><b>▤</b>Учёба</button><button onclick="start('quick')"><b>ϟ</b>Молния</button><button onclick="go('library')"><b>⌕</b>Архив</button><button onclick="go('profile')"><b>▥</b>Профиль</button></nav><script src="astra-data.js"></script><script>
-const $=id=>document.getElementById(id);let state={done:[],fav:[],stats:{},history:[],last:0};try{Object.assign(state,JSON.parse(localStorage.getItem('astra-v1')||'{}'))}catch(e){}let storageOK=true;function save(){try{localStorage.setItem('astra-v1',JSON.stringify(state))}catch(e){storageOK=false}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function show(s){$('app').innerHTML=s+(storageOK?'':'<p class="bad">Хранилище недоступно. Экспортируйте прогресс.</p>');window.scrollTo(0,0)}function btn(t,action,cl=''){return `<button class="${cl}" onclick="${action}">${t}</button>`}function roomArt(i,cl=''){return '<span aria-hidden="true" class="room-art '+cl+'" style="background-position:'+((i%2)*100)+'% '+(Math.floor(i/2)*100/3)+'%"></span>'}function roomButton(i,t,action,sub){return btn(roomArt(i)+t+'<br><small>'+sub+'</small>',action)} function go(v){if(v==='home')show(`<img class="hero" src="./astra-room.webp" alt="Пиксельное убежище с обсерваторией"><small>УБЕЖИЩЕ ЗВЕЗДОЧЁТА · R1.2</small><div class="panel resume"><h2>Продолжить обучение</h2><p>${lessons[state.last]?.title||lessons[0].title}</p>${btn('Открыть урок',`lesson(${state.last||0})`,'primary')}</div><div class="grid room-grid">${[[0,'▤ Учёба',"go('course')",'Уроки и модули'],[1,'ϟ Молния',"start('quick')",'5 вопросов'],[2,'⌕ Архив',"go('library')",'Все материалы'],[3,'◎ Мои ошибки',"go('errors')",'Слабые темы'],[4,'▤ Экзамены',"go('exam')",'Проверка'],[5,'☆ Избранное',"go('fav')",'Важные материалы'],[6,'▥ Профиль',"go('profile')",'Прогресс'],[7,'✦ Открытия',"surprise()",'Удиви меня']].map(x=>roomButton(...x)).join('')}</div><div class="grid extra-grid">${btn('◇ Случайный вопрос',"start('one')")}${btn('⚗ Эликсир памяти',"start('weak')")}</div>`);else if(v==='course'||v==='fav'||v==='library'){show(`${roomArt(v==='course'?0:v==='fav'?5:2,'room-banner')}<h2>${v==='course'?'Учебные модули':v==='fav'?'Избранное':'Архив знаний'}</h2>${v==='library'?'<input id="search" aria-label="Поиск материалов" placeholder="Планета, знак, аспект, дом…" oninput="refreshCatalog()"><select id="catalog-group" aria-label="Тематический раздел" onchange="refreshCatalog()"><option value="">Все темы</option><option>Планеты</option><option>Знаки</option><option>Стихии и кресты</option><option>Дома</option><option>Аспекты и орбисы</option><option>Управители и диспозиторы</option><option>Прогностика</option></select>':''}<div id="catalog"></div>`);catalog('',v)}else if(v==='exam')show(`${roomArt(4,'room-banner')}<h2>Экзаменационный зал</h2><div class="panel"><h3>Функции десяти планет</h3><p>20 вопросов, без подсказок до завершения. Порог 85%.</p>${btn('Начать экзамен','start(\'exam\')','primary')}</div><p class="muted">Экзамены следующих модулей появятся после наполнения курса.</p>`);else if(v==='errors'){let a=questions.filter(q=>state.stats[q.id]?.wrong>0&&state.stats[q.id]?.last===false);show(`${roomArt(3,'room-banner')}<h2>Мои ошибки</h2><p>${a.length} вопросов требуют повторения.</p>${btn('Повторить ошибки','start(\'weak\')','primary')}${a.map(q=>`<div class="panel">${esc(q.q)}<details><summary>Объяснение</summary>${esc(q.e)}</details></div>`).join('')}`)}else if(v==='profile'){let s=Object.values(state.stats),n=s.reduce((a,x)=>a+x.total,0),c=s.reduce((a,x)=>a+x.correct,0);show(`${roomArt(6,'room-banner')}<h2>Паспорт астролога</h2><div class="panel">Уроки: ${state.done.length}/${lessons.length}<div class="bar"><i style="width:${state.done.length/lessons.length*100}%"></i></div>Ответы: ${n} · Точность: ${n?Math.round(c/n*100)+'%':'—'}</div>${state.history.slice(-10).reverse().map(x=>`<p>${esc(x.date)} · ${esc(({one:'Случайный вопрос',quick:'Молния',weak:'Эликсир памяти',exam:'Экзамен',topic:'Тест по теме'})[x.mode]||'Тренировка')} · ${x.score}/${x.total}</p>`).join('')}<div class="panel">${btn('Экспорт прогресса','exportData()')}<p>Восстановить резервную копию:</p><input type="file" accept="application/json" onchange="importData(this)"></div><small>Данные хранятся в этом браузере. Экспортируйте резервную копию регулярно.</small>`)} }
-const catalogGroups=[['Планеты',0,9],['Стихии и кресты',10,10],['Аспекты и орбисы',11,11],['Дома',12,12],['Прогностика',13,13],['Знаки',14,25],['Дома',26,26],['Управители и диспозиторы',27,27]];
+header{border-bottom:1px solid #526b53;margin-bottom:12px}.hero{aspect-ratio: 2/1;object-fit:cover}.panel{border-radius:8px}.grid button{background:linear-gradient(145deg,#2c4035,#1c2b25);border-left:3px solid #8a9b70}.grid button:nth-child(3n){border-left-color:#62c9dc}button:focus-visible{outline:2px solid #62c9dc;outline-offset:2px}body{background:radial-gradient(ellipse at top,#263a32,#101b19 65%)} body{background:radial-gradient(ellipse at top,#25253d,#10141f 65%);color:#e5dcc6}header{color:#efb47d;border-color:#49465e}button,input,select{background:#24283b;border-color:#56516e}nav{background:#151923;border-color:#49465e}.panel{background:#1c2131;border-color:#49465e;box-shadow:3px 3px #0b101a}.grid button{background:linear-gradient(145deg,#303044,#1c2131);border-left-color:#a16cc9}button.primary{background:#d9a36b;color:#171923}.muted,small{color:#b9b4cd}.bar{background:#303343}.bar i{background:#55bfc8}.hero{border-color:#56516e;border-radius:8px}nav b{color:#efb47d}header h1{letter-spacing:5px;text-shadow:2px 2px #503b52}/* Compact mobile layout */header{margin-bottom:10px;padding-bottom:8px}header h1{font-size:23px;margin:6px 0;letter-spacing:4px}header button{min-width:44px;text-align:center;padding:6px}.resume{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:12px}.resume h2{font-size:17px;margin:0;grid-column:1/-1}.resume p{margin:0}.resume button{padding:8px 12px}.hero{image-rendering:auto}nav button{min-height:48px}nav b{line-height:1.15;margin-bottom:3px}@media(max-width:480px){main{padding:12px 12px 100px}.grid button{min-height:76px;padding:10px;font-size:15px}.resume button{font-size:14px}}.room-art{display:block;width:100%;aspect-ratio:32/21;background-image:url('./astra-atlas.webp');background-size:200% 400%;background-repeat:no-repeat;border-radius:6px;border:1px solid #56516e}.room-grid button{padding:7px;overflow:hidden;text-align:left}.room-grid .room-art{margin-bottom:7px}.room-banner{max-width:480px;margin:0 auto 12px}.room-grid small{display:block}.extra-grid{margin-top:10px}.catalog-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}.catalog-controls>*{min-width:0;width:100%}.catalog-questions li{margin:8px 0}.catalog-questions button{width:100%}.panel,.answer,h2{overflow-wrap:anywhere}
+/* Keep controls clear of the home indicator and the notch in standalone Safari. */
+:root{--astra-bottom-inset:env(safe-area-inset-bottom,0px);--astra-side-gap:16px}
+main{padding-top:max(var(--astra-side-gap),env(safe-area-inset-top,0px));padding-bottom:calc(100px + var(--astra-bottom-inset));padding-left:max(var(--astra-side-gap),env(safe-area-inset-left,0px));padding-right:max(var(--astra-side-gap),env(safe-area-inset-right,0px))}
+nav{padding-bottom:calc(6px + var(--astra-bottom-inset));padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+@media(max-width:480px){:root{--astra-side-gap:12px}}
+</style><main><header><h1>✦ ASTRA</h1><button aria-label="Открыть архив" onclick="go('library')">⌕</button></header><div id="app"></div></main><nav aria-label="Учебные комнаты"><button onclick="go('home')"><b>⌂</b>База</button><button onclick="go('course')"><b>▤</b>Учёба</button><button onclick="start('quick')"><b>ϟ</b>Молния</button><button onclick="go('library')"><b>⌕</b>Архив</button><button onclick="go('profile')"><b>▥</b>Профиль</button></nav><script src="astra-data.js"></script><script>
+const $=id=>document.getElementById(id);
+const progressKey='astra-v1';
+function emptyProgress(){return {done:[],fav:[],stats:{},history:[],last:0}}
+function isRecord(value){return value!==null&&typeof value==='object'&&!Array.isArray(value)}
+function isCount(value){return Number.isSafeInteger(value)&&value>=0}
+function isLesson(value){return isCount(value)&&value<lessons.length}
+function parseProgress(source,{allowPartial=false}={}){
+ const data=JSON.parse(source);
+ if(!isRecord(data))throw new Error('Invalid progress');
+ const value=allowPartial?{...emptyProgress(),...data}:data;
+ const validLessons=list=>Array.isArray(list)&&list.every(isLesson);
+ const validStats=stat=>isRecord(stat)&&isCount(stat.total)&&isCount(stat.correct)&&isCount(stat.wrong)&&
+  stat.correct+stat.wrong===stat.total&&(stat.last===undefined||typeof stat.last==='boolean');
+ const validHistory=item=>isRecord(item)&&typeof item.date==='string'&&typeof item.mode==='string'&&
+  isCount(item.score)&&isCount(item.total)&&item.score<=item.total;
+ if(!validLessons(value.done)||!validLessons(value.fav)||!isLesson(value.last)||
+   !isRecord(value.stats)||!Object.entries(value.stats).every(([id,stat])=>/^\d+$/.test(id)&&validStats(stat))||
+   !Array.isArray(value.history)||!value.history.every(validHistory))throw new Error('Invalid progress');
+ return value;
+}
+let state=emptyProgress(), storageError='', protectStoredProgress=false;
+function loadProgress(){
+ let source;
+ try{source=localStorage.getItem(progressKey)}
+ catch{storageError='Хранилище недоступно. Экспортируйте прогресс.';return}
+ if(source===null)return;
+ try{state=parseProgress(source,{allowPartial:true})}
+ catch{
+  protectStoredProgress=true;
+  storageError='Не удалось прочитать сохранённый прогресс. Для восстановления выберите резервную копию в профиле.';
+ }
+}
+function save(){
+ if(protectStoredProgress)return;
+ try{localStorage.setItem(progressKey,JSON.stringify(state));storageError=''}
+ catch{storageError='Хранилище недоступно. Экспортируйте прогресс.'}
+}
+loadProgress();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function show(s){$('app').innerHTML=s+(storageError?'<p role="status" class="bad">'+storageError+'</p>':'');window.scrollTo(0,0)}function btn(t,action,cl=''){return `<button class="${cl}" onclick="${action}">${t}</button>`}function roomArt(i,cl=''){return '<span aria-hidden="true" class="room-art '+cl+'" style="background-position:'+((i%2)*100)+'% '+(Math.floor(i/2)*100/3)+'%"></span>'}function roomButton(i,t,action,sub){return btn(roomArt(i)+t+'<br><small>'+sub+'</small>',action)} function go(v){if(v==='home')show(`<img class="hero" src="./astra-room.webp" alt="Пиксельное убежище с обсерваторией"><small>УБЕЖИЩЕ ЗВЕЗДОЧЁТА</small><div class="panel resume"><h2>Продолжить обучение</h2><p>${lessons[state.last]?.title||lessons[0].title}</p>${btn('Открыть урок',`lesson(${state.last||0})`,'primary')}</div><div class="grid room-grid">${[[0,'▤ Учёба',"go('course')",'Уроки и модули'],[1,'ϟ Молния',"start('quick')",'5 вопросов'],[2,'⌕ Архив',"go('library')",'Все материалы'],[3,'◎ Мои ошибки',"go('errors')",'Слабые темы'],[4,'▤ Экзамены',"go('exam')",'Проверка'],[5,'☆ Избранное',"go('fav')",'Важные материалы'],[6,'▥ Профиль',"go('profile')",'Прогресс'],[7,'✦ Открытия',"surprise()",'Удиви меня']].map(x=>roomButton(...x)).join('')}</div><div class="grid extra-grid">${btn('◇ Случайный вопрос',"start('one')")}${btn('⚗ Эликсир памяти',"start('weak')")}</div>`);else if(v==='course'||v==='fav'||v==='library'){show(`${roomArt(v==='course'?0:v==='fav'?5:2,'room-banner')}<h2>${v==='course'?'Учебные модули':v==='fav'?'Избранное':'Архив знаний'}</h2>${v==='library'?catalogControls():''}<div id="catalog"></div>`);catalog('',v)}else if(v==='exam')show(`${roomArt(4,'room-banner')}<h2>Экзаменационный зал</h2><div class="panel"><h3>Функции десяти планет</h3><p>20 вопросов, без подсказок до завершения. Порог 85%.</p>${btn('Начать экзамен','start(\'exam\')','primary')}</div><p class="muted">Экзамены следующих модулей появятся после наполнения курса.</p>`);else if(v==='errors'){
+ const errors=questions.filter(needsReview);
+ show(`${roomArt(3,'room-banner')}<h2>Мои ошибки</h2><p>${errors.length?questionCount(errors.length)+' для повторения.':'Нет вопросов для повторения.'}</p>${errors.length?btn('Повторить ошибки',"start('weak')",'primary'):''}${errors.map(q=>`<div class="panel">${esc(q.q)}<details><summary>Объяснение</summary>${esc(q.e)}</details></div>`).join('')}`);
+}else if(v==='profile'){let s=Object.values(state.stats),n=s.reduce((a,x)=>a+x.total,0),c=s.reduce((a,x)=>a+x.correct,0);show(`${roomArt(6,'room-banner')}<h2>Паспорт астролога</h2><div class="panel">Уроки: ${state.done.length}/${lessons.length}<div class="bar"><i style="width:${state.done.length/lessons.length*100}%"></i></div>Ответы: ${n} · Точность: ${n?Math.round(c/n*100)+'%':'—'}</div>${state.history.slice(-10).reverse().map(x=>`<p>${esc(x.date)} · ${esc(modeNames[x.mode]||'Тренировка')} · ${esc(x.score)}/${esc(x.total)}</p>`).join('')}<p id="offline-status" role="status" class="muted"></p><div class="panel">${btn('Экспорт прогресса','exportData()')}<p>Восстановить резервную копию:</p><input type="file" accept="application/json" onchange="importData(this)"></div><small>Данные хранятся в этом браузере. Экспортируйте резервную копию регулярно.</small>`);showOfflineStatus()} }
+const catalogGroups=[
+ ['Планеты',0,9],['Знаки',14,25],['Стихии и кресты',10,10],
+ ['Дома',12,12],['Дома',26,26],['Аспекты и орбисы',11,11],
+ ['Управители и диспозиторы',27,27],['Прогностика',13,13]
+];
+const modeNames={one:'Случайный вопрос',quick:'Молния',weak:'Эликсир памяти',exam:'Экзамен',topic:'Тест по теме',catalog:'Вопрос из архива'};
+const questionPlural=new Intl.PluralRules('ru');
+function questionCount(n){return n+' '+({one:'вопрос',few:'вопроса',many:'вопросов',other:'вопроса'})[questionPlural.select(n)]}
+function needsReview(q){return state.stats[q.id]?.last===false}
 function catalogGroup(i){return catalogGroups.find(g=>i>=g[1]&&i<=g[2])?.[0]||'Другие темы'}
-function catalogNormalize(s){return String(s).toLowerCase().replace(/ё/g,'е').trim()}
-function catalog(s='',v='library',group=''){const tokens=catalogNormalize(s).split(/\s+/).filter(Boolean);let a=lessons.map((l,i)=>({...l,i})).filter(l=>(v!=='fav'||state.fav.includes(l.i))&&(!group||catalogGroup(l.i)===group)&&tokens.every(t=>catalogNormalize(l.title+' '+l.text+' '+catalogGroup(l.i)+' '+questions.filter(q=>q.topic===l.i).map(q=>q.q).join(' ')).includes(t)));$('catalog').innerHTML=(v==='library'?'<p>Найдено материалов: '+a.length+'</p>':'')+ (a.map(l=>`<div class="panel"><small>${esc(catalogGroup(l.i))} · ${questions.filter(q=>q.topic===l.i).length} вопросов · ${state.done.includes(l.i)?'✓ Изучено':'Учебный материал'}</small><h3>${esc(l.title)}</h3>${btn('Читать',`lesson(${l.i})`)} ${btn(state.fav.includes(l.i)?'★':'☆',`favorite(${l.i});refreshCatalog('${v}')`)}</div>`).join('')||'<p>Ничего не найдено.</p>')}
-function refreshCatalog(v='library'){catalog(v==='library'?$('search').value:'',v,v==='library'?$('catalog-group').value:'')}
+function catalogNormalize(s){return String(s).toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}☉☽☿♀♂♃♄♅♆♇♈-♓]+/gu,' ').trim()}
+const catalogLessons=lessons.map((lesson,i)=>{
+ const group=catalogGroup(i);
+ return {...lesson,i,group,
+  search:catalogNormalize([lesson.title,lesson.text,group].join(' ')),
+  questions:questions.filter(q=>q.topic===i).map(q=>({
+   id:q.id,title:q.q,search:catalogNormalize([q.q,lesson.title,group].join(' '))
+  }))
+ };
+});
+function catalogControls(){
+ const groups=[...new Set(catalogGroups.map(([name])=>name))];
+ return `<div class="catalog-controls"><input type="search" id="search" aria-label="Поиск по материалам и вопросам" placeholder="Поиск по материалам и вопросам" oninput="refreshCatalog()"><select id="catalog-group" aria-label="Тематический раздел" onchange="refreshCatalog()"><option value="">Все темы</option>${groups.map(group=>`<option>${esc(group)}</option>`).join('')}</select></div>`;
+}
+function catalog(s='',v='library',group=''){
+ const query=catalogNormalize(s);
+ const tokens=query?query.split(' '):[];
+ const matches=text=>tokens.every(token=>text.includes(token));
+ const entries=[];
+ for(const lesson of catalogLessons){
+  if(v==='fav'&&!state.fav.includes(lesson.i)||group&&lesson.group!==group)continue;
+  const found=tokens.length?lesson.questions.filter(q=>matches(q.search)):[];
+  if(matches(lesson.search)||found.length)entries.push({lesson,found});
+ }
+ const count=entries.reduce((sum,{found})=>sum+found.length,0);
+ const summary=v==='library'?`<p role="status">Найдено материалов: ${entries.length}${tokens.length?' · Вопросов: '+count:''}</p>`:'';
+ $('catalog').innerHTML=summary+(entries.map(({lesson:l,found})=>{
+  const selected=state.fav.includes(l.i);
+  const favoriteLabel=selected?'Убрать из избранного':'В избранное';
+  const results=found.length?`<details class="catalog-questions"><summary>Вопросы по запросу (${found.length})</summary><ul>${found.map(q=>`<li>${btn(esc(q.title),`start('catalog',${q.id})`)}</li>`).join('')}</ul></details>`:'';
+  return `<div class="panel"><small>${esc(l.group)} · ${questionCount(l.questions.length)}${state.done.includes(l.i)?' · ✓ Изучено':''}</small><h3>${esc(l.title)}</h3>${btn('Читать',`lesson(${l.i})`)} <button aria-label="${favoriteLabel}" aria-pressed="${selected}" onclick="favorite(${l.i});refreshCatalog('${v}',${l.i})">${selected?'★':'☆'}</button>${results}</div>`;
+ }).join('')||(v==='fav'?'<p>Избранных материалов пока нет.</p>':'<p>Ничего не найдено.</p>'));
+}
+function refreshCatalog(v='library',favoriteIndex){
+ const panel=$('catalog');
+ const openTitles=favoriteIndex===undefined?[]:[...panel.querySelectorAll('details[open]')].map(el=>el.closest('.panel').querySelector('h3').textContent);
+ catalog(v==='library'?$('search').value:'',v,v==='library'?$('catalog-group').value:'');
+ for(const el of panel.querySelectorAll('details')){
+  el.open=openTitles.includes(el.closest('.panel').querySelector('h3').textContent);
+ }
+ if(favoriteIndex!==undefined)panel.querySelector(`button[onclick^="favorite(${favoriteIndex});"]`)?.focus();
+}
 function favorite(i){state.fav=state.fav.includes(i)?state.fav.filter(x=>x!==i):[...state.fav,i];save()}function lesson(i){let l=lessons[i];if(!l)return go('course');state.last=i;save();show(`<small>ГРИМУАР · ${i+1}/${lessons.length}</small><h2>${esc(l.title)}</h2><div class="panel">${l.text.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div>${btn(state.fav.includes(i)?'★ Убрать из избранного':'☆ В избранное',`favorite(${i});lesson(${i})`)} <p>${btn('Отметить прочитанным',`complete(${i})`,'primary')}</p>${btn('Тест по теме',`start('topic',${i})`)} ${i+1<lessons.length?btn('Следующий урок',`lesson(${i+1})`):''}`)}function complete(i){if(!state.done.includes(i))state.done.push(i);save();go('course')}
-let session=[],pos=0,chosen=[],mode='quick';function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}function start(m,i){mode=m;let pool=m==='topic'?questions.filter(q=>q.topic===i):m==='weak'?questions.filter(q=>state.stats[q.id]?.last===false):m==='exam'?questions.filter(q=>q.topic<10):questions;if(!pool.length)pool=questions.filter(q=>q.topic>=10);session=shuffle(pool).slice(0,m==='one'?1:m==='exam'?20:5);pos=0;chosen=[];renderQ()}function renderQ(){let q=session[pos],a=chosen[pos];show(`${pos===0?roomArt(mode==='exam'?4:1,'room-banner'):''}<small>${mode==='exam'?'ЭКЗАМЕН':'ТРЕНИРОВКА'} · ${pos+1}/${session.length}</small><div class="bar"><i style="width:${pos/session.length*100}%"></i></div><h2>${esc(q.q)}</h2>${q.a.map((x,i)=>`<button class="answer ${a!==undefined&&mode!=='exam'?(i===q.c?'good':i===a?'bad':''):''}" ${a!==undefined?'disabled':''} onclick="answer(${i})">${esc(x)}</button>`).join('')}${a!==undefined?`${mode!=='exam'?`<p>${a===q.c?'✓ Верно':'✗ Ошибка'}. ${esc(q.e)}</p>`:''}${btn(pos===session.length-1?'Результат':'Далее','next()','primary')}`:''}`)}function answer(i){if(chosen[pos]!==undefined)return;chosen[pos]=i;let q=session[pos],s=state.stats[q.id]||{total:0,correct:0,wrong:0};s.total++;s.last=i===q.c;s.correct+=Number(s.last);s.wrong+=Number(!s.last);state.stats[q.id]=s;save();renderQ()}function next(){if(++pos<session.length)return renderQ();let score=session.filter((q,i)=>chosen[i]===q.c).length;state.history.push({date:new Date().toLocaleDateString('ru'),mode,score,total:session.length});save();show(`<h2>Результат: ${Math.round(score/session.length*100)}%</h2><p>${score} из ${session.length} ${mode==='exam'?(score/session.length>=.85?'· экзамен сдан':'· требуется повторение'):''}</p>${session.map((q,i)=>`<div class="panel ${chosen[i]===q.c?'good':'bad'}">${esc(q.q)}<p>Ответ: ${esc(q.a[q.c])}</p><small>${esc(q.e)}</small></div>`).join('')}${btn('На базу',"go('home')",'primary')}`)}function surprise(){let l=lessons[Math.floor(Math.random()*lessons.length)];show(`${roomArt(7,'room-banner')}<h2>✦ Открытие</h2><div class="panel"><h3>${esc(l.title)}</h3><p>${esc(l.text.split('\n').at(-1))}</p></div>${btn('Ещё открытие','surprise()')}`)}function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='astra-progress.json';a.click();URL.revokeObjectURL(a.href)}async function importData(el){try{let s=JSON.parse(await el.files[0].text());if(!Array.isArray(s.done)||!Array.isArray(s.fav)||!Array.isArray(s.history)||!s.stats||typeof s.stats!=='object'||!Number.isInteger(s.last)||s.last<0||s.last>=lessons.length)throw Error();if(confirm('Заменить текущий прогресс резервной копией?')){state=s;save();go('profile')}}catch(e){alert('Неверный файл прогресса')}}go('home');if((location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let session=[],pos=0,chosen=[],mode='quick';function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}function start(m,i){
+ const pool=m==='topic'?questions.filter(q=>q.topic===i):
+  m==='catalog'?questions.filter(q=>q.id===i):
+  m==='weak'?questions.filter(needsReview):
+  m==='exam'?questions.filter(q=>q.topic<10):questions;
+ if(!pool.length){
+  if(m==='weak')return go('errors');
+  if(m==='catalog')return go('library');
+  return go('course');
+ }
+ mode=m;
+ session=shuffle(pool).slice(0,m==='one'||m==='catalog'?1:m==='exam'?20:5);
+ pos=0;
+ chosen=[];
+ renderQ();
+}function renderQ(){let q=session[pos],a=chosen[pos];show(`${pos===0?roomArt(mode==='exam'?4:1,'room-banner'):''}<small>${modeNames[mode]} · ${pos+1}/${session.length}</small><div class="bar"><i style="width:${pos/session.length*100}%"></i></div><h2>${esc(q.q)}</h2>${q.a.map((x,i)=>`<button class="answer ${a!==undefined&&mode!=='exam'?(i===q.c?'good':i===a?'bad':''):''}" ${a!==undefined?'disabled':''} onclick="answer(${i})">${esc(x)}</button>`).join('')}${a!==undefined?`${mode!=='exam'?`<p>${a===q.c?'✓ Верно':'✗ Ошибка'}. ${esc(q.e)}</p>`:''}${btn(pos===session.length-1?'Результат':'Далее','next()','primary')}`:''}`)}function answer(i){if(!session[pos]||!Number.isInteger(i)||i<0||i>=session[pos].a.length||chosen[pos]!==undefined)return;chosen[pos]=i;let q=session[pos],s=state.stats[q.id]||{total:0,correct:0,wrong:0};s.total++;s.last=i===q.c;s.correct+=Number(s.last);s.wrong+=Number(!s.last);state.stats[q.id]=s;save();renderQ()}function next(){if(pos>=session.length||chosen[pos]===undefined)return;if(++pos<session.length)return renderQ();let score=session.filter((q,i)=>chosen[i]===q.c).length;state.history.push({date:new Date().toLocaleDateString('ru'),mode,score,total:session.length});save();show(`<h2>Результат: ${Math.round(score/session.length*100)}%</h2><p>${score} из ${session.length} ${mode==='exam'?(score/session.length>=.85?'· экзамен сдан':'· требуется повторение'):''}</p>${session.map((q,i)=>`<div class="panel ${chosen[i]===q.c?'good':'bad'}">${esc(q.q)}<p>Ответ: ${esc(q.a[q.c])}</p><small>${esc(q.e)}</small></div>`).join('')}${btn('На базу',"go('home')",'primary')}`)}function surprise(){let l=lessons[Math.floor(Math.random()*lessons.length)];show(`${roomArt(7,'room-banner')}<h2>✦ Открытие</h2><div class="panel"><h3>${esc(l.title)}</h3><p>${esc(l.text.split('\n').at(-1))}</p></div>${btn('Ещё открытие','surprise()')}`)}function exportData(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));
+ const link=document.createElement('a');
+ link.href=url;
+ link.download='astra-progress.json';
+ document.body.append(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30_000);
+}
+async function importData(input){
+ const file=input.files[0];
+ if(!file)return;
+ try{
+  const restored=parseProgress(await file.text());
+  if(!confirm('Заменить текущий прогресс резервной копией?'))return;
+  state=restored;
+  protectStoredProgress=false;
+  save();
+  go('profile');
+ }catch{alert('Неверный файл прогресса')}
+ finally{input.value=''}
+}
+
+const serviceWorker=navigator.serviceWorker;
+let offlineRegistration, offlineError=false;
+let readinessCheck=0;
+function checkOfflineCache(controller){
+ return new Promise(resolve=>{
+  const channel=new MessageChannel();
+  const finish=value=>{
+   clearTimeout(timeout);
+   channel.port1.close();
+   resolve(value);
+  };
+  const timeout=setTimeout(()=>finish(null),2500);
+  channel.port1.onmessage=event=>finish(event.data);
+  try{controller.postMessage({type:'astra-offline-status'},[channel.port2])}
+  catch{finish(null)}
+ });
+}
+async function showOfflineStatus(){
+ const status=$('offline-status');
+ if(!status)return;
+ const check=++readinessCheck;
+ const controller=serviceWorker?.controller;
+ const unavailable='Автономный режим пока недоступен. Откройте приложение заново с интернетом.';
+ if(offlineRegistration?.waiting){
+  status.textContent='Обновление готово. Закройте все открытые окна ASTRA и откройте приложение снова.';
+ }else if(!controller){
+  status.textContent=!serviceWorker||offlineError?unavailable:'Подготовка автономного режима…';
+ }else{
+  status.textContent='Проверка автономного режима…';
+  const result=await checkOfflineCache(controller);
+  if(check!==readinessCheck||status!==$('offline-status')||controller!==serviceWorker.controller)return;
+  const revision=document.querySelector('meta[name=astra-shell]').content;
+  status.textContent=result?.revision===revision&&result.ready===true?'Автономный режим готов.':unavailable;
+ }
+}
+go('home');
+if(serviceWorker&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+ serviceWorker.addEventListener('controllerchange',showOfflineStatus);
+ window.addEventListener('pageshow',showOfflineStatus);
+ window.addEventListener('offline',showOfflineStatus);
+ serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(registration=>{
+  offlineRegistration=registration;
+  const observeInstall=()=>{
+   const installing=registration.installing;
+   installing?.addEventListener('statechange',()=>{
+    if(installing.state==='redundant'&&!serviceWorker.controller)offlineError=true;
+    showOfflineStatus();
+   });
+  };
+  registration.addEventListener('updatefound',observeInstall);
+  observeInstall();
+  showOfflineStatus();
+ }).catch(()=>{
+  offlineError=true;
+  showOfflineStatus();
+ });
+}
 </script></html>

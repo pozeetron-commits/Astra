@@ -1,0 +1,11 @@
+{
+  "name": "astra",
+  "private": true,
+  "scripts": {
+    "test": "node --test development/smoke.test.cjs development/sw.test.cjs",
+    "test:browser": "node --test development/browser.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
