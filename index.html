@@ -108,8 +108,10 @@ function go(v){
   showCourse();
  }else if(v==='library'||v==='fav'){
   const library=v==='library';
-  show(`${roomArt(library?2:5,'room-banner')}<h2>${library?'Архив знаний':'Избранное'}</h2>${library?catalogControls():''}<div id="catalog"></div>`);
+  show(`${roomArt(library?2:5,'room-banner')}<h2>${library?'Архив знаний':'Избранное'}</h2>${library?catalogControls()+btn('Справка о других школах',"go('schools')"):''}<div id="catalog"></div>`);
   catalog('',v);
+ }else if(v==='schools'){
+  showSchoolArchive();
  }else if(v==='exam'){
   show(`${roomArt(4,'room-banner')}<h2>Экзаменационный зал</h2><div class="panel"><h3>Функции десяти планет</h3><p>20 вопросов, без подсказок до завершения. Порог 85%.</p>${btn('Начать экзамен',"start('exam')",'primary')}</div><p class="muted">Экзамены следующих модулей появятся после наполнения курса.</p>`);
  }else if(v==='errors'){
@@ -210,6 +212,12 @@ const catalogLessons=lessons.map((lesson,i)=>{
 function catalogControls(){
  const groups=[...new Set(catalogGroups.map(([name])=>name))];
  return `<div class="catalog-controls"><input type="search" id="search" aria-label="Поиск по материалам и вопросам" placeholder="Поиск по материалам и вопросам" oninput="refreshCatalog()"><select id="catalog-group" aria-label="Тематический раздел" onchange="refreshCatalog()"><option value="">Все темы</option>${groups.map(group=>`<option>${esc(group)}</option>`).join('')}</select></div>`;
+}
+function showSchoolArchive(){
+ const rows=schoolArchive.table.map(([sign,ruler])=>`<li>${esc(sign)} — ${esc(ruler)}</li>`).join('');
+ const notes=schoolArchive.notes.map(note=>`<p>${esc(note)}</p>`).join('');
+ const examples=schoolArchive.examples.map(({id,q,a,e})=>`<details class="panel"><summary>№${id} · ${esc(q)}</summary><p>${esc(a)}</p><p>${esc(e)}</p></details>`).join('');
+ show(`${roomArt(2,'room-banner')}<h2>Справка о других школах</h2><p>Исторический контекст и сравнение систем. В учебных заданиях применяется современная таблица ASTRA.</p><details class="panel" open><summary>Традиционная семипланетная таблица</summary><ul>${rows}</ul>${notes}</details><h3>Примеры из прежней редакции</h3>${examples}${btn('К архиву',"go('library')")}`);
 }
 const glossary=[
  ['Тропический зодиак','Двенадцать секторов по 30° от точки мартовского равноденствия.',14],

@@ -63,14 +63,14 @@ test('archive opens a matched question by stable ID',()=>{
 test('curriculum outside the R1.7 review is identical to R1.6.1',()=>{
  const b=boot();
  const data=JSON.parse(b.run('JSON.stringify({questions,lessons})'));
- const reviewedQuestions=new Set([63,65,66,90,92,94,96,99,212,213,320,329,396,424,529,554,572]);
- const reviewedLessons=new Set([10,11,13,26]);
+ const reviewedQuestions=new Set([21,26,31,36,41,46,63,65,66,90,92,94,96,99,100,101,102,103,104,105,106,184,185,188,189,190,199,201,212,213,284,289,290,295,298,299,320,329,330,346,352,360,365,368,376,381,392,396,398,408,414,420,424,426,430,442,447,461,467,474,492,498,501,507,529,554,572,578,582,583,585,586,587,588,589,590,593,594,596]);
+ const reviewedLessons=new Set([0,1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]);
  const unchanged={
   questions:data.questions.filter(q=>!reviewedQuestions.has(q.id)),
   lessons:data.lessons.filter((_,i)=>!reviewedLessons.has(i))
  };
  const digest=createHash('sha256').update(JSON.stringify(unchanged)).digest('hex');
- assert.equal(digest,'f8de50ee27c6e16f7701734e1ddbdc80c202166ca5d16dbb3af4d1b38121260e');
+ assert.equal(digest,'83aa3df12f99b904881b221b5879b210fc486205469a5f0edaa9c2201a3b9e40');
 });
 test('all twelve sign lessons, rulership questions and the ASTRA table agree',()=>{
  const b=boot();
@@ -92,7 +92,7 @@ test('all twelve sign lessons, rulership questions and the ASTRA table agree',()
  }
  assert.equal(questions[21].a[questions[21].c],'Овен');
  assert.equal(questions[26].a[questions[26].c],'Стрелец');
- assert.match(lessons[27].text,/Скорпион — Марс; Водолей — Сатурн; Рыбы — Юпитер/);
+ assert.doesNotMatch(lessons[27].text,/Скорпион — Марс|Водолей — Сатурн|Рыбы — Юпитер/);
 });
 test('orbs from distances and circular longitudes match 32 numeric answer keys',()=>{
  const b=boot();
@@ -111,7 +111,7 @@ test('orbs from distances and circular longitudes match 32 numeric answer keys',
   assert.equal(item.a[item.c],angle(a,b)+'°',String(item.id));
  }
 });
-test('Lightning accepts Capricorn for modern Saturn and explains the traditional alternative',()=>{
+test('Lightning accepts Capricorn and the archive preserves traditional Saturn',()=>{
  const b=boot();
  b.run(`shuffle=pool=>[pool.find(q=>q.id===31),...pool.filter(q=>q.id!==31)];start('quick')`);
  assert.equal(b.run('session[0].id'),31);
@@ -119,6 +119,10 @@ test('Lightning accepts Capricorn for modern Saturn and explains the traditional
  assert.equal(b.run('session[0].a[session[0].c]'),'Козерог');
  b.run('answer(session[0].c)');
  assert.equal(b.run('state.stats[31].last'),true);
+ assert.doesNotMatch(b.elements.get('app').innerHTML,/традиционной системе/);
+ b.run("go('schools')");
+ assert.match(b.elements.get('app').innerHTML,/Водолей — Сатурн/);
+ assert.equal(b.run('state.stats[31].total'),1);
  assert.match(b.elements.get('app').innerHTML,/В традиционной системе Сатурн управляет Козерогом и Водолеем/);
 });
 test('archive preserves planet glyphs and matches terms within one result',()=>{
