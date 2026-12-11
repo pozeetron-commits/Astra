@@ -17,3 +17,24 @@ jobs:
           node-version: '22'
       - run: node --check sw.js && node --check astra-data.js
       - run: node --test development/smoke.test.cjs development/sw.test.cjs
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run test:browser
+        env:
+          ASTRA_BROWSER: ${{ matrix.browser }}

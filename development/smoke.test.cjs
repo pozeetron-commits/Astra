@@ -6,9 +6,10 @@ const {createHash}=require('node:crypto');
 const vm=require('node:vm');
 const html=fs.readFileSync('index.html','utf8');
 const scripts=[...html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)].map(m=>m[1]?fs.readFileSync(m[1],'utf8'):m[2]);
-function boot(){
+function boot(initial=null){
  const elements=new Map(), storage=new Map();
- const ctx=vm.createContext({document:{getElementById(id){if(!elements.has(id))elements.set(id,{innerHTML:'',value:'',querySelectorAll:()=>[],querySelector:()=>null});return elements.get(id)}},window:{scrollTo(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},location:{protocol:'http:',hostname:'test'},navigator:{}});
+ if(initial!==null)storage.set('astra-v1',initial);
+ const ctx=vm.createContext({document:{getElementById(id){if(!elements.has(id))elements.set(id,{innerHTML:'',value:'',querySelectorAll:()=>[],querySelector:()=>null});return elements.get(id)}},window:{scrollTo(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},location:{protocol:'http:',hostname:'test'},navigator:{},confirm:()=>true,alert:()=>{}});
  for(const s of scripts)new vm.Script(s).runInContext(ctx);
  return {run:s=>vm.runInContext(s,ctx),elements,storage};
 }
@@ -73,4 +74,31 @@ test('archive preserves planet glyphs and matches terms within one result',()=>{
  // These stems appear in distinct questions in the same lesson.
  b.run("catalog('идеализации гигант', 'library', 'Планеты')");
  assert.match(b.elements.get('catalog').innerHTML,/Найдено материалов: 0/);
+});
+
+test('legacy progress survives reading, updating and reloading',()=>{
+ const legacy={done:[0],fav:[1],stats:{599:{total:3,correct:1,wrong:2,last:false}},
+  history:[{date:'10.12.2026',mode:'quick',score:4,total:5}],last:0};
+ const b=boot(JSON.stringify(legacy));
+ assert.deepEqual(JSON.parse(b.run('JSON.stringify(state)')),legacy);
+ b.run('favorite(2)');
+ const reloaded=boot(b.storage.get('astra-v1'));
+ assert.deepEqual(JSON.parse(reloaded.run('JSON.stringify(state)')),{...legacy,fav:[1,2]});
+});
+test('unreadable saved progress is not overwritten by normal use',()=>{
+ const corrupted='{"history":[null],"stats":{"4":null}}';
+ const b=boot(corrupted);
+ assert.match(b.elements.get('app').innerHTML,/Не удалось прочитать/);
+ b.run("lesson(0);favorite(0);go('profile')");
+ assert.equal(b.storage.get('astra-v1'),corrupted);
+ assert.match(b.elements.get('app').innerHTML,/Паспорт астролога/);
+});
+test('invalid backup cannot replace stored progress; a valid backup restores it',async()=>{
+ const b=boot('{"fav":null}');
+ const original=b.storage.get('astra-v1');
+ await b.run(`importData({files:[{text:async()=>JSON.stringify({...emptyProgress(),history:[null]})}]})`);
+ assert.equal(b.storage.get('astra-v1'),original);
+ await b.run(`importData({files:[{text:async()=>JSON.stringify({...emptyProgress(),fav:[27]})}]})`);
+ assert.deepEqual(JSON.parse(b.storage.get('astra-v1')).fav,[27]);
+ assert.equal(b.run('storageError'),'');
 });
