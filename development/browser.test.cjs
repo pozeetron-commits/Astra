@@ -516,10 +516,16 @@ test(engine+' | iPhone-width home exposes both study routes and separate card ic
   const icon=card.locator('.room-icon');
   await icon.waitFor({state:'visible'});
   assert.equal(await icon.getAttribute('src'),'./astra-'+name+'-icon.png');
-  assert.ok(await icon.evaluate(img=>img.complete&&img.naturalWidth===56&&img.getBoundingClientRect().width>=28));
+  assert.ok(await icon.evaluate(async img=>{
+   await img.decode();
+   return img.naturalWidth===56&&img.getBoundingClientRect().width>=28;
+  }));
   const scene=card.locator('.room-art img');
   assert.equal(await scene.getAttribute('src'),'./astra-'+name+'.webp');
-  assert.ok(await scene.evaluate(img=>img.complete&&img.naturalWidth===640));
+  assert.equal(await scene.evaluate(async img=>{
+   await img.decode();
+   return img.naturalWidth;
+  }),640);
   await room(page,index);
   assert.equal(await page.locator('.room-banner img').getAttribute('src'),'./astra-'+name+'.webp');
   await home(page);
@@ -543,7 +549,10 @@ test(engine+' | iPhone-width home exposes both study routes and separate card ic
  const reopened=await context.newPage();
  await page.close();
  await reopened.goto(url+'?acceptance=offline');
- assert.ok(await reopened.locator('.room-icon').evaluateAll(imgs=>imgs.length===2&&imgs.every(img=>img.complete&&img.naturalWidth===56)));
+ assert.deepEqual(await reopened.locator('.room-icon').evaluateAll(imgs=>Promise.all(imgs.map(async img=>{
+  await img.decode();
+  return img.naturalWidth;
+ }))),[56,56]);
  for(const length of [5,10,20]){
   await reopened.locator('.home-learning').getByRole('button',{name:'Мой урок сегодня',exact:true}).tap();
   const choice=reopened.getByRole('group',{name:'Продолжительность урока'})
