@@ -341,7 +341,7 @@ test(engine + ' | '+revision+' upgrades to R1.7 and preserves progress offline',
       channel.port1.onmessage=event=>finish(event.data);
       registration.active.postMessage({type:'astra-offline-status'},[channel.port2]);
     });
-    return result?.revision==='r17-1'&&result.ready&&
+    return result?.revision==='r17-2'&&result.ready&&
       !(await caches.keys()).includes('astra-shell:'+app+':'+revision);
   }, {app:url,revision});
   // WebKit can hand the first navigation to the retiring worker. Give the
@@ -353,7 +353,7 @@ test(engine + ' | '+revision+' upgrades to R1.7 and preserves progress offline',
     await observer.goto(url+'?after=reopen');
   }
   await waitForController(observer);
-  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r17-1');
+  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r17-2');
   await profile(observer);
   await observer.getByText('Автономный режим готов.', {exact:true}).waitFor();
   assert.deepEqual(await saved(observer), expectedProgress);
@@ -361,7 +361,7 @@ test(engine + ' | '+revision+' upgrades to R1.7 and preserves progress offline',
   await context.setOffline(true);
   await stop();
   await observer.goto(url);
-  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r17-1');
+  assert.equal(await observer.locator('meta[name=astra-shell]').getAttribute('content'), 'r17-2');
   assert.deepEqual(await saved(observer), expectedProgress);
   assert.equal(await observer.evaluate(()=>questions[21].a[questions[21].c]),'Овен');
   assert.match(await observer.evaluate(()=>lessons[27].text),/Водолей — Уран/);
@@ -402,12 +402,12 @@ test(engine + ' | closed HTTPS with canonical redirect launches offline and chec
   await profile(page);
   await page.getByText('Автономный режим готов.', {exact:true}).waitFor();
   const cached = await page.evaluate(async app=>{
-    const cache=await caches.open('astra-shell:'+app+':r17-1');
+    const cache=await caches.open('astra-shell:'+app+':r17-2');
     const response=await cache.match(new URL('index.html',app));
     return {redirected:response.redirected,html:await response.text()};
   },url);
   assert.equal(cached.redirected,false);
-  assert.match(cached.html,/<meta name="astra-shell" content="r17-1">/);
+  assert.match(cached.html,/<meta name="astra-shell" content="r17-2">/);
   await context.setOffline(true);
   await stop();
   for (const route of ['?from=icon', 'index.html?from=icon']){
@@ -416,7 +416,7 @@ test(engine + ' | closed HTTPS with canonical redirect launches offline and chec
     assert.equal(await page.evaluate(()=>questions.length),600);
   }
   await page.evaluate(async app=>{
-    const cache=await caches.open('astra-shell:'+app+':r17-1');
+    const cache=await caches.open('astra-shell:'+app+':r17-2');
     await cache.delete(new URL('astra-atlas.webp',app));
   },url);
   await profile(page);
@@ -546,7 +546,7 @@ test(engine+' | iPhone-width home exposes both study routes and separate card ic
  });
  await waitForController(page);
  await profile(page);
- await page.getByText('ASTRA R1.7 · сборка r17-1',{exact:true}).waitFor();
+ await page.getByText('ASTRA R1.7 · сборка r17-2',{exact:true}).waitFor();
  await page.getByText('Автономный режим готов.',{exact:true}).waitFor();
  await context.setOffline(true);
  await stop();
